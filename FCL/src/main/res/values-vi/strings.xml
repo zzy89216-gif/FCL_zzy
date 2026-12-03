@@ -52,7 +52,6 @@
     <string name="plugin_env_config">Cấu hình</string>
     <string name="about_launcher" translatable="false">FCL_zzy</string>
     <string name="about_developer" translatable="false">zzy89216-gif</string>
-    <string name="about_sponsor">Nhà tài trợ</string>
     <string name="about_source">Mã nguồn mở</string>
     <string name="about_desc">FCL_zzy là trình khởi chạy Minecraft dành cho Android, cho phép người dùng chạy Minecraft: Java Edition trên thiết bị Android.\n\nFCL_zzy được phát triển bởi zzy89216-gif.\n\nHầu hết các tính năng của FCL_zzy được sửa đổi dựa trên HMCLCore.\n\nỨng dụng này sử dụng và trích dẫn một số mã của PojavLauncher và Boat, vì vậy nếu bạn định phân phối ứng dụng này, vui lòng tuân theo Giấy phép GPL-v3.</string>
     <string name="account_add_server">Thêm máy chủ xác thực</string>
@@ -161,9 +160,7 @@
     <string name="button_left" translatable="false">◀</string>
     <string name="button_right" translatable="false">▶</string>
     <string name="community">Cộng đồng</string>
-    <string name="community_hint">Tham gia cộng đồng của chúng tôi để nhận phiên bản mới nhất, báo cáo lỗi, v.v. Vui lòng tuân thủ các quy tắc cộng đồng nếu bạn tham gia.</string>
     <string name="community_discord" translatable="false">Discord</string>
-    <string name="community_qq">Nhóm QQ</string>
     <string name="control_create">Tạo Bộ điều khiển</string>
     <string name="control_delete">Bạn có chắc chắn muốn xóa bộ điều khiển này không?</string>
     <string name="control_download">Tải xuống Bộ điều khiển</string>
@@ -182,7 +179,7 @@
     <string name="control_import_failed">Nhập bộ điều khiển thất bại!</string>
     <string name="control_upgrade">Bộ điều khiển: %s là bộ điều khiển cũ, nó có thể gây ra một số lỗi không xác định, nhưng chúng tôi vẫn hỗ trợ nó, bạn có muốn di chuyển nó lên phiên bản mới không?</string>
     <string name="control_incompatible">Bộ điều khiển: %s là bộ điều khiển không tương thích, có thể do phiên bản trình khởi chạy quá thấp hoặc phiên bản bộ điều khiển quá thấp, vui lòng kiểm tra.</string>
-    <string name="control_upload_requirement">Vui lòng tham gia nhóm QQ trước, sau đó nhấp vào Chia sẻ để chia sẻ bộ điều khiển và thông tin của nó cho quản trị viên và chờ xem xét. Vui lòng liên hệ với quản trị viên để cho họ biết loại bộ điều khiển của bạn.</string>
+    <string name="control_upload_requirement">Nhấp vào Chia sẻ để chia sẻ bộ điều khiển và thông tin của nó thành tệp, sau đó gửi tệp cho nhà phát triển để xem xét.</string>
     <string name="control_info_author">Tác giả:</string>
     <string name="control_info_icon">Biểu tượng:</string>
     <string name="control_info_lang">Ngôn ngữ:</string>

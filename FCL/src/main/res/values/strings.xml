@@ -56,7 +56,6 @@
     <string name="plugin_env_config">Configure</string>
     <string name="about_launcher" translatable="false">FCL_zzy</string>
     <string name="about_developer" translatable="false">zzy89216-gif</string>
-    <string name="about_sponsor">Sponsor</string>
     <string name="about_source">Open Source</string>
     <string name="about_desc">FCL_zzy is an Android Minecraft Launcher, allows user to launch Minecraft: Java Edition on Android device.\n\nFCL_zzy is developed by zzy89216-gif.\n\nFCL_zzy\'s most features are modified based on HMCLCore.\n\nThe app borrows and quotes some codes of PojavLauncher and Boat, so if you are going to distribute this app, please follow GPL-v3 License.</string>
 
@@ -189,9 +188,7 @@
     <string name="button_right" translatable="false">▶</string>
 
     <string name="community">Community</string>
-    <string name="community_hint">Join our community to get latest version, report bugs, etc. Please follow the community rules if you join.</string>
     <string name="community_discord" translatable="false">Discord</string>
-    <string name="community_qq">QQ-Group</string>
 
     <string name="control_copy">Copy Layout</string>
     <string name="control_create">Create Controller</string>

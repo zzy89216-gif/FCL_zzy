@@ -37,7 +37,7 @@ Khi sử dụng FCL, bạn đồng ý:
 1) Mod, gói mod, gói tài nguyên, gói shader, thế giới, skin, bố cục điều khiển và các nội dung khác có được thông qua FCL do bên thứ ba cung cấp và thuộc về tác giả gốc. Hãy tuân theo các giấy phép tương ứng.
 2) Các nguồn tải xuống, nền tảng nội dung, dịch vụ tài khoản, nút nhiều người chơi và các dịch vụ khác mà FCL kết nối do các nhà vận hành tương ứng cung cấp. zzy89216-gif không chịu trách nhiệm về tính khả dụng, bảo mật, tính hợp pháp hay nội dung của các dịch vụ này, và bạn phải tuân theo điều khoản dịch vụ của họ.
 3) FCL không kiểm duyệt nội dung của bên thứ ba. Bạn tự chịu rủi ro khi sử dụng nội dung của bên thứ ba.
-4) FCL có thể chứa nội dung quảng bá hoặc liên kết tài trợ của bên thứ ba. Các dịch vụ liên quan do bên thứ ba cung cấp.
+ 4) FCL có thể chứa các liên kết đến trang web hoặc dịch vụ của bên thứ ba. Các dịch vụ liên quan do bên thứ ba cung cấp.
 
 6. Tuyên bố miễn trừ
 

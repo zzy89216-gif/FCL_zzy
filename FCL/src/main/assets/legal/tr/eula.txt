@@ -37,7 +37,7 @@ FCL'yi kullanırken şunları kabul edersiniz:
 1) FCL aracılığıyla edinilen modlar, mod paketleri, kaynak paketleri, gölgelendirici paketleri, dünyalar, görünümler, kontrol düzenleri ve diğer içerikler üçüncü taraflarca sağlanır ve asıl sahiplerine aittir. İlgili lisanslara uyun.
 2) FCL'nin bağlandığı indirme kaynakları, içerik platformları, hesap hizmetleri, çok oyunculu düğümler ve diğer hizmetler, ilgili işletmecileri tarafından sağlanır. zzy89216-gif bu hizmetlerin erişilebilirliğinden, güvenliğinden, yasallığından veya içeriğinden sorumlu değildir; bu hizmetlerin kullanım koşullarına uymanız gerekir.
 3) FCL üçüncü taraf içerikleri incelemez. Üçüncü taraf içerikleri kendi sorumluluğunuzda kullanırsınız.
-4) FCL üçüncü taraf tanıtımları veya sponsorluk bağlantıları içerebilir. İlgili hizmetler üçüncü taraflarca sağlanır.
+ 4) FCL üçüncü taraf web sitelerine veya hizmetlerine bağlantılar içerebilir. İlgili hizmetler üçüncü taraflarca sağlanır.
 
 6. Garanti reddi
 

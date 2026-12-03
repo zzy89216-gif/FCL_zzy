@@ -37,7 +37,7 @@ Bei der Nutzung von FCL verpflichten Sie sich,
 1) Mods, Modpacks, Ressourcenpakete, Shaderpakete, Welten, Skins, Steuerungslayouts und andere über FCL bezogene Inhalte werden von Dritten bereitgestellt und gehören ihren ursprünglichen Urhebern. Beachten Sie die jeweiligen Lizenzen.
 2) Downloadquellen, Inhaltsplattformen, Kontodienste, Mehrspielerknoten und andere Dienste, mit denen sich FCL verbindet, werden von ihren jeweiligen Betreibern bereitgestellt. zzy89216-gif ist nicht für deren Verfügbarkeit, Sicherheit, Rechtmäßigkeit oder Inhalte verantwortlich, und Sie müssen deren Nutzungsbedingungen einhalten.
 3) FCL prüft keine Inhalte von Drittanbietern. Sie nutzen Inhalte von Drittanbietern auf eigenes Risiko.
-4) FCL kann Werbung oder Sponsoring-Links von Drittanbietern enthalten. Die zugehörigen Dienste werden von Dritten bereitgestellt.
+ 4) FCL kann Links zu Websites oder Diensten von Drittanbietern enthalten. Die zugehörigen Dienste werden von Dritten bereitgestellt.
 
 6. Haftungsausschluss
 

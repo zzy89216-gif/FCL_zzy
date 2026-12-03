@@ -38,7 +38,6 @@
     <string name="plugin_miolibpatcher_asm">Бэкдор ASM</string>
     <string name="plugin_miolibpatcher_asm_desc">Убирает проверку ASM 5.0.4 для совместимости со старыми модами (например AE1); затрагивает все моды ASM 5.0.4, включайте с осторожностью</string>
     <string name="plugin_env_config">Настроить</string>
-    <string name="about_sponsor">Спонсоры</string>
     <string name="about_source">Исходный код</string>
     <string name="about_desc">FCL_zzy - это лаунчер который запускать Minecraft: Java Edition на Android устройствах.\n\nFCL_zzy разработан zzy89216-gif.\n\nБольшинство функций FCL_zzy модифицированы на основе HMCLCore. Лаунчер использует и цитирует некоторые коды PojavLauncher и Boat, поэтому, если вы собираетесь распространять этот лаунчер, пожалуйста, следуйте лицензии GPL-v3.</string>
     <string name="account_add_server">Сервер аутентификации</string>
@@ -137,8 +136,6 @@
     <string name="button_set">Выбрать</string>
     <string name="button_reset">Сбросить</string>
     <string name="community">Сообщество</string>
-    <string name="community_hint">Присоединяйтесь к нашему сообществу, чтобы получать последние версии, сообщать об ошибках и т. д. Если вы присоединитесь, пожалуйста, следуйте правилам сообщества.</string>
-    <string name="community_qq">QQ группа</string>
     <string name="control_create">Создать контроллер</string>
     <string name="control_delete">Вы уверены, что хотите удалить этот контроллер?</string>
     <string name="control_download">Загрузить контроллер</string>
@@ -155,7 +152,7 @@
     <string name="control_import_failed">Ошибка импорта</string>
     <string name="control_upgrade">Контроллер: %s — устарел, он может вызывать ошибки, но мы по-прежнему поддерживаем его. \nХотите перенести его на новую версию?</string>
     <string name="control_incompatible">Контроллер %s — несовместимый контроллер. Это может быть вызвано слишком низкой версией лаунчера или слишком низкой версией контроллера.</string>
-    <string name="control_upload_requirement">Сначала присоединитесь к QQ группе, затем нажмите Поделиться, чтобы поделиться контроллером и его информацией с администратором и дождаться проверки. Свяжитесь с администратором, чтобы сообщить ему категорию вашего контроллера.</string>
+    <string name="control_upload_requirement">Нажмите Поделиться, чтобы поделиться контроллером и его информацией в виде файла, а затем отправьте файл разработчику на проверку.</string>
     <string name="control_info_author">Автор:</string>
     <string name="control_info_icon">Иконка:</string>
     <string name="control_info_lang">Язык:</string>

@@ -36,7 +36,6 @@
     <string name="plugin_miolibpatcher_asm">ASM-Hintertür</string>
     <string name="plugin_miolibpatcher_asm_desc">Entfernt die ASM-5.0.4-Prüfung für Kompatibilität mit älteren Mods wie AE1 (betrifft alle ASM-5.0.4-Mods, mit Vorsicht verwenden)</string>
     <string name="plugin_env_config">Konfigurieren</string>
-    <string name="about_sponsor">Sponsoren</string>
     <string name="about_source">Quellcode</string>
     <string name="about_desc">FCL_zzy ist ein Launcher, um Minecraft: Java Edition auf Android-Geräten zu starten.\n\nFCL_zzy wurde von zzy89216-gif entwickelt.\n\nDie meisten Funktionen von FCL_zzy basieren auf HMCLCore. Der Launcher verwendet und zitiert Teile des Codes von PojavLauncher und Boat. Wenn Sie diesen Launcher verbreiten möchten, halten Sie sich bitte an die GPL-v3-Lizenz.</string>
     <string name="account_add_server">Authentifizierungsserver</string>
@@ -134,8 +133,6 @@
     <string name="button_set">Auswählen</string>
     <string name="button_reset">Zurücksetzen</string>
     <string name="community">Community</string>
-    <string name="community_hint">Treten Sie unserer Community bei, um die neuesten Versionen zu erhalten, Fehler zu melden und mehr. Wenn Sie beitreten, halten Sie sich bitte an die Community-Regeln.</string>
-    <string name="community_qq">QQ-Gruppe</string>
     <string name="control_create">Controller erstellen</string>
     <string name="control_delete">Sind Sie sicher, dass Sie diesen Controller löschen möchten?</string>
     <string name="control_download">Controller herunterladen</string>
@@ -152,7 +149,7 @@
     <string name="control_import_failed">Importfehler</string>
     <string name="control_upgrade">Controller: %s ist veraltet und kann Fehler verursachen, wird aber weiterhin unterstützt. \nMöchten Sie ihn auf die neue Version übertragen?</string>
     <string name="control_incompatible">Controller %s ist inkompatibel. Dies kann durch eine zu niedrige Version des Launchers oder Controllers verursacht werden.</string>
-    <string name="control_upload_requirement">Treten Sie zuerst der QQ-Gruppe bei, klicken Sie dann auf „Teilen“, um den Controller und seine Informationen mit dem Administrator zu teilen, und warten Sie auf die Überprüfung. Kontaktieren Sie den Administrator, um die Kategorie Ihres Controllers mitzuteilen.</string>
+    <string name="control_upload_requirement">Klicke auf „Teilen“, um deinen Controller und seine Informationen als Datei zu teilen, und sende die Datei dann zur Überprüfung an den Entwickler.</string>
     <string name="control_info_author">Autor:</string>
     <string name="control_info_icon">Symbol:</string>
     <string name="control_info_lang">Sprache:</string>

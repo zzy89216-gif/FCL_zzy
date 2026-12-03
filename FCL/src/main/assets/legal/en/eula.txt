@@ -37,7 +37,7 @@ When using FCL, you agree to:
 1) Mods, modpacks, resource packs, shader packs, worlds, skins, control layouts and other content obtained through FCL are provided by third parties and belong to their original authors. Follow the applicable licenses.
 2) Download sources, content platforms, account services, multiplayer nodes and other services that FCL connects to are provided by their respective operators. zzy89216-gif is not responsible for their availability, security, legality or content, and you must follow their terms of service.
 3) FCL does not review third-party content. You use third-party content at your own risk.
-4) FCL may contain third-party promotions or sponsorship links. The related services are provided by third parties.
+ 4) FCL may contain links to third-party websites or services. The related services are provided by third parties.
 
 6. Disclaimer
 

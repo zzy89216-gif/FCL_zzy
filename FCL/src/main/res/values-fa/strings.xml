@@ -35,7 +35,6 @@
     <string name="plugin_miolibpatcher_asm">در پشتی ASM</string>
     <string name="plugin_miolibpatcher_asm_desc">حذف بررسی ASM 5.0.4 برای سازگاری با مادهای قدیمی مانند AE1 (بر همه مادهای ASM 5.0.4 تأثیر می‌گذارد؛ با احتیاط فعال کنید)</string>
     <string name="plugin_env_config">پیکربندی</string>
-    <string name="about_sponsor">حمایت مالی</string>
     <string name="about_source">متن باز</string>
     <string name="about_desc">فولد کرفت لانچر یک لانچر ماینکرفت برای اندروید است که به کاربر امکان اجرای ماینکرفت نسخه جاوا ادیشن را در دستگاه های اندرویدی می دهد.\n\nفولد کرفت لانچر توسط تیم FCL توسعه داده شده است.\n\nبیشتر ویژگی های فولد کرفت لانچر بر اساس HMCLCore اصلاح شده اند.\n\nبرنامه برخی از کد های PojavLauncher و Boat را قرض گرفته و استفاده می کند، بنابراین اگر می خواهید این برنامه را توزیع کنید، لطفا از مجوز GPL-v3 پیروی کنید.</string>
     <string name="account_add_server">افزودن سرور احراز هویت</string>
@@ -132,8 +131,6 @@
     <string name="button_set">تنظیم</string>
     <string name="button_reset">بازنشانی</string>
     <string name="community">انجمن</string>
-    <string name="community_hint">برای دریافت آخرین نسخه، گزارش اشکالات و غیره به انجمن ما بپیوندید. لطفا قوانین انجمن را رعایت کنید.</string>
-    <string name="community_qq">گروه QQ</string>
     <string name="control_create">ساخت کنترلر</string>
     <string name="control_delete">آیا از حذف این کنترلر مطمئن هستید؟</string>
     <string name="control_download">دانلود کنترلر</string>
@@ -151,7 +148,7 @@
     <string name="control_import_failed">وارد کردن کنترلر ناموفق بود!</string>
     <string name="control_upgrade">کنترلر: %s یک کنترلر منسوخ است و ممکن است باعث ایجاد اشکالات ناشناخته شود، آیا می خواهید آن را به نسخه جدید بروزرسانی کنید؟</string>
     <string name="control_incompatible">کنترلر: %s با فولد کرفت لانچر سازگار نیست، ممکن است نسخه لانچر یا کنترلر خیلی قدیمی باشد، لطفا بررسی کنید.</string>
-    <string name="control_upload_requirement">لطفا ابتدا به گروه QQ بپیوندید، سپس روی اشتراک گذاری کلیک کنید تا کنترلر و اطلاعات آن را با ادمین به اشتراک بگذارید و منتظر تایید باشید. لطفا با ادمین تماس بگیرید و کنترلر خود را به او معرفی کنید.</string>
+    <string name="control_upload_requirement">برای اشتراک‌گذاری کنترلر و اطلاعات آن به‌صورت فایل روی اشتراک‌گذاری کلیک کنید و سپس فایل را برای بررسی برای توسعه‌دهنده بفرستید.</string>
     <string name="control_info_author">سازنده:</string>
     <string name="control_info_icon">آیکون:</string>
     <string name="control_info_lang">زبان:</string>

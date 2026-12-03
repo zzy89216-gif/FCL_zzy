@@ -38,7 +38,6 @@
     <string name="plugin_miolibpatcher_asm">ASM 後門</string>
     <string name="plugin_miolibpatcher_asm_desc">移除 ASM 5.0.4 校驗以相容 AE1 等舊模組（影響所有 ASM 5.0.4 模組，請謹慎啟用）</string>
     <string name="plugin_env_config">配置</string>
-    <string name="about_sponsor">贊助</string>
     <string name="about_source">開源</string>
     <string name="about_desc">FCL_zzy 係一個 Android Minecraft 啟動器，讓用戶能夠喺 Android 設備上啟動 Minecraft: Java Edition。\n\nFCL_zzy 由 zzy89216-gif 開發。\n\nFCL_zzy 嘅主要功能係基於 HMCLCore 修改而成。\n\n該應用借鑒和引用咗一啲 PojavLauncher 同 Boat 嘅源碼，所以如果你要傳播分發該軟件，請遵循 GPL-v3 協議。</string>
     <string name="account_add_server">添加認證伺服器</string>
@@ -136,8 +135,6 @@
     <string name="button_set">設置</string>
     <string name="button_reset">重置</string>
     <string name="community">社區</string>
-    <string name="community_hint">加入社區以獲取最新版本，反饋 bug 等。如果你要加入社區，請遵守社區規定。\n注：由於 QQ 群聊人數有限，加入 QQ 群需先贊助10元或以上金額，贊助方式見關於頁面。</string>
-    <string name="community_qq">QQ 群</string>
     <string name="control_create">創建新佈局</string>
     <string name="control_delete">你確定要刪除該佈局嗎？</string>
     <string name="control_download">下載佈局</string>

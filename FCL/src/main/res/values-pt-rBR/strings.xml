@@ -35,7 +35,6 @@
     <string name="plugin_miolibpatcher_asm">Backdoor ASM</string>
     <string name="plugin_miolibpatcher_asm_desc">Remove a verificação ASM 5.0.4 para suportar mods antigos como AE1 (afeta todos os mods ASM 5.0.4; use com cautela)</string>
     <string name="plugin_env_config">Configurar</string>
-    <string name="about_sponsor">Patrocinadores</string>
     <string name="about_source">Código fonte</string>
     <string name="about_desc">FCL_zzy é um Launcher de Minecraft no Android, que lhe permite jogar Minecraft: Java Edition no seu aparelho Android.\n\nO FCL_zzy é desenvolvido pelo zzy89216-gif.\n\nA maioria das funcionalidades do FCL_zzy são baseadas no HMCLCore.\n\nO aplicativo usa partes do código de PojavLauncher e Boat, então se deseja distribuir este aplicativo, por favor siga as regras da Licença GPL-v3.</string>
     <string name="account_add_server">Adicionar servidor de autenticação</string>
@@ -132,8 +131,6 @@
     <string name="button_set">Definir</string>
     <string name="button_reset">Redefinir</string>
     <string name="community">Comunidade</string>
-    <string name="community_hint">Entre na nossa comunidade para ter as últimas versões, reportar bugs, etc. Por favor seguir as regras da comunidade se entrar!</string>
-    <string name="community_qq">QQ-Group</string>
     <string name="control_create">Criar</string>
     <string name="control_delete">Tem certeza de que deseja excluir este controle?</string>
     <string name="control_download">Controlador de download</string>
@@ -151,7 +148,7 @@
     <string name="control_import_failed">Falha ao importar o controle!</string>
     <string name="control_upgrade">Controle: %s é uma versão antiga de controle, pode haver alguns bugs, mas ainda suportamos, você quer migrar para uma nova versão?</string>
     <string name="control_incompatible">Controle: %s é um controle incompatível, isto pode ser devido a versão do launcher ou controle ser antiga, por favor verifique.</string>
-    <string name="control_upload_requirement">Por favor, entre no grupo QQ primeiro, depois clique em Compartilhar para compartilhar o controlador e suas informações com o administrador e aguarde a revisão. Entre em contato com o administrador para informá-lo sobre a categoria do seu controlador.</string>
+    <string name="control_upload_requirement">Clique em Compartilhar para compartilhar o controlador e suas informações como um arquivo e envie o arquivo ao desenvolvedor para revisão.</string>
     <string name="control_info_author">Autor:</string>
     <string name="control_info_icon">Ícone:</string>
     <string name="control_info_lang">Linguagem:</string>

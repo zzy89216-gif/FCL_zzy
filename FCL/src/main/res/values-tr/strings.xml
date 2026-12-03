@@ -25,7 +25,6 @@
     <string name="multiplayer">Çok oyunculu</string>
     <string name="setting">Ayar</string>
     <string name="about">Hakkında</string>
-    <string name="about_sponsor">Sponsor</string>
     <string name="about_source">Açık Kaynak</string>
     <string name="about_desc">FCL_zzy, kullanıcıların Android cihazlarda Minecraft: Java Edition\'ı çalıştırmasına olanak tanıyan bir Android Minecraft başlatıcısıdır.\n\nFCL_zzy, zzy89216-gif tarafından geliştirilmiştir.\n\nFCL_zzy\'ın özelliklerinin çoğu HMCLCore temel alınarak değiştirilmiştir.\n\nUygulamada PojavLauncher ve Boat\'ın bazı kodları kullanılmış ve alıntılanmıştır. Bu nedenle, bu uygulamayı dağıtacaksanız lütfen GPL-v3 Lisansına uyun.</string>
     <string name="account_add_server">Kimlik Doğrulama Sunucusu Ekle</string>
@@ -141,8 +140,6 @@
     <string name="button_reset">Sıfırla</string>
     <string name="button_overwrite">Üstüne yaz</string>
     <string name="community">Topluluk</string>
-    <string name="community_hint">En yeni sürümü indirmek, hata bildirmek ve daha fazlası için topluluğumuza katılın. Katılırsanız lütfen topluluk kurallarına uyun.</string>
-    <string name="community_qq">QQ-Grubu</string>
     <string name="control_create">Kontrolcü Oluştur</string>
     <string name="control_delete">Bu kontrolcüyü silmek istediğinden emin misin?</string>
     <string name="control_download">Kontrolcü indir</string>
@@ -160,7 +157,7 @@
     <string name="control_import_failed">Kontrolcü aktarma başarısız!</string>
     <string name="control_upgrade">Kontrolcü: %s eski bir kontrolcüdür; bazı bilinmeyen hatalara neden olabilir, ancak hâlâ destekliyoruz. Yeni bir sürüme geçirmek istiyor musunuz?</string>
     <string name="control_incompatible">Kontrolcü: %s uyumsuz bir kontrolcüdür. Başlatıcı sürümünün veya kontrolcü sürümünün çok eski olmasından kaynaklanıyor olabilir. Lütfen kontrol edin.</string>
-    <string name="control_upload_requirement">Lütfen önce QQ grubuna katılın. Ardından Paylaş\'a tıklayarak kontrolcüyü ve bilgilerini yöneticiyle paylaşın ve inceleme için bekleyin. Lütfen yöneticiyi kontrolcünüzün kategorisi hakkında bilgilendirin.</string>
+    <string name="control_upload_requirement">Kontrolcüyü ve bilgilerini dosya olarak paylaşmak için Paylaş\'a dokunun ve dosyayı inceleme için geliştiriciye gönderin.</string>
     <string name="control_info_author">Yazar:</string>
     <string name="control_info_icon">İkon:</string>
     <string name="control_info_lang">Dil:</string>

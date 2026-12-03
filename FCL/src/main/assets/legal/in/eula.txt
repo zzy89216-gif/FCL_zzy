@@ -37,7 +37,7 @@ Saat menggunakan FCL, Anda setuju untuk:
 1) Mod, modpack, paket sumber daya, paket shader, dunia, skin, tata letak kontrol, dan konten lain yang diperoleh melalui FCL disediakan oleh pihak ketiga dan merupakan milik pembuat aslinya. Patuhi lisensi yang berlaku.
 2) Sumber unduhan, platform konten, layanan akun, node multipemain, dan layanan lain yang dihubungi oleh FCL disediakan oleh operatornya masing-masing. zzy89216-gif tidak bertanggung jawab atas ketersediaan, keamanan, legalitas, atau konten layanan tersebut, dan Anda wajib mematuhi ketentuan layanannya.
 3) FCL tidak meninjau konten pihak ketiga. Anda menggunakan konten pihak ketiga atas risiko Anda sendiri.
-4) FCL mungkin berisi promosi atau tautan sponsor dari pihak ketiga. Layanan terkait disediakan oleh pihak ketiga.
+ 4) FCL dapat berisi tautan ke situs web atau layanan pihak ketiga. Layanan terkait disediakan oleh pihak ketiga.
 
 6. Penafian
 

@@ -36,7 +36,6 @@
     <string name="plugin_miolibpatcher_asm">Бекдор ASM</string>
     <string name="plugin_miolibpatcher_asm_desc">Прибирає перевірку ASM 5.0.4 для сумісності зі старими модами (наприклад AE1); впливає на всі моди ASM 5.0.4, вмикайте з обережністю</string>
     <string name="plugin_env_config">Налаштувати</string>
-    <string name="about_sponsor">Спонсори</string>
     <string name="about_source">Вихідний код</string>
     <string name="about_desc">FCL_zzy — це лаунчер для запуску Minecraft: Java Edition на пристроях Android.\n\nFCL_zzy розроблений zzy89216-gif.\n\nБільшість функцій FCL_zzy модифіковані на основі HMCLCore. Лаунчер використовує та цитує деякі коди PojavLauncher і Boat, тому, якщо ви плануєте поширювати цей лаунчер, будь ласка, дотримуйтесь ліцензії GPL-v3.</string>
     <string name="account_add_server">Сервер автентифікації</string>
@@ -134,8 +133,6 @@
     <string name="button_set">Вибрати</string>
     <string name="button_reset">Скинути</string>
     <string name="community">Спільнота</string>
-    <string name="community_hint">Приєднуйтесь до нашої спільноти, щоб отримувати останні версії, повідомляти про помилки тощо. Якщо ви приєднаєтеся, дотримуйтесь правил спільноти.</string>
-    <string name="community_qq">Група QQ</string>
     <string name="control_create">Створити контролер</string>
     <string name="control_delete">Ви впевнені, що хочете видалити цей контролер?</string>
     <string name="control_download">Завантажити контролер</string>
@@ -152,7 +149,7 @@
     <string name="control_import_failed">Помилка імпорту</string>
     <string name="control_upgrade">Контролер: %s — застарілий, він може викликати помилки, але ми все ще його підтримуємо. \nХочете перенести його на нову версію?</string>
     <string name="control_incompatible">Контролер %s — несумісний. Це може бути викликано занадто низькою версією лаунчера або контролера.</string>
-    <string name="control_upload_requirement">Спочатку приєднайтесь до групи QQ, потім натисніть Поділитися, щоб поділитися контролером та його інформацією з адміністратором і дочекатися перевірки. Зв’яжіться з адміністратором, щоб повідомити категорію вашого контролера.</string>
+    <string name="control_upload_requirement">Натисніть Поділитися, щоб поділитися контролером та його інформацією у вигляді файлу, а потім надішліть файл розробнику на перевірку.</string>
     <string name="control_info_author">Автор:</string>
     <string name="control_info_icon">Іконка:</string>
     <string name="control_info_lang">Мова:</string>

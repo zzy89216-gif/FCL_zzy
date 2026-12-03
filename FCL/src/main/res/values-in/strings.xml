@@ -40,7 +40,6 @@
     <string name="plugin_miolibpatcher_asm">Pintu belakang ASM</string>
     <string name="plugin_miolibpatcher_asm_desc">Menghapus pemeriksaan API ASM 5.0.4 untuk mendukung mod lama seperti AE1 (memengaruhi semua mod ASM 5.0.4, gunakan dengan hati-hati)</string>
     <string name="plugin_env_config">Konfigurasi</string>
-    <string name="about_sponsor">Sponsor</string>
     <string name="about_source">Sumber Terbuka</string>
     <string name="about_desc">FCL_zzy adalah Launcher Minecraft Android, memungkinkan pengguna untuk meluncurkan Minecraft: Java Edition di perangkat Android.\n\nFCL_zzy dikembangkan oleh zzy89216-gif.\n\nSebagian besar fitur FCL_zzy dimodifikasi berdasarkan HMCLCore.\n\nAplikasi ini meminjam dan mengutip beberapa kode dari PojavLauncher dan Boat, jadi jika Anda akan mendistribusikan aplikasi ini, silakan ikuti Lisensi GPL-v3.</string>
     <string name="account_add_server">Tambahkan Server Otentikasi</string>
@@ -158,8 +157,6 @@
     <string name="button_reset">Mengatur ulang</string>
     <string name="button_overwrite">Timpa</string>
     <string name="community">Komunitas</string>
-    <string name="community_hint">Bergabunglah dengan komunitas kami untuk mendapatkan versi terbaru, melaporkan bug, dll. Silakan ikuti aturan komunitas jika Anda bergabung.</string>
-    <string name="community_qq">Grup-QQ</string>
     <string name="control_copy">Salinan Tata Letak</string>
     <string name="control_create">Buat Pengontrol</string>
     <string name="control_delete">Apakah Anda yakin ingin menghapus pengontrol ini?</string>
@@ -176,7 +173,7 @@
     <string name="control_import_failed">Gagal mengimpor pengontrol!</string>
     <string name="control_upgrade">Pengontrol: %s adalah pengontrol yang sudah usang, mungkin menimbulkan beberapa bug yang tidak diketahui, tetapi kami masih mendukungnya. Apakah Anda ingin memindahkannya ke versi yang lebih baru?</string>
     <string name="control_incompatible">Pengontrol: %s adalah pengontrol yang tidak kompatibel, ini mungkin disebabkan oleh versi peluncur yang terlalu rendah atau versi pengontrol yang terlalu rendah, harap periksa.</string>
-    <string name="control_upload_requirement">Silakan bergabung dengan grup QQ terlebih dahulu, lalu klik Bagikan untuk membagikan pengontrol dan informasinya kepada administrator dan tunggu peninjauan. Silakan hubungi administrator untuk memberi tahu kategori pengontrol Anda.</string>
+    <string name="control_upload_requirement">Klik Bagikan untuk membagikan pengontrol dan informasinya sebagai berkas, lalu kirim berkas tersebut kepada pengembang untuk ditinjau.</string>
     <string name="control_info_author">Penulis:</string>
     <string name="control_info_icon">Ikon:</string>
     <string name="control_info_lang">Bahasa:</string>
