@@ -1,17 +1,17 @@
 {
-  "id": 1,
+  "id": 2,
   "significant": false,
   "outdated": false,
   "minVersion": -1,
   "maxVersion": -1,
   "specificLang": [],
   "title": [
-    { "lang": "zh", "text": "欢迎来到 FCL_zzy" },
-    { "lang": "en", "text": "Welcome to FCL_zzy" }
+    { "lang": "zh", "text": "FCL_zzy 目前是测试版" },
+    { "lang": "en", "text": "FCL_zzy is in beta" }
   ],
-  "date": "2026-12-03",
+  "date": "2026.12.03",
   "content": [
-    { "lang": "zh", "text": "这是 FCL_zzy 的公告位。修改本仓库根目录的 announcement_v2.txt 即可更新首页公告（记得递增 id，否则老用户不会看到新公告）。" },
-    { "lang": "en", "text": "This is the FCL_zzy announcement slot. Edit announcement_v2.txt in the repository root to update it (increment id, otherwise users who hid the old one will not see it)." }
+    { "lang": "zh", "text": "FCL_zzy 目前仍处于测试阶段（beta），适合尝鲜和测试用途。如果你想长期稳定使用，建议改用我的另一个项目 ZyNova：github.com/zzy89216-gif/ZyNova" },
+    { "lang": "en", "text": "FCL_zzy is still in beta, meant for trying out and testing. For long-term daily use, please use my other project ZyNova instead: github.com/zzy89216-gif/ZyNova" }
   ]
 }
