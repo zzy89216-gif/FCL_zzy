@@ -12,9 +12,6 @@
 
 </div>
 
-🌍 **语言**  
-简体中文 | [English](./README_EN.md) | [Русский язык](./README_RU.md)
-
 > ✨ **项目简介**  
 > 「zzy_FCL」是由 [zzy89216-gif](https://github.com/zzy89216-gif) 维护的 Android 平台 Minecraft: Java Edition 启动器，基于 [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) 的个人长期修改版。启动器沿用 [HMCL](https://github.com/HMCL-dev/HMCL) 的核心功能，使用 [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android)（PojavLauncher 系）后端，让您能在移动设备上畅玩 Java 版 MC，支持模组加载与全版本运行。
 
