@@ -37,7 +37,9 @@ public class AccountUI extends FCLCommonUI implements View.OnClickListener {
         addMicrosoftAccount = findViewById(R.id.microsoft);
         addLoginServer = findViewById(R.id.add_login_server);
         addOfflineAccount.setOnClickListener(this);
-        addMicrosoftAccount.setOnClickListener(this);
+        // 微软登录入口暂时下架：仅隐藏"添加微软账户"选项，离线/外置登录及已有微软账户的显示、刷新均不受影响；
+        // 将来恢复时删除下一行（或改回 View.VISIBLE）即可
+        addMicrosoftAccount.setVisibility(View.GONE);
         addLoginServer.setOnClickListener(this);
 
         recyclerView = findViewById(R.id.recycler_view);

@@ -1,15 +1,15 @@
-Fold Craft Launcher Kullanıcı Sözleşmesi
+FCL_zzy Kullanıcı Sözleşmesi
 
 Sürüm: 2
 Son güncelleme: 23 Ekim 2026
 
-Fold Craft Launcher'a ("FCL") hoş geldiniz. FCL, FCL-Team tarafından geliştirilen, Minecraft: Java Edition için ücretsiz ve açık kaynaklı bir başlatıcıdır. FCL'yi kullanmadan önce bu sözleşmeyi ve Gizlilik Politikası'nı dikkatlice okuyun. "Kabul et ve devam et" düğmesine dokunarak bu sözleşmeyi ve Gizlilik Politikası'nı okuduğunuzu, anladığınızı ve tamamını kabul ettiğinizi onaylamış olursunuz. Kabul etmiyorsanız FCL'yi kullanmayın.
+FCL_zzy, Fold Craft Launcher (FCL-Team, GPL-3.0) temel alınarak değiştirilmiş bir başlatıcıdır. Bu sözleşme FCL_zzy için geçerlidir. FCL_zzy'a ("FCL") hoş geldiniz. FCL, zzy89216-gif tarafından geliştirilen, Minecraft: Java Edition için ücretsiz ve açık kaynaklı bir başlatıcıdır. FCL'yi kullanmadan önce bu sözleşmeyi ve Gizlilik Politikası'nı dikkatlice okuyun. "Kabul et ve devam et" düğmesine dokunarak bu sözleşmeyi ve Gizlilik Politikası'nı okuduğunuzu, anladığınızı ve tamamını kabul ettiğinizi onaylamış olursunuz. Kabul etmiyorsanız FCL'yi kullanmayın.
 
 1. Yazılım lisansı
 
 1) FCL, GNU Genel Kamu Lisansı sürüm 3 (GPL-3.0) kapsamında yayımlanan özgür bir yazılımdır. Bu sözleşme, GPL-3.0 kapsamında sahip olduğunuz hakları sınırlamaz. Bu sözleşme ile GPL-3.0 arasında çelişki olması durumunda GPL-3.0 geçerlidir. Kaynak kodu:
-https://github.com/FCL-Team/FoldCraftLauncher
-2) FCL ücretsiz olarak sunulur ve FCL-Team kullanımı için hiçbir zaman ücret talep etmez. Projeyi isteğe bağlı olarak destekleyebilirsiniz.
+https://github.com/zzy89216-gif/FCL_zzy
+2) FCL ücretsiz olarak sunulur ve zzy89216-gif kullanımı için hiçbir zaman ücret talep etmez. Projeyi isteğe bağlı olarak destekleyebilirsiniz.
 3) FCL'nin kullandığı üçüncü taraf bileşenler kendi lisanslarına tabidir.
 
 2. Minecraft ile ilişki
@@ -35,7 +35,7 @@ FCL'yi kullanırken şunları kabul edersiniz:
 5. Üçüncü taraf içerik ve hizmetler
 
 1) FCL aracılığıyla edinilen modlar, mod paketleri, kaynak paketleri, gölgelendirici paketleri, dünyalar, görünümler, kontrol düzenleri ve diğer içerikler üçüncü taraflarca sağlanır ve asıl sahiplerine aittir. İlgili lisanslara uyun.
-2) FCL'nin bağlandığı indirme kaynakları, içerik platformları, hesap hizmetleri, çok oyunculu düğümler ve diğer hizmetler, ilgili işletmecileri tarafından sağlanır. FCL-Team bu hizmetlerin erişilebilirliğinden, güvenliğinden, yasallığından veya içeriğinden sorumlu değildir; bu hizmetlerin kullanım koşullarına uymanız gerekir.
+2) FCL'nin bağlandığı indirme kaynakları, içerik platformları, hesap hizmetleri, çok oyunculu düğümler ve diğer hizmetler, ilgili işletmecileri tarafından sağlanır. zzy89216-gif bu hizmetlerin erişilebilirliğinden, güvenliğinden, yasallığından veya içeriğinden sorumlu değildir; bu hizmetlerin kullanım koşullarına uymanız gerekir.
 3) FCL üçüncü taraf içerikleri incelemez. Üçüncü taraf içerikleri kendi sorumluluğunuzda kullanırsınız.
 4) FCL üçüncü taraf tanıtımları veya sponsorluk bağlantıları içerebilir. İlgili hizmetler üçüncü taraflarca sağlanır.
 
@@ -47,16 +47,16 @@ FCL'yi kullanırken şunları kabul edersiniz:
 
 7. Sorumluluğun sınırlandırılması
 
-Yürürlükteki hukukun izin verdiği azami ölçüde, FCL-Team ve katkıda bulunanlar, FCL'nin kullanılmasından veya kullanılamamasından doğan doğrudan, dolaylı, arızi, özel veya sonuç niteliğindeki hiçbir zarardan sorumlu değildir.
+Yürürlükteki hukukun izin verdiği azami ölçüde, zzy89216-gif ve katkıda bulunanlar, FCL'nin kullanılmasından veya kullanılamamasından doğan doğrudan, dolaylı, arızi, özel veya sonuç niteliğindeki hiçbir zarardan sorumlu değildir.
 
 8. Fikrî mülkiyet
 
-1) FCL'nin kaynak kodu, adı ve simgesi üzerindeki haklar FCL-Team'e ve katkıda bulunanlara aittir. Kaynak kodunun kullanımı GPL-3.0'a tabidir.
+1) FCL'nin kaynak kodu, adı ve simgesi üzerindeki haklar zzy89216-gif'e ve katkıda bulunanlara aittir. Kaynak kodunun kullanımı GPL-3.0'a tabidir.
 2) FCL'de adı geçen üçüncü taraf ticari markaları, adları ve logoları ilgili sahiplerine aittir.
 
 9. Değişiklikler ve fesih
 
-1) FCL-Team, yasalar, düzenlemeler veya özellikler değiştikçe bu sözleşmeyi güncelleyebilir. Güncellemeden sonra FCL, açılışta yeni sürümü gösterir ve onayınızı yeniden ister.
+1) zzy89216-gif, yasalar, düzenlemeler veya özellikler değiştikçe bu sözleşmeyi güncelleyebilir. Güncellemeden sonra FCL, açılışta yeni sürümü gösterir ve onayınızı yeniden ister.
 2) FCL'yi kullanmayı istediğiniz zaman bırakabilir ve kaldırabilirsiniz.
 
 10. Diğer hükümler
@@ -65,4 +65,4 @@ Yürürlükteki hukukun izin verdiği azami ölçüde, FCL-Team ve katkıda bulu
 2) Bu sözleşmenin herhangi bir hükmünün geçersiz sayılması, diğer hükümlerin geçerliliğini etkilemez.
 3) Bu sözleşme birden fazla dilde sunulmaktadır. Dil sürümleri arasında farklılık olması durumunda Basitleştirilmiş Çince sürüm esas alınır.
 4) Sorularınız varsa bize şu adresten ulaşın:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues

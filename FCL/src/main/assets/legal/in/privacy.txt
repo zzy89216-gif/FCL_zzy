@@ -1,20 +1,20 @@
-Kebijakan Privasi Fold Craft Launcher
+Kebijakan Privasi FCL_zzy
 
 Versi: 2
 Terakhir diperbarui: 23 Oktober 2026
 
-Fold Craft Launcher ("FCL") adalah peluncur sumber terbuka untuk Minecraft: Java Edition yang dikembangkan oleh FCL-Team. Kami peduli terhadap privasi Anda. Kebijakan ini menjelaskan informasi apa saja yang diproses oleh FCL, alasannya, ke mana informasi tersebut dikirim, dan bagaimana Anda dapat mengelolanya. Harap baca dengan saksama sebelum menggunakan FCL.
+FCL_zzy ("FCL") adalah peluncur sumber terbuka untuk Minecraft: Java Edition yang dikembangkan oleh zzy89216-gif. Kami peduli terhadap privasi Anda. Kebijakan ini menjelaskan informasi apa saja yang diproses oleh FCL, alasannya, ke mana informasi tersebut dikirim, dan bagaimana Anda dapat mengelolanya. Harap baca dengan saksama sebelum menggunakan FCL.
 
 1. Ikhtisar
 
-1) FCL tidak memiliki sistem akun sendiri. FCL-Team tidak menjual atau menyewakan informasi pribadi Anda.
+1) FCL tidak memiliki sistem akun sendiri. zzy89216-gif tidak menjual atau menyewakan informasi pribadi Anda.
 2) FCL tidak menyertakan SDK pihak ketiga apa pun untuk analitik, iklan, atau notifikasi push.
 3) Sebagian besar data hanya tersimpan di perangkat Anda. Hanya ketika Anda menggunakan fitur daring, perangkat Anda terhubung langsung ke layanan terkait, dan layanan tersebut menerima informasi permintaan jaringan seperti alamat IP Anda.
 4) Sebelum Anda menyetujui kebijakan ini dan Perjanjian Pengguna, FCL tidak meminta izin apa pun dan tidak terhubung ke internet.
 
 2. Informasi yang disimpan di perangkat Anda
 
-FCL memproses dan menyimpan informasi berikut di perangkat Anda. FCL-Team tidak dapat mengaksesnya.
+FCL memproses dan menyimpan informasi berikut di perangkat Anda. zzy89216-gif tidak dapat mengaksesnya.
 
 1) Informasi akun: nama pengguna dan UUID akun luring; nama pengguna, UUID, informasi skin, dan kredensial masuk (seperti token akses dan token pembaruan) akun Microsoft dan akun autentikasi eksternal. Informasi akun disimpan di penyimpanan privat aplikasi FCL dan hanya digunakan untuk masuk ke layanan terkait dan menjalankan game.
 2) Data game: versi game, mod, modpack, paket sumber daya, paket shader, dunia, tangkapan layar, tata letak kontrol, dan file serupa. Data ini disimpan di folder FCL pada penyimpanan bersama atau di penyimpanan khusus aplikasi FCL. File di penyimpanan bersama dapat diakses oleh pengelola file dan aplikasi lain yang memiliki izin penyimpanan.
@@ -23,7 +23,7 @@ FCL memproses dan menyimpan informasi berikut di perangkat Anda. FCL-Team tidak 
 
 3. Fitur daring dan layanan pihak ketiga
 
-Saat Anda menggunakan fitur di bawah ini, perangkat Anda terhubung langsung ke layanan terkait. Layanan tersebut menerima alamat IP Anda dan konten yang diperlukan untuk memenuhi permintaan (seperti file yang diminta atau kata kunci pencarian), dan sebagian permintaan juga menyertakan versi FCL. Layanan ini dioperasikan oleh pihak ketiga atau proyek sumber terbuka lain dan memproses informasi sesuai kebijakan privasinya masing-masing. FCL-Team tidak memiliki kendali atas layanan tersebut.
+Saat Anda menggunakan fitur di bawah ini, perangkat Anda terhubung langsung ke layanan terkait. Layanan tersebut menerima alamat IP Anda dan konten yang diperlukan untuk memenuhi permintaan (seperti file yang diminta atau kata kunci pencarian), dan sebagian permintaan juga menyertakan versi FCL. Layanan ini dioperasikan oleh pihak ketiga atau proyek sumber terbuka lain dan memproses informasi sesuai kebijakan privasinya masing-masing. zzy89216-gif tidak memiliki kendali atas layanan tersebut.
 
 1) Pemeriksaan pembaruan dan pengumuman: FCL secara otomatis mengambil informasi versi dan pengumuman peluncur dari GitHub, atau dari Gitee jika bahasa antarmuka adalah bahasa Tionghoa.
 2) Unduhan game dan pemuat mod: saat mengunduh game, aset, pustaka, dan pemuat mod, FCL terhubung, sesuai sumber unduhan yang Anda pilih, ke server resmi Mojang dan Microsoft, mirror BMCLAPI, serta server atau mirror Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine, Cleanroom dan repositori dependensinya, termasuk layanan metadata yang disediakan oleh HMCL.
@@ -76,6 +76,6 @@ Kebijakan ini dapat diperbarui seiring perubahan fitur FCL. Setelah pembaruan, F
 9. Hubungi kami
 
 Jika Anda memiliki pertanyaan tentang kebijakan ini, silakan hubungi kami di:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues
 
 Kebijakan ini tersedia dalam beberapa bahasa. Jika terdapat perbedaan antarversi bahasa, yang berlaku adalah versi bahasa Tionghoa Sederhana.

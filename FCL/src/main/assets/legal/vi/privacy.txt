@@ -1,20 +1,20 @@
-Chính sách quyền riêng tư Fold Craft Launcher
+Chính sách quyền riêng tư FCL_zzy
 
 Phiên bản: 2
 Cập nhật lần cuối: ngày 23 tháng 10 năm 2026
 
-Fold Craft Launcher ("FCL") là một trình khởi chạy mã nguồn mở dành cho Minecraft: Java Edition do FCL-Team phát triển. Chúng tôi coi trọng quyền riêng tư của bạn. Chính sách này giải thích FCL xử lý những thông tin nào, vì sao, thông tin được gửi đến đâu và bạn có thể quản lý chúng như thế nào. Vui lòng đọc kỹ trước khi sử dụng FCL.
+FCL_zzy ("FCL") là một trình khởi chạy mã nguồn mở dành cho Minecraft: Java Edition do zzy89216-gif phát triển. Chúng tôi coi trọng quyền riêng tư của bạn. Chính sách này giải thích FCL xử lý những thông tin nào, vì sao, thông tin được gửi đến đâu và bạn có thể quản lý chúng như thế nào. Vui lòng đọc kỹ trước khi sử dụng FCL.
 
 1. Tổng quan
 
-1) FCL không có hệ thống tài khoản riêng. FCL-Team không bán hay cho thuê thông tin cá nhân của bạn.
+1) FCL không có hệ thống tài khoản riêng. zzy89216-gif không bán hay cho thuê thông tin cá nhân của bạn.
 2) FCL không tích hợp bất kỳ SDK phân tích, quảng cáo hay thông báo đẩy nào của bên thứ ba.
 3) Phần lớn dữ liệu chỉ được lưu trên thiết bị của bạn. Chỉ khi bạn sử dụng các tính năng trực tuyến, thiết bị của bạn mới kết nối trực tiếp đến các dịch vụ tương ứng, và các dịch vụ này sẽ nhận được thông tin yêu cầu mạng như địa chỉ IP của bạn.
 4) Trước khi bạn đồng ý với chính sách này và Thỏa thuận người dùng, FCL không yêu cầu bất kỳ quyền nào và không kết nối Internet.
 
 2. Thông tin được lưu trên thiết bị của bạn
 
-FCL xử lý và lưu trữ các thông tin sau trên thiết bị của bạn. FCL-Team không thể truy cập các thông tin này.
+FCL xử lý và lưu trữ các thông tin sau trên thiết bị của bạn. zzy89216-gif không thể truy cập các thông tin này.
 
 1) Thông tin tài khoản: tên người dùng và UUID của tài khoản ngoại tuyến; tên người dùng, UUID, thông tin skin và thông tin đăng nhập (như mã truy cập và mã làm mới) của tài khoản Microsoft và tài khoản xác thực bên ngoài. Thông tin tài khoản được lưu trong bộ nhớ riêng của ứng dụng FCL và chỉ dùng để đăng nhập vào dịch vụ tương ứng và khởi chạy trò chơi.
 2) Dữ liệu trò chơi: các phiên bản trò chơi, mod, gói mod, gói tài nguyên, gói shader, thế giới, ảnh chụp màn hình, bố cục điều khiển và các tệp tương tự. Chúng được lưu trong thư mục FCL ở bộ nhớ dùng chung hoặc trong bộ nhớ dành riêng cho ứng dụng FCL. Các tệp trong bộ nhớ dùng chung có thể bị trình quản lý tệp và các ứng dụng khác có quyền bộ nhớ truy cập.
@@ -23,7 +23,7 @@ FCL xử lý và lưu trữ các thông tin sau trên thiết bị của bạn. 
 
 3. Tính năng trực tuyến và dịch vụ của bên thứ ba
 
-Khi bạn sử dụng các tính năng dưới đây, thiết bị của bạn kết nối trực tiếp đến các dịch vụ tương ứng. Các dịch vụ này nhận địa chỉ IP của bạn và nội dung cần thiết để thực hiện yêu cầu (như tệp được yêu cầu hoặc từ khóa tìm kiếm), và một số yêu cầu còn kèm theo phiên bản FCL. Các dịch vụ này do bên thứ ba hoặc các dự án mã nguồn mở khác vận hành và xử lý thông tin theo chính sách quyền riêng tư của riêng họ. FCL-Team không kiểm soát được các dịch vụ này.
+Khi bạn sử dụng các tính năng dưới đây, thiết bị của bạn kết nối trực tiếp đến các dịch vụ tương ứng. Các dịch vụ này nhận địa chỉ IP của bạn và nội dung cần thiết để thực hiện yêu cầu (như tệp được yêu cầu hoặc từ khóa tìm kiếm), và một số yêu cầu còn kèm theo phiên bản FCL. Các dịch vụ này do bên thứ ba hoặc các dự án mã nguồn mở khác vận hành và xử lý thông tin theo chính sách quyền riêng tư của riêng họ. zzy89216-gif không kiểm soát được các dịch vụ này.
 
 1) Kiểm tra cập nhật và thông báo: FCL tự động lấy thông tin phiên bản và thông báo của trình khởi chạy từ GitHub, hoặc từ Gitee khi ngôn ngữ giao diện là tiếng Trung.
 2) Tải trò chơi và trình tải mod: khi tải trò chơi, tài nguyên, thư viện và trình tải mod, tùy theo nguồn tải xuống bạn chọn, FCL kết nối đến các máy chủ chính thức của Mojang và Microsoft, máy chủ gương BMCLAPI, cùng các máy chủ hoặc máy chủ gương của Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine, Cleanroom và các kho phụ thuộc của chúng, bao gồm dịch vụ siêu dữ liệu do HMCL cung cấp.
@@ -76,6 +76,6 @@ Chính sách này có thể được cập nhật khi các tính năng của FCL
 9. Liên hệ
 
 Nếu bạn có thắc mắc về chính sách này, vui lòng liên hệ với chúng tôi tại:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues
 
 Chính sách này được cung cấp bằng nhiều ngôn ngữ. Nếu các phiên bản ngôn ngữ có sự khác biệt, phiên bản tiếng Trung giản thể sẽ được ưu tiên.

@@ -2,21 +2,25 @@
     <img width="75" src="/FCL/src/main/res/drawable/img_app.png"></img>
 </div>
 
-<h1 align="center">zzy_FCL</h1>
+<h1 align="center">FCL_zzy</h1>
 
 <div align="center">
 
-[![Android CI](https://github.com/zzy89216-gif/FCL/actions/workflows/build.yml/badge.svg)](https://github.com/zzy89216-gif/FCL/actions/workflows/build.yml)
-![Downloads](https://img.shields.io/github/downloads/zzy89216-gif/FCL/total?style=flat-square&color=f18cb9)
-![Release](https://img.shields.io/github/v/release/zzy89216-gif/FCL?style=flat-square&color=f18cb9)
+[![Android CI](https://github.com/zzy89216-gif/FCL_zzy/actions/workflows/build.yml/badge.svg)](https://github.com/zzy89216-gif/FCL_zzy/actions/workflows/build.yml)
+![Downloads](https://img.shields.io/github/downloads/zzy89216-gif/FCL_zzy/total?style=flat-square&color=f18cb9)
+![Release](https://img.shields.io/github/v/release/zzy89216-gif/FCL_zzy?style=flat-square&color=f18cb9&include_prereleases)
+
+[![Discord](https://img.shields.io/badge/Discord-red?logo=discord&logoColor=white)](https://discord.gg/dbHTApYNYJ)
 
 </div>
 
 > ✨ **项目简介**  
-> 「zzy_FCL」是由 [zzy89216-gif](https://github.com/zzy89216-gif) 维护的 Android 平台 Minecraft: Java Edition 启动器，基于 [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) 的个人长期修改版。启动器沿用 [HMCL](https://github.com/HMCL-dev/HMCL) 的核心功能，使用 [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android)（PojavLauncher 系）后端，让您能在移动设备上畅玩 Java 版 MC，支持模组加载与全版本运行。
+> 「FCL_zzy」是由 [zzy89216-gif](https://github.com/zzy89216-gif) 维护的 Android 平台 Minecraft: Java Edition 启动器，基于 [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher) 的个人长期修改版。启动器沿用 [HMCL](https://github.com/HMCL-dev/HMCL) 的核心功能，使用 [Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android)（PojavLauncher 系）后端，让您能在移动设备上畅玩 Java 版 MC，支持模组加载与全版本运行。
 
 > 📌 **关于本仓库**  
-> 这是我的个人长期项目，会在 FCL 的基础上持续加入自己的修改与功能。使用问题或建议请到 [Issues](https://github.com/zzy89216-gif/FCL/issues) 提出。
+> 这是我的个人长期项目，会在 FCL 的基础上持续加入自己的修改与功能。使用问题或建议请到 [Issues](https://github.com/zzy89216-gif/FCL_zzy/issues) 提出，也欢迎加入 [Discord 社区](https://discord.gg/dbHTApYNYJ) 交流。
+
+> 📚 **维护者入口**：构建、签名、发版、公告与更新配置等维护信息见 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)。
 
 ---
 

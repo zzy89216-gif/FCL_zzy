@@ -1,20 +1,20 @@
-Política de Privacidade do Fold Craft Launcher
+Política de Privacidade do FCL_zzy
 
 Versão: 2
 Última atualização: 23 de outubro de 2026
 
-O Fold Craft Launcher ("FCL") é um launcher de código aberto para Minecraft: Java Edition desenvolvido pela FCL-Team. Nós nos importamos com a sua privacidade. Esta política explica quais informações o FCL processa, por quê, para onde elas são enviadas e como você pode gerenciá-las. Leia-a com atenção antes de usar o FCL.
+O FCL_zzy ("FCL") é um launcher de código aberto para Minecraft: Java Edition desenvolvido pelo zzy89216-gif. Nós nos importamos com a sua privacidade. Esta política explica quais informações o FCL processa, por quê, para onde elas são enviadas e como você pode gerenciá-las. Leia-a com atenção antes de usar o FCL.
 
 1. Visão geral
 
-1) O FCL não tem sistema de contas próprio. A FCL-Team não vende nem aluga suas informações pessoais.
+1) O FCL não tem sistema de contas próprio. A zzy89216-gif não vende nem aluga suas informações pessoais.
 2) O FCL não inclui nenhum SDK de terceiros para análise, publicidade ou notificações push.
 3) A maior parte dos dados fica no seu dispositivo. Somente quando você usa recursos online o seu dispositivo se conecta diretamente aos serviços correspondentes, que recebem informações da requisição de rede, como o seu endereço IP.
 4) O FCL não solicita nenhuma permissão nem se conecta à internet antes de você concordar com esta política e com o Contrato do Usuário.
 
 2. Informações armazenadas no seu dispositivo
 
-O FCL processa e armazena as seguintes informações no seu dispositivo. A FCL-Team não tem acesso a elas.
+O FCL processa e armazena as seguintes informações no seu dispositivo. A zzy89216-gif não tem acesso a elas.
 
 1) Informações de conta: nomes de usuário e UUIDs de contas offline; nomes de usuário, UUIDs, informações de skin e credenciais de login (como tokens de acesso e tokens de atualização) de contas Microsoft e de contas de autenticação externa. As informações de conta ficam no armazenamento privado do aplicativo FCL e são usadas apenas para entrar nos serviços correspondentes e iniciar o jogo.
 2) Dados do jogo: versões do jogo, mods, modpacks, pacotes de recursos, pacotes de shaders, mundos, capturas de tela, layouts de controle e arquivos semelhantes. Eles ficam na pasta FCL do armazenamento compartilhado ou no armazenamento específico do aplicativo FCL. Arquivos no armazenamento compartilhado podem ser acessados por gerenciadores de arquivos e outros aplicativos com permissão de armazenamento.
@@ -23,7 +23,7 @@ O FCL processa e armazena as seguintes informações no seu dispositivo. A FCL-T
 
 3. Recursos online e serviços de terceiros
 
-Quando você usa os recursos abaixo, o seu dispositivo se conecta diretamente aos serviços correspondentes. Esses serviços recebem o seu endereço IP e o conteúdo necessário para atender à requisição (como o arquivo solicitado ou os termos de pesquisa), e algumas requisições também incluem a versão do FCL. Esses serviços são operados por terceiros ou por outros projetos de código aberto e tratam as informações conforme suas próprias políticas de privacidade. A FCL-Team não tem controle sobre eles.
+Quando você usa os recursos abaixo, o seu dispositivo se conecta diretamente aos serviços correspondentes. Esses serviços recebem o seu endereço IP e o conteúdo necessário para atender à requisição (como o arquivo solicitado ou os termos de pesquisa), e algumas requisições também incluem a versão do FCL. Esses serviços são operados por terceiros ou por outros projetos de código aberto e tratam as informações conforme suas próprias políticas de privacidade. A zzy89216-gif não tem controle sobre eles.
 
 1) Verificação de atualizações e avisos: o FCL obtém automaticamente informações de versão e avisos do launcher no GitHub, ou no Gitee quando o idioma da interface é chinês.
 2) Download do jogo e de carregadores de mods: ao baixar o jogo, assets, bibliotecas e carregadores de mods, o FCL se conecta, conforme a fonte de download que você escolher, aos servidores oficiais da Mojang e da Microsoft, ao espelho BMCLAPI e a servidores ou espelhos do Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine, Cleanroom e de seus repositórios de dependências, incluindo o serviço de metadados fornecido pelo HMCL.
@@ -76,6 +76,6 @@ Esta política pode ser atualizada conforme os recursos do FCL mudarem. Após um
 9. Contato
 
 Se tiver dúvidas sobre esta política, fale conosco em:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues
 
 Esta política está disponível em vários idiomas. Em caso de divergência entre as versões, prevalece a versão em chinês simplificado.

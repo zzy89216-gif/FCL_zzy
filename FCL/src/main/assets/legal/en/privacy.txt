@@ -1,20 +1,20 @@
-Fold Craft Launcher Privacy Policy
+FCL_zzy Privacy Policy
 
 Version: 2
 Last updated: October 23, 2026
 
-Fold Craft Launcher ("FCL") is an open-source launcher for Minecraft: Java Edition developed by FCL-Team. We care about your privacy. This policy explains what information FCL processes, why it does so, where the information is sent, and how you can manage it. Please read it carefully before using FCL.
+FCL_zzy ("FCL") is an open-source launcher for Minecraft: Java Edition developed by zzy89216-gif. We care about your privacy. This policy explains what information FCL processes, why it does so, where the information is sent, and how you can manage it. Please read it carefully before using FCL.
 
 1. Overview
 
-1) FCL has no account system. FCL-Team does not sell or rent your personal information.
+1) FCL has no account system. zzy89216-gif does not sell or rent your personal information.
 2) FCL does not include any third-party analytics, advertising or push notification SDKs.
 3) Most data stays on your device. Only when you use online features does your device connect directly to the corresponding services, which then receive network request information such as your IP address.
 4) FCL does not request any permission or connect to the internet until you agree to this policy and the User Agreement.
 
 2. Information stored on your device
 
-FCL processes and stores the following information on your device. FCL-Team has no access to it.
+FCL processes and stores the following information on your device. zzy89216-gif has no access to it.
 
 1) Account information: usernames and UUIDs of offline accounts; usernames, UUIDs, skin information and sign-in credentials (such as access tokens and refresh tokens) of Microsoft accounts and external authentication accounts. Account information is stored in the private app storage of FCL and is used only to sign in to the corresponding services and launch the game.
 2) Game data: game versions, mods, modpacks, resource packs, shader packs, worlds, screenshots, control layouts and similar files. They are stored in the FCL folder on shared storage or in the app-specific storage of FCL. Files on shared storage may be accessible to file managers and other apps that have storage permission.
@@ -23,7 +23,7 @@ FCL processes and stores the following information on your device. FCL-Team has 
 
 3. Online features and third-party services
 
-When you use the following features, your device connects directly to the corresponding services. These services receive your IP address and the content needed to fulfill the request (such as the requested file or search keywords), and some requests also include the FCL version. These services are operated by third parties or other open-source projects and process information under their own privacy policies. FCL-Team has no control over them.
+When you use the following features, your device connects directly to the corresponding services. These services receive your IP address and the content needed to fulfill the request (such as the requested file or search keywords), and some requests also include the FCL version. These services are operated by third parties or other open-source projects and process information under their own privacy policies. zzy89216-gif has no control over them.
 
 1) Update checks and announcements: FCL automatically fetches version information and launcher announcements from GitHub, or from Gitee when the interface language is Chinese.
 2) Game and mod loader downloads: when downloading the game, assets, libraries and mod loaders, FCL connects, depending on the download source you choose, to the official servers of Mojang and Microsoft, the BMCLAPI mirror, and servers or mirrors of Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine, Cleanroom and their dependency repositories, including the metadata service provided by HMCL.
@@ -76,6 +76,6 @@ This policy may be updated as the features of FCL change. After an update, FCL s
 9. Contact us
 
 If you have any questions about this policy, please let us know at:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues
 
 This policy is available in several languages. If the language versions differ, the Simplified Chinese version prevails.

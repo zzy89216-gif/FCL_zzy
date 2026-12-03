@@ -42,7 +42,6 @@ android {
         localProperty = Properties()
         file("${rootDir}/local.properties").inputStream().use { localProperty.load(it) }
     }
-    val pwd = System.getenv("FCL_KEYSTORE_PASSWORD") ?: localProperty?.getProperty("pwd")
     val curseApiKey = System.getenv("CURSE_API_KEY") ?: localProperty?.getProperty("curse.api.key")
     val oauthApiKey = System.getenv("OAUTH_API_KEY") ?: localProperty?.getProperty("oauth.api.key")
     // 命令行 -Darch 优先；local.properties 仅在命令行未指定时生效
@@ -54,17 +53,19 @@ android {
         System.setProperty("arch", "arm64")
 
     signingConfigs {
+        // FCL_zzy 签名：keystore 随仓库分发，文件名与密码均可用环境变量覆盖；
+        // 未配置环境变量（或 CI 里 secret 缺省为空串）时回退内置默认值，保证任何机器 clone 下来直接能构建
         create("FCLKey") {
-            storeFile = file("../key-store.jks")
-            storePassword = pwd
-            keyAlias = "FCL-Key"
-            keyPassword = pwd
+            storeFile = file("../${System.getenv("FCL_RELEASE_STORE_FILE")?.takeUnless { it.isBlank() } ?: "fclzzy-release.jks"}")
+            storePassword = System.getenv("FCL_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-2026"
+            keyAlias = "fclzzy"
+            keyPassword = System.getenv("FCL_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-2026"
         }
         create("FCLDebugKey") {
-            storeFile = file("../debug-key.jks")
-            storePassword = "FCL-Debug"
-            keyAlias = "FCL-Debug"
-            keyPassword = "FCL-Debug"
+            storeFile = file("../${System.getenv("FCL_DEBUG_STORE_FILE")?.takeUnless { it.isBlank() } ?: "fclzzy-debug.jks"}")
+            storePassword = System.getenv("FCL_DEBUG_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-Debug"
+            keyAlias = "fclzzy-debug"
+            keyPassword = System.getenv("FCL_DEBUG_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-Debug"
         }
         // minSdk 26 ≥ 24，v1 已无必要，统一启用 v2 + v3 签名方案
         configureEach {
@@ -75,11 +76,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.tungsten.fcl"
+        applicationId = "com.zzy.fclzzy"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.targetSdk.get().toInt()
-        versionCode = 1350
-        versionName = "1.3.5.0"
+        versionCode = 1
+        versionName = "0.0.1-beta"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         externalNativeBuild {
             cmake {
@@ -97,14 +98,14 @@ android {
         }
         getByName("debug") {
             isMinifyEnabled = false
-            signingConfig = signingConfigs.getByName("FCLKey")
+            signingConfig = signingConfigs.getByName("FCLDebugKey")
         }
         create("fordebug") {
             initWith(getByName("debug"))
             applicationIdSuffix = ".debug"
             signingConfig = signingConfigs.getByName("FCLDebugKey")
             // 与 FileProvider authority（${applicationId}.provider）保持一致（原 FCLLibrary 模块的 resValue）
-            resValue("string", "file_browser_provider", "com.tungsten.fcl.debug.provider")
+            resValue("string", "file_browser_provider", "com.zzy.fclzzy.debug.provider")
         }
         configureEach {
             resValue("string", "app_version", defaultConfig.versionName.toString())
@@ -212,7 +213,7 @@ androidComponents {
             if (output is com.android.build.api.variant.impl.VariantOutputImpl) {
                 (output.getFilter(ABI)?.identifier ?: "all").let { abi ->
                     output.outputFileName =
-                        "FCL-${variant.buildType}-${project.android.defaultConfig.versionName}-${abi}.apk"
+                        "FCL_zzy-${variant.buildType}-${project.android.defaultConfig.versionName}-${abi}.apk"
                 }
             }
         }
@@ -350,7 +351,9 @@ tasks.register("updateMap") {
                     )
 
                     it.contains("versionName") -> it.replace(
-                        Regex("\\d+(\\.\\d+)+"),
+                        // 版本名可带后缀（如 0.0.1-beta），正则须整体匹配含后缀的版本号，
+                        // 否则回写时会把 "0.0.1-beta" 腐蚀成 "0.0.1-beta-beta"
+                        Regex("\\d+(\\.\\d+)+(-[A-Za-z0-9]+)?"),
                         android.defaultConfig.versionName.toString()
                     )
 
@@ -360,7 +363,8 @@ tasks.register("updateMap") {
                     )
 
                     it.contains("url") -> it.replace(
-                        Regex("\\d+(\\.\\d+)+"),
+                        // 与 versionName 分支同理：整体匹配含后缀的版本号（tag 与文件名两处）
+                        Regex("\\d+(\\.\\d+)+(-[A-Za-z0-9]+)?"),
                         android.defaultConfig.versionName.toString()
                     )
 

@@ -13,6 +13,8 @@ jobs:
   release:
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -30,9 +32,21 @@ jobs:
             found { print }
           ' CHANGELOG.md > RELEASE_BODY.md
 
+      - name: Detect prerelease
+        id: meta
+        # tag 与 versionName 同名：版本名含 beta/alpha/rc 时标记 GitHub 预发行
+        # （releases/latest 不返回预发行版，应用内更新检测走 version_map.json，不受影响）
+        run: |
+          if echo "$GITHUB_REF_NAME" | grep -Eiq '(beta|alpha|rc)'; then
+            echo "prerelease=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Release
         uses: softprops/action-gh-release@v3
         with:
-          token: ${{ secrets.TOKEN }}
+          token: ${{ secrets.GITHUB_TOKEN }}
           files: apks/**/*.apk
           body_path: RELEASE_BODY.md
+          prerelease: ${{ steps.meta.outputs.prerelease }}

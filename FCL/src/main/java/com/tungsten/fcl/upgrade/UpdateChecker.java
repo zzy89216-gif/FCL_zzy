@@ -8,7 +8,6 @@ import android.content.pm.PackageManager;
 import android.widget.Toast;
 
 import com.google.gson.reflect.TypeToken;
-import com.mio.promo.QuarkPromo;
 import com.tungsten.fcl.R;
 import com.tungsten.fclcore.task.Schedulers;
 import com.tungsten.fclcore.task.Task;
@@ -17,13 +16,13 @@ import com.tungsten.fclcore.util.io.NetworkUtils;
 import com.tungsten.fcllibrary.util.LocaleUtils;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 public class UpdateChecker {
 
-    public static final String UPDATE_CHECK_URL = "https://raw.githubusercontent.com/FCL-Team/FoldCraftLauncher/main/version_map.json";
-    public static final String UPDATE_CHECK_URL_CN = "https://gitee.com/fcl-team/FCL-Repo/raw/main/res/version_map.json";
+    public static final String UPDATE_CHECK_URL = "https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/version_map.json";
+    // 本仓库自身即更新源，无外部 gitee 镜像；CN 入口与主 URL 保持一致，避免引用无权限的上游 FCL-Repo
+    public static final String UPDATE_CHECK_URL_CN = UPDATE_CHECK_URL;
 
     private static UpdateChecker instance;
 
@@ -94,10 +93,6 @@ public class UpdateChecker {
                 }
                 String res = NetworkUtils.doGet(NetworkUtils.toURL(LocaleUtils.isChinese(context) ? UPDATE_CHECK_URL_CN : UPDATE_CHECK_URL));
                 ArrayList<RemoteVersion> versions = JsonUtils.GSON.fromJson(res, new TypeToken<ArrayList<RemoteVersion>>(){}.getType());
-                // 顺带缓存最新网盘链接，供夸克网盘推广弹窗使用；拉取失败不会走到这里，沿用本地缓存
-                versions.stream()
-                        .max(Comparator.comparingInt(RemoteVersion::getVersionCode))
-                        .ifPresent(version -> QuarkPromo.updateNetdiskUrl(context, version.getNetdiskUrl()));
                 for (RemoteVersion version : versions) {
                     if (version.getVersionCode() > getCurrentVersionCode(context)) {
                         if (showBeta || !version.isBeta()) {

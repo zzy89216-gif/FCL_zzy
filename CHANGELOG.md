@@ -1,5 +1,21 @@
 # Changelog
 
+## [0.0.1-beta] - 2026-12-03
+
+### 中文
+
+- FCL_zzy 首个测试版：独立于上游发布，基于上游 FCL 1.3.5.0 功能基线
+- 更换包名为 com.zzy.fclzzy 并改用专属签名，可与官方版并存安装
+- 公告与更新检测源切换至本仓库，此后请在本仓库获取新版本
+- 移除官方社群入口与广告推广
+
+### English
+
+- First beta release of FCL_zzy: published independently, based on the upstream FCL 1.3.5.0 functional baseline
+- New applicationId com.zzy.fclzzy with its own signing key; can be installed alongside the official FCL
+- Announcements and update checks now come from this repository; fetch future releases here
+- Official community entries and promotional popups removed
+
 ## [1.3.5.0] - 2026-12-02
 
 ### 中文

@@ -33,8 +33,9 @@ import java.util.logging.Level;
 
 public class MainUI extends FCLCommonUI implements View.OnClickListener {
 
-    public static final String ANNOUNCEMENT_URL = "https://raw.githubusercontent.com/FCL-Team/FCL-Repo/refs/heads/main/res/announcement_v2.txt";
-    public static final String ANNOUNCEMENT_URL_CN = "https://gitee.com/fcl-team/FCL-Repo/raw/main/res/announcement_v2.txt";
+    // 中文源与主源现已同为用户仓库 zzy89216-gif/FCL_zzy（保留双常量与 LocaleUtils.isChinese 分支，仅换 URL）
+    public static final String ANNOUNCEMENT_URL = "https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/announcement_v2.txt";
+    public static final String ANNOUNCEMENT_URL_CN = "https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/announcement_v2.txt";
 
     private LinearLayoutCompat announcementContainer;
     private LinearLayoutCompat announcementLayout;

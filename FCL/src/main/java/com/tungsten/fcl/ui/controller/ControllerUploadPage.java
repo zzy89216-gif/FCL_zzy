@@ -39,7 +39,6 @@ public class ControllerUploadPage extends FCLPage implements View.OnClickListene
     private FCLTextView tag;
     private FCLTextView description;
 
-    private FCLButton qq;
     private FCLButton share;
 
     public ControllerUploadPage(Context context, int id, Controller controller) {
@@ -57,9 +56,7 @@ public class ControllerUploadPage extends FCLPage implements View.OnClickListene
         tag.setText(controller.getVersion());
         description.setText(controller.getDescription());
 
-        qq = findViewById(R.id.qq);
         share = findViewById(R.id.share);
-        qq.setOnClickListener(this);
         share.setOnClickListener(this);
     }
 
@@ -67,9 +64,6 @@ public class ControllerUploadPage extends FCLPage implements View.OnClickListene
 
     @Override
     public void onClick(View view) {
-        if (view == qq) {
-            joinQQGroup(QQ_GROUP_KEY);
-        }
         if (view == share) {
             ControllerUploadDialog dialog = new ControllerUploadDialog(getContext(), getActivity(), controller, this::share);
             dialog.show();
@@ -116,16 +110,5 @@ public class ControllerUploadPage extends FCLPage implements View.OnClickListene
                 Logging.LOG.log(Level.SEVERE, "Failed to export controller and its info!", exception.getMessage());
             }
         }).start();
-    }
-
-    private final static String QQ_GROUP_KEY = "y9zEb5_DHSGdOYyigFdwsNHx9-9kALbX";
-
-    public void joinQQGroup(String key) {
-        Intent intent = new Intent();
-        intent.setData(Uri.parse("mqqopensdkapi://bizAgent/qm/qr?url=http%3A%2F%2Fqm.qq.com%2Fcgi-bin%2Fqm%2Fqr%3Ffrom%3Dapp%26p%3Dandroid%26jump_from%3Dwebapi%26k%3D" + key));
-        try {
-            getContext().startActivity(intent);
-        } catch (Exception ignored) {
-        }
     }
 }

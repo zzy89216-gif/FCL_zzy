@@ -1,5 +1,7 @@
 # FCL 模块源码通读报告
 
+> **历史资料说明（2026-12-03）**：以下 12 篇源码通读报告写于本 fork 创建之前（基于 2026-09-27 的上游 main 分支源码），文中出现的 `/sdcard/FCL` 等公有目录现已是 `/sdcard/FCL_zzy`，应用包名现为 `com.zzy.fclzzy`（namespace 仍为 `com.tungsten.fcl`）、应用名为 FCL_zzy。报告仅作历史参考，请以仓库当前代码与 [docs/MAINTENANCE.md](../MAINTENANCE.md) 为准。
+
 对 `FCL` 模块全部 Java/Kotlin 源码（889 个 Java + 196 个 Kotlin，约 17.6 万行）的通读记录，按包分片成 12 篇详细报告。报告基于 2026-09-27 的 main 分支源码。
 
 ## 目录

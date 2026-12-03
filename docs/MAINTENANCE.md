@@ -1,0 +1,282 @@
+# FCL_zzy 维护交接手册
+
+> **事实基线**：本文写于 2026-12-03，依据当时仓库工作区代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflow、`gradle/libs.versions.toml` 等）。个别文件在核实时点可能仍处于并行改造的中间状态，凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
+> 适用对象：接手 zzy89216-gif/FCL_zzy 仓库维护的人。读完本文应能独立完成：本地构建、发版、发公告、处理用户数据问题。
+
+---
+
+## 项目定位与上游关系
+
+- **FCL_zzy** 是 [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher)（下称"上游 FCL"，GPL-3.0）的个人长期修改 fork，GitHub 仓库为 **zzy89216-gif/FCL_zzy**，维护者 zzy89216-gif。
+- 上游血统：启动器核心功能移植自 [HMCL](https://github.com/HMCL-dev/HMCL)（`fclcore`），JVM 启动与渲染后端来自 PojavLauncher 系（[Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android)）。
+- 本仓库的初始提交（`eba070b4`）是**不含上游 git 历史的 squash 提交**，因此无法用 `git log` 直接对照上游；要 diff 上游需手动拉上游仓库比较文件。
+- Gradle 模块（`settings.gradle.kts`）：
+  - `:FCL` —— 主应用（Android application）
+  - `:Terracotta` —— 联机模块（EasyTier 的 JNI 封装）
+  - `:ZipFileSystem` —— OpenJDK zipfs 移植
+  - `:LWJGL`（含 `:LWJGL:lwjgl-3.3.3`、`:LWJGL:lwjgl-3.4.1`，目录带版本号故重定向 projectDir）
+- **namespace 保留 `com.tungsten.fcl` 的原因**：应用与上游隔离只改 `applicationId`（Android 包名/应用身份），Java/Kotlin 源码包名与 R 类仍按 `com.tungsten.fcl` 生成。这样 fork 与上游的代码合并、patch 迁移都不需要全量改 import，`Manifest` 里 `${applicationId}` 占位符（FileProvider 等 authority）会自动跟随新 applicationId。**不要动 namespace**，除非准备做一次全仓重命名（无必要）。
+
+## 环境要求
+
+以下版本均为核实值，声明位置标注在后：
+
+| 项 | 值 | 声明处 |
+|---|---|---|
+| JDK | 17（Temurin/Zulu 均可） | `FCL/build.gradle.kts` compileOptions / CI workflow |
+| Android compileSdk | 35 | `gradle/libs.versions.toml` |
+| Android targetSdk | 34 | 同上 |
+| Android minSdk | 26 | 同上 |
+| NDK | 27.0.12077973 | `FCL/build.gradle.kts` 的 `ndkVersion` |
+| AGP | 8.13.2 | `gradle/libs.versions.toml` |
+| Kotlin | 2.4.10（含 serialization 插件） | 同上 |
+| Gradle | 8.14.4（wrapper 自带，直接 `./gradlew`） | `gradle/wrapper/gradle-wrapper.properties` |
+| CMake/构建工具 | 随 SDK 默认（`externalNativeBuild` 走 `FCL/src/main/jni/CMakeLists.txt`） | — |
+
+- `local.properties` 可选键：`sdk.dir`（IDE 生成）、`arch=arm64`（单架构构建兜底，见下）、`curse.api.key`、`oauth.api.key`。**`pwd` 键已不再使用**（签名密码改为内置默认值 + 环境变量覆盖，见"签名"一节）。
+- 仓库源：`google()` / `mavenCentral()` / `jitpack.io`（`settings.gradle.kts`）；国内网络建议自行配置代理或镜像。
+- 依赖里的 `*.jar`/`*.aar`（LWJGL natives、MobileGlues 等）直接放 `FCL/libs/` 随仓库分发，不需要额外下载。
+
+## 本地构建
+
+```bash
+# 全架构 release（默认即 -Darch=all）
+./gradlew assemblerelease
+
+# 单架构（本仓库确认存在）：只编 arm64-v8a
+./gradlew assemblerelease -Darch=arm64
+
+# 其他架构取值：arm / arm64 / x86 / x86_64；不传或传 all 为全架构
+# checkstyle（CI 同款，0 error 0 warning 容忍）
+./gradlew checkstyle
+```
+
+`-Darch=<arch>` 会在三处同时生效（都已核实）：
+
+1. `splits.abi` —— APK 只包含目标 ABI；
+2. `filterJreAssets` 任务 —— assets 里只保留 `bin-<arch>.tar.xz` JRE 包（运行时解压 Java 运行时用，`version` 与 `universal` 始终保留）；
+3. `mergeAssets` 收尾 —— 删除 LWJGL / JNA natives 下非目标 ABI 目录（这些 natives 打包在 aar 的 assets 里，不走 abiFilters）。
+
+命令行未指定 `-Darch` 时，`local.properties` 的 `arch=arm64` 会兜底生效。切换架构后残留清理已由 `inputs.property("arch")` 处理，无需手动 clean（必要时 `./gradlew clean`）。
+
+**产物**：`FCL/build/outputs/apk/<variant>/FCL_zzy-<buildType>-<versionName>-<abi>.apk`，例如全架构 release 为 `FCL_zzy-release-<版本>-all.apk`（文件名里的 `release` 是构建变体名，与版本是否 beta 无关）。
+
+**构建变体**（`FCL/build.gradle.kts`）：
+
+| 变体 | 包名 | 签名 | 用途 |
+|---|---|---|---|
+| `release` | `com.zzy.fclzzy` | FCLKey（fclzzy-release.jks） | 对外发布 |
+| `debug` | `com.zzy.fclzzy` | FCLDebugKey | 本机调试 |
+| `fordebug` | `com.zzy.fclzzy.debug` | FCLDebugKey | 测试专用包，与正式包并存互不覆盖（`testBuildType = "fordebug"`） |
+
+两个自动任务，无需手动跑但要知道：
+
+- `updateBuiltinJarSha1`：随 assets 合并自动续期内置 jar（`MioLibPatcher.jar`/`MioLaunchWrapper.jar`）的 `.sha1`，避免每次启动重复解包；它会写 `FCL/src/main/assets/game/`，**构建后若该目录出现 diff 属正常，需随代码一起提交**。
+- `updateMap`：按 `defaultConfig` 的 versionCode/versionName 批量改写根目录 `version_map.json`（见"发布"一节的使用注意）。
+
+## 签名与覆盖安装
+
+**两个 keystore 随仓库分发**（沿用上游"keystore 公开进仓库"的做法，文件在仓库根）：
+
+| 文件 | 类型 | alias | 密码 | 用途 |
+|---|---|---|---|---|
+| `fclzzy-release.jks` | PKCS12 | `fclzzy` | `FCLzzy-2026`（store=key） | release / debug 变体 |
+| `fclzzy-debug.jks` | PKCS12 | `fclzzy-debug` | `FCLzzy-Debug` | fordebug 变体 |
+
+release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E:37:30:7A:9E:E3:31:CB:C4:E0:EC:3A:2E:9F:43:E2:D8:BE:92:7A:67:59`
+
+- **密码内置于 `FCL/build.gradle.kts` 作默认值**，可用环境变量覆盖：`FCL_RELEASE_STORE_FILE`（默认 `fclzzy-release.jks`）、`FCL_KEYSTORE_PASSWORD`、`FCL_DEBUG_STORE_FILE`（默认 `fclzzy-debug.jks`）、`FCL_DEBUG_KEYSTORE_PASSWORD`。CI secret 缺省为空串时回退内置默认值，任何机器 clone 下来直接能构建。
+- 签名方案：v1 关闭、v2+v3 开启（minSdk 26 ≥ 24，v1 无必要）。
+- **覆盖安装更新（不卸载升级）的前提是签名一致**：
+  1. 同一 keystore（fclzzy-release.jks）；
+  2. 同一包名（`com.zzy.fclzzy`）；
+  3. 新包 versionCode ≥ 旧包。
+- ⚠️ **keystore 丢失将永远无法再覆盖更新**——用户必须卸载重装、丢失全部启动器数据。`fclzzy-release.jks` 必须至少做一处异地备份（网盘/私有 git/导出证书均可），备份时连同本文档中的别名与密码说明一起存。验证 keystore 是否可用：
+
+  ```bash
+  keytool -list -keystore fclzzy-release.jks -storepass FCLzzy-2026   # 应看到 alias fclzzy
+  keytool -list -keystore fclzzy-debug.jks  -storepass FCLzzy-Debug   # 应看到 alias fclzzy-debug
+  ```
+- 仓库根还留着上游的 `key-store.jks`、`debug-key.jks`、`private_key.pepk`，**现构建已不引用**（pepk 是上游 Play 商店上架产物密钥，fork 用不到），可择机清理。
+
+## 发布新版本（发版 SOP）
+
+**版本方案（既定决策）**：
+
+- 首版 `versionCode=1`、`versionName="0.0.1-beta"`，序列从 1 重新开始，**不继承上游的 1350/1.3.5.0**。
+- `versionCode` 必须单调递增——覆盖安装与更新检测都只认它；即使 versionName 回退（如从 0.1.0 退回修 0.0.x），versionCode 也只能加不能减。
+- versionName 与 versionCode 不做数值换算（上游曾按 `1.3.5.0 → 1350` 换算，fork 不沿用）。
+- versionName 含 `beta` / `alpha` / `rc` 即为测试版：发 Release 时必须勾选 **pre-release（预发行）**，`version_map.json` 条目的 `type` 必须写 `"beta"`；转正式版时 `type` 改回 `"release"`，Release 不勾预发行。
+
+**发版步骤**：
+
+1. **改版本号**：`FCL/build.gradle.kts` → `defaultConfig` 的 `versionCode` / `versionName`。
+2. **构建**：`./gradlew assemblerelease -Darch=all`（对外分发建议 all；也可另出单架构包）。产物 `FCL/build/outputs/apk/release/FCL_zzy-release-<versionName>-all.apk`。
+3. **创建 GitHub Release**：以 `tag=<versionName>`（如 `0.0.1-beta`）建 Release，**版本号含 beta/alpha/rc 必须勾选 pre-release**，上传第 2 步的 APK。
+   - 当前 `.github/workflows/release.yml` 也支持 push tag 自动建 Release（用 `build.yml` 构建后上传，Release 说明取自 `CHANGELOG.md` 的 `## [<tag>]` 段），但它**不会自动标记 pre-release**、且需要仓库 Secret `TOKEN`。因此 beta 版建议手动建 Release；用 CI 自动发版前需先补这两点。
+4. **更新 `version_map.json`**（仓库根）：`versionCode`、`versionName`、`date`（格式 `yyyy.MM.dd`）、`type`（beta 版写 `"beta"`）、`description`（中英文更新说明，`lang` 用 `zh_CN` / `en`）、`url`（形如 `https://github.com/zzy89216-gif/FCL_zzy/releases/download/<版本>/FCL_zzy-release-<版本>-all.apk`，与上传的 APK 文件名完全一致；预发行版的该直链可正常下载）。
+   - 辅助命令 `./gradlew updateMap` 会按 defaultConfig 自动改写 versionCode/versionName/date/url 的版本数字，**但不会改 `type`，date 会被改成当天**——用后必须人工核对整份文件。
+5. **push main**。用户端"手动检查更新"即可看到 beta 新版（见下）；转正式时把 `type` 改回 `"release"` 并 push，自动检查也会开始提示。
+6. （可选）同步更新根目录 `announcement_v2.txt` 发公告，记得递增 `id`。
+7. **发版自测**：真机装旧版 → 覆盖安装新版成功（签名/包名正确性验证）；中文与英文环境下"检查更新"弹窗内容正确；下载直链可拉取。
+
+**注意点（重要）**：
+
+- GitHub 的 `releases/latest` **不包含预发行版**。只有预发行版时，`UpdateDialog` 长按打开的"Releases 页"兜底链接（`https://github.com/zzy89216-gif/FCL_zzy/releases/latest`）会 404，属正常现象；更新检测完全依赖 `version_map.json`，不受影响。
+- `UPDATE_CHECK_URL` 指向 raw.githubusercontent，push 后有 CDN 缓存（通常几分钟），不会立即生效。
+- `.github/workflows/sync-version-map.yml` 是上游遗留：push main 且改动 `version_map.json` 时会尝试把该文件同步到上游 `FCL-Team/FCL-Repo`（gitee 镜像数据源）。fork 无该仓库写权限时必失败（无害噪音），**建议尽快禁用**；若 TOKEN 恰好有权限则会污染上游，务必先行处理。
+
+## 公告与更新配置
+
+### 更新体系
+
+- 更新源常量：`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java`
+  - `UPDATE_CHECK_URL` = `https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/version_map.json`
+  - `UPDATE_CHECK_URL_CN` = 同一 URL（中文用户原本走 gitee 镜像，fork 无镜像，两者合一）
+- `version_map.json` 结构（数组，反序列化模型 `RemoteVersion.java`）：
+
+  | 字段 | 类型 | 说明 |
+  |---|---|---|
+  | `type` | string | `"release"` 或 `"beta"`；**`RemoteVersion.isBeta()` 只认这个字段**。beta 条目在"自动检查更新"（`showBeta=false`）中被跳过，手动检查（`checkManually`）才提示 |
+  | `versionCode` | int | 与 `FCL/build.gradle.kts` 的 defaultConfig 一致；检测逻辑是 `versionCode > 当前` 即弹窗 |
+  | `versionName` | string | 显示用 |
+  | `date` | string | `yyyy.MM.dd` |
+  | `description` | `[{lang,text}]` | 更新说明；语言按系统 locale **contains 匹配**（`zh_CN` 能命中所有 zh 变体），都不命中取第一条 |
+  | `url` | string | APK 直链 |
+  | `netdiskUrl` | string | 网盘链接，被 `QuarkPromo` 推广弹窗缓存使用；fork 现填 `releases/latest` |
+
+- "忽略此版本"记录在 SharedPreferences `launcher` 的 `ignore_update`。
+- `UpdateDialog` 长按标题可打开 `releases/latest`（见上节 404 注意点）。
+
+### 公告体系
+
+- 公告源常量：`FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`
+  - `ANNOUNCEMENT_URL` = `ANNOUNCEMENT_URL_CN` = `https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/announcement_v2.txt`
+  - 即公告文件就是**仓库根目录的 `announcement_v2.txt`**，改完 push main 即发布（同样受 raw CDN 缓存延迟）。
+- `announcement_v2.txt` 是 JSON，结构照 `FCL/src/main/java/com/tungsten/fcl/ui/main/Announcement.java`：
+
+  | 字段 | 类型 | 说明 |
+  |---|---|---|
+  | `id` | int | 公告标识。**用户点"隐藏公告"后记录 `ignore_announcement = id`，之后 `ignore_announcement ≥ id` 的公告一律不再显示**——所以每次新公告必须递增 id，否则老用户永远看不到 |
+  | `significant` | bool | `true` 为重要公告：强弹窗，用户必须点掉才能继续 |
+  | `outdated` | bool | `true` 直接不显示（作废旧公告用） |
+  | `minVersion` / `maxVersion` | int | 按 versionCode 过滤的上下限，`-1` = 不限 |
+  | `specificLang` | string[] | 仅对指定语言显示（空数组 = 不限）；locale contains 匹配 |
+  | `title` / `content` | `[{lang,text}]` | 标题/正文多语言；当前公告用 `zh` / `en` |
+  | `date` | string | 显示用，自由格式 |
+
+- 显示逻辑（`Announcement.shouldDisplay`）：outdated → 版本区间 → specificLang → `ignore_announcement < id`，全部通过才显示。
+
+## 目录与数据
+
+公有存储（`Environment.getExternalStorageDirectory()`，即 `/sdcard`）——**自上游 `/sdcard/FCL` 整体改名为 `/sdcard/FCL_zzy`，无任何迁移逻辑**：
+
+| 目录 | 用途 | 代码常量 |
+|---|---|---|
+| `/sdcard/FCL_zzy/.minecraft` | 公共游戏目录（版本、存档、资源包等） | `FCLPath.SHARED_COMMON_DIR` |
+| `/sdcard/FCL_zzy/log` | 启动器/游戏日志（含 `latest_game.log`） | `FCLPath.LOG_DIR` |
+| `/sdcard/FCL_zzy/control` | 控制布局 | `FCLPath.CONTROLLER_DIR` |
+| `/sdcard/FCL_zzy/share` | 分享/导入中转 | `FCLPath.SHARE_DIR` |
+
+- **老用户（装过上游 FCL 或旧版 fork）需手动把 `/sdcard/FCL` 下的数据拷到 `/sdcard/FCL_zzy`**，应用不做迁移；相关引用改名单（已核实）：`FCLPath.java`、`ManuallyCreatedModpackInstallTask.java`、`ModpackHelper.java`、`ModUpdatesPage.java`、`ProcessService.kt`、`FileBrowserActivity.java`（文件浏览器初始定位）。
+- 私有数据（`/sdcard/Android/data/com.zzy.fclzzy/` 与 `/data/data/com.zzy.fclzzy/`）随新包名**天然全新**，不存在与上游串数据的问题：
+  - `Android/data/<pkg>/files/.minecraft` —— 私有游戏目录（`PRIVATE_COMMON_DIR`，无存储权限时的回退）
+  - `/data/data/<pkg>/app_runtime` —— Java 运行时（jre8/17/21/25）、jna、lwjgl、caciocavallo（`getDir("runtime")`）
+  - `files/` 下：`plugins`（含 authlib-injector / MioLibPatcher / MioLaunchWrapper）、`ffmpeg_bin`、`background`（背景图/视频）、`skin`（皮肤）
+  - `cache/fclauncher` —— 缓存（控件上传打包等）
+
+## 与上游的差异清单
+
+对照上游 FCL-Team/FoldCraftLauncher，本 fork 的全部预期差异（含涉及文件，方便逐项 diff）：
+
+| # | 差异点 | 涉及文件 |
+|---|---|---|
+| 1 | 应用名 FCL_zzy | `FCL/src/main/res/values/strings.xml`（`app_name`） |
+| 2 | 包名 `com.zzy.fclzzy`（fordebug 加 `.debug` 后缀）；namespace 保留 `com.tungsten.fcl` | `FCL/build.gradle.kts` |
+| 3 | 签名：fclzzy-release.jks / fclzzy-debug.jks，密码内置默认值+环境变量覆盖，APK 文件名 `FCL_zzy-<变体>-<版本>-<abi>.apk` | `FCL/build.gradle.kts`、仓库根 `fclzzy-release.jks`、`fclzzy-debug.jks` |
+| 4 | 更新源指向本仓库 version_map.json（CN 与主 URL 同源） | `FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java`；`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateDialog.java`（长按链接改指 FCL_zzy releases/latest） |
+| 5 | version_map.json 收归本仓库（url 指向 FCL_zzy releases） | 仓库根 `version_map.json` |
+| 6 | 公告源指向本仓库 announcement_v2.txt（CN 与主 URL 同源） | `FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`；仓库根 `announcement_v2.txt` |
+| 7 | 关于页：移除 Discord、QQ 群（joinQQGroup）、爱发电赞助三个入口，源码/项目链接指向 FCL_zzy | `FCL/src/main/java/com/tungsten/fcl/ui/setting/AboutPage.kt` |
+| 8 | 控制器上传页：QQ 加群按钮移除（仅保留分享流程） | `FCL/src/main/java/com/tungsten/fcl/ui/controller/ControllerUploadPage.java`、`FCL/src/main/res/layout/page_controller_upload.xml` |
+| 9 | EULA 与隐私政策主体改为 zzy89216-gif，链接指向 FCL_zzy（12 个语言目录） | `FCL/src/main/assets/legal/*/eula.txt`、`privacy.txt`（加载逻辑 `LegalAgreement.java` 未改） |
+| 10 | 微软登录 UI 入口暂时下架（类与布局保留，仅入口隐藏） | `FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（`addMicrosoftAccount.setVisibility(View.GONE)`）；布局 `ui_account.xml` 与登录相关类均保留 |
+| 11 | 公有目录 `/sdcard/FCL` → `/sdcard/FCL_zzy` | 见"目录与数据"一节的 6 个文件 |
+| 12 | README 仅保留中文（含"基于 FCL-Team/FoldCraftLauncher 修改"致谢与依赖许可表） | `README.md` |
+| 13 | CI：release 构建门控改为本仓库 owner，构建产物名 `FCL_zzy-<arch>` | `.github/workflows/build.yml` |
+
+已知遗留（fork 化时未清干净，建议后续处理，本文不改代码）：
+
+- `strings.xml`（各语言）的 `control_upload_requirement` 文案仍写着"请先加入 QQ 群"，而加群按钮已移除，文案与 UI 不一致；
+- 上游 keystore `key-store.jks`、`debug-key.jks` 与 `private_key.pepk` 仍在仓库根（已不被构建引用）；
+- `.github/workflows/sync-version-map.yml` 仍会把 version_map.json 同步到上游 FCL-Repo（见"发版注意点"）；
+- `CHANGELOG.md` 仍是上游全量历史，fork 自有版本未建 `## [x.y.z]` 段。
+
+## 合规注意事项
+
+- **GPL-3.0**：根目录 `LICENSE` 不得删改；对外分发即意味着提供对应源码（本仓库公开即满足），二次分发者同样受 GPL 约束。
+- **致谢**：README 保留"基于 FCL-Team/FoldCraftLauncher 修改"及上游/依赖致谢；**依赖许可表也在 README**——新增第三方依赖时按表内格式补一行（库名/版权/许可证/链接）。
+- **EULA 与隐私政策**：`FCL/src/main/assets/legal/<语言>/eula.txt` 与 `privacy.txt`，主体为 zzy89216-gif、链接指向 FCL_zzy。修改协议时以 `zh` 目录为准同步其余 11 个语言目录（de/en/fa/in/ja/pt-BR/ru/tr/uk/vi/zh-HK/zh-TW）；首启确认流在 `EulaFragment` → `LegalAgreement`，隐私政策页内置"撤回同意"入口（撤回即退出应用）。
+- `private_key.pepk` 为上游 Play 商店产物密钥，fork 走 GitHub APK 分发用不到；分发的 APK 需保持 v2+v3 签名（构建脚本已固定）。
+
+## 恢复微软登录（如需）
+
+微软登录入口被暂时下架：**仅隐藏 UI 入口**，账号体系、已有微软账户的显示/刷新/皮肤/自动登录完全兼容，微软相关类（MicrosoftAccount、OAuthServer、WebActivity、fclcore/auth/microsoft/**）全部保留未删。
+
+改动点只有 1 个文件：`FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（onCreate 内）：
+
+```java
+// 当前状态（下架）
+addOfflineAccount.setOnClickListener(this);
+// 微软登录入口暂时下架：仅隐藏"添加微软账户"选项，离线/外置登录及已有微软账户的显示、刷新均不受影响；
+// 将来恢复时删除下一行（或改回 View.VISIBLE）即可
+addMicrosoftAccount.setVisibility(View.GONE);
+addLoginServer.setOnClickListener(this);
+
+// 恢复后应为
+addOfflineAccount.setOnClickListener(this);
+addMicrosoftAccount.setOnClickListener(this);
+addLoginServer.setOnClickListener(this);
+```
+
+恢复步骤：
+1. 删除上述两行注释与 `addMicrosoftAccount.setVisibility(View.GONE);`
+2. 在 `addOfflineAccount.setOnClickListener(this);` 与 `addLoginServer.setOnClickListener(this);` 之间补回 `addMicrosoftAccount.setOnClickListener(this);`
+
+无需改动其他任何文件（布局 XML、Accounts.java、CreateAccountDialog 均未动过）。
+
+## 常见问题
+
+**Q：覆盖安装提示"签名不一致"或安装失败？**
+A：确认用的是 `fclzzy-release.jks`（密码/alias 见"签名"一节）构建的 release 包，且包名仍为 `com.zzy.fclzzy`。装过上游 FCL 的设备上两者是不同应用、会并存（不叫覆盖失败）。
+
+**Q：push 了 version_map.json，用户没收到更新提示？**
+A：依次检查——raw.githubusercontent 有几分钟 CDN 缓存；`versionCode` 是否大于用户当前版本；beta 条目在自动检查中会被跳过，需手动"检查更新"；用户是否点过"忽略此版本"（`ignore_update`）。
+
+**Q：发了新公告，老用户看不到？**
+A：公告 `id` 没递增。用户隐藏公告后 `ignore_announcement ≥ id` 的一律不再显示，每次新公告必须递增 `id`。
+
+**Q：UpdateDialog 里"打开 Releases 页"404？**
+A：只有预发行版时 `releases/latest` 不存在预发行版指向，404 属正常；更新检测走 version_map.json 不受影响。发了第一个正式版（非 pre-release）后自愈。
+
+**Q：CI 构建的是 release 还是 debug？**
+A：`build.yml` 按 5 个架构（all/arm/arm64/x86/x86_64）matrix 构建；本仓库 owner 下跑 `assemblerelease`，PR 与非本仓库 owner 跑 `assemblefordebug`。tag push 走 `release.yml`（复用 build.yml）自动建 Release，需要 Secret `TOKEN`。
+
+**Q：CI 里没配 FCL_KEYSTORE_PASSWORD 也能出正式签名包？**
+A：是。构建脚本内置默认密码，环境变量只为换 keystore/密码的场合预留。
+
+**Q：`sync-version-map.yml` 一直红？**
+A：上游遗留 workflow，试图同步到 FCL-Team/FCL-Repo（无权限必失败）。建议禁用，见"发版注意点"。
+
+**Q：单架构包和 all 包怎么选？**
+A：`-Darch=arm64` 只含 arm64-v8a + 对应 JRE（`bin-arm64.tar.xz`）+ 对应 natives，体积小、仅限 64 位 ARM 设备；`all` 含全部 ABI 与全部 JRE。对外分发建议 all（用户不确定架构时不会装错），version_map 的 `url` 用 all 包。
+
+**Q：构建后 `FCL/src/main/assets/game/*.sha1` 出现 diff？**
+A：`updateBuiltinJarSha1` 自动续期内置 jar 校验值，正常现象，随代码一起提交即可。
+
+**Q：怎么确认 keystore 还健在？**
+A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
+
+## 附录：微软登录改动点与原代码（占位，由维护者补充）
+
+（待补充：notice-login 报告——下架前后的代码对照与恢复步骤。）

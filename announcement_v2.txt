@@ -1,0 +1,17 @@
+{
+  "id": 1,
+  "significant": false,
+  "outdated": false,
+  "minVersion": -1,
+  "maxVersion": -1,
+  "specificLang": [],
+  "title": [
+    { "lang": "zh", "text": "欢迎来到 FCL_zzy" },
+    { "lang": "en", "text": "Welcome to FCL_zzy" }
+  ],
+  "date": "2026-12-03",
+  "content": [
+    { "lang": "zh", "text": "这是 FCL_zzy 的公告位。修改本仓库根目录的 announcement_v2.txt 即可更新首页公告（记得递增 id，否则老用户不会看到新公告）。" },
+    { "lang": "en", "text": "This is the FCL_zzy announcement slot. Edit announcement_v2.txt in the repository root to update it (increment id, otherwise users who hid the old one will not see it)." }
+  ]
+}

@@ -1,20 +1,20 @@
-Datenschutzerklärung für Fold Craft Launcher
+Datenschutzerklärung für FCL_zzy
 
 Version: 2
 Zuletzt aktualisiert: 23. Oktober 2026
 
-Fold Craft Launcher („FCL“) ist ein Open-Source-Launcher für Minecraft: Java Edition, der von FCL-Team entwickelt wird. Ihre Privatsphäre ist uns wichtig. Diese Erklärung beschreibt, welche Informationen FCL verarbeitet, warum, wohin sie gesendet werden und wie Sie sie verwalten können. Bitte lesen Sie sie sorgfältig, bevor Sie FCL verwenden.
+FCL_zzy („FCL“) ist ein Open-Source-Launcher für Minecraft: Java Edition, der von zzy89216-gif entwickelt wird. Ihre Privatsphäre ist uns wichtig. Diese Erklärung beschreibt, welche Informationen FCL verarbeitet, warum, wohin sie gesendet werden und wie Sie sie verwalten können. Bitte lesen Sie sie sorgfältig, bevor Sie FCL verwenden.
 
 1. Überblick
 
-1) FCL hat kein eigenes Kontosystem. FCL-Team verkauft oder vermietet Ihre personenbezogenen Daten nicht.
+1) FCL hat kein eigenes Kontosystem. zzy89216-gif verkauft oder vermietet Ihre personenbezogenen Daten nicht.
 2) FCL enthält keine SDKs von Drittanbietern für Analyse, Werbung oder Push-Benachrichtigungen.
 3) Die meisten Daten bleiben auf Ihrem Gerät. Nur wenn Sie Online-Funktionen nutzen, verbindet sich Ihr Gerät direkt mit den jeweiligen Diensten, die dabei Informationen zur Netzwerkanfrage wie Ihre IP-Adresse erhalten.
 4) Bevor Sie dieser Erklärung und der Nutzungsvereinbarung zustimmen, fordert FCL keine Berechtigungen an und stellt keine Internetverbindung her.
 
 2. Auf Ihrem Gerät gespeicherte Informationen
 
-FCL verarbeitet und speichert die folgenden Informationen auf Ihrem Gerät. FCL-Team hat darauf keinen Zugriff.
+FCL verarbeitet und speichert die folgenden Informationen auf Ihrem Gerät. zzy89216-gif hat darauf keinen Zugriff.
 
 1) Kontoinformationen: Benutzernamen und UUIDs von Offline-Konten; Benutzernamen, UUIDs, Skin-Informationen und Anmeldedaten (etwa Zugriffs- und Aktualisierungstoken) von Microsoft-Konten und Konten externer Authentifizierungsserver. Kontoinformationen werden im privaten App-Speicher von FCL gespeichert und nur verwendet, um sich bei den jeweiligen Diensten anzumelden und das Spiel zu starten.
 2) Spieldaten: Spielversionen, Mods, Modpacks, Ressourcenpakete, Shaderpakete, Welten, Screenshots, Steuerungslayouts und ähnliche Dateien. Sie werden im FCL-Ordner im gemeinsamen Speicher oder im App-spezifischen Speicher von FCL abgelegt. Dateien im gemeinsamen Speicher können für Dateimanager und andere Apps mit Speicherberechtigung zugänglich sein.
@@ -23,7 +23,7 @@ FCL verarbeitet und speichert die folgenden Informationen auf Ihrem Gerät. FCL-
 
 3. Online-Funktionen und Dienste von Drittanbietern
 
-Wenn Sie die folgenden Funktionen nutzen, verbindet sich Ihr Gerät direkt mit den jeweiligen Diensten. Diese Dienste erhalten Ihre IP-Adresse und die zur Ausführung der Anfrage nötigen Inhalte (etwa die angeforderte Datei oder Suchbegriffe); manche Anfragen enthalten außerdem die FCL-Version. Diese Dienste werden von Dritten oder anderen Open-Source-Projekten betrieben und verarbeiten Informationen nach ihren eigenen Datenschutzbestimmungen. FCL-Team hat darauf keinen Einfluss.
+Wenn Sie die folgenden Funktionen nutzen, verbindet sich Ihr Gerät direkt mit den jeweiligen Diensten. Diese Dienste erhalten Ihre IP-Adresse und die zur Ausführung der Anfrage nötigen Inhalte (etwa die angeforderte Datei oder Suchbegriffe); manche Anfragen enthalten außerdem die FCL-Version. Diese Dienste werden von Dritten oder anderen Open-Source-Projekten betrieben und verarbeiten Informationen nach ihren eigenen Datenschutzbestimmungen. zzy89216-gif hat darauf keinen Einfluss.
 
 1) Updateprüfung und Ankündigungen: FCL ruft automatisch Versionsinformationen und Launcher-Ankündigungen von GitHub ab, bei chinesischer Oberflächensprache von Gitee.
 2) Downloads von Spiel und Mod-Loadern: Beim Herunterladen von Spiel, Assets, Bibliotheken und Mod-Loadern verbindet sich FCL je nach gewählter Downloadquelle mit den offiziellen Servern von Mojang und Microsoft, dem BMCLAPI-Mirror sowie mit Servern oder Mirrors von Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine, Cleanroom und deren Abhängigkeits-Repositorys, einschließlich des von HMCL bereitgestellten Metadatendienstes.
@@ -76,6 +76,6 @@ Diese Erklärung kann aktualisiert werden, wenn sich die Funktionen von FCL änd
 9. Kontakt
 
 Wenn Sie Fragen zu dieser Erklärung haben, wenden Sie sich bitte an uns:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues
 
 Diese Erklärung ist in mehreren Sprachen verfügbar. Bei Abweichungen zwischen den Sprachfassungen ist die Fassung in vereinfachtem Chinesisch maßgeblich.

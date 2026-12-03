@@ -1,15 +1,15 @@
-Contrato do Usuário do Fold Craft Launcher
+Contrato do Usuário do FCL_zzy
 
 Versão: 2
 Última atualização: 23 de outubro de 2026
 
-Boas-vindas ao Fold Craft Launcher ("FCL"), um launcher gratuito e de código aberto para Minecraft: Java Edition desenvolvido pela FCL-Team. Leia este contrato e a Política de Privacidade com atenção antes de usar o FCL. Ao tocar em "Concordar e continuar", você confirma que leu, entendeu e concorda integralmente com este contrato e com a Política de Privacidade. Se você não concordar, não use o FCL.
+FCL_zzy é um launcher modificado a partir do Fold Craft Launcher (FCL-Team, GPL-3.0). Este contrato se aplica ao FCL_zzy. Boas-vindas ao FCL_zzy ("FCL"), um launcher gratuito e de código aberto para Minecraft: Java Edition desenvolvido pelo zzy89216-gif. Leia este contrato e a Política de Privacidade com atenção antes de usar o FCL. Ao tocar em "Concordar e continuar", você confirma que leu, entendeu e concorda integralmente com este contrato e com a Política de Privacidade. Se você não concordar, não use o FCL.
 
 1. Licença do software
 
 1) O FCL é um software livre distribuído sob a GNU General Public License versão 3 (GPL-3.0). Este contrato não limita nenhum direito que você tenha sob a GPL-3.0. Se este contrato entrar em conflito com a GPL-3.0, prevalece a GPL-3.0. Código-fonte:
-https://github.com/FCL-Team/FoldCraftLauncher
-2) O FCL é oferecido gratuitamente, e a FCL-Team nunca cobra pelo seu uso. Você pode apoiar o projeto voluntariamente.
+https://github.com/zzy89216-gif/FCL_zzy
+2) O FCL é oferecido gratuitamente, e a zzy89216-gif nunca cobra pelo seu uso. Você pode apoiar o projeto voluntariamente.
 3) Os componentes de terceiros usados pelo FCL estão sujeitos às suas próprias licenças.
 
 2. Relação com o Minecraft
@@ -35,7 +35,7 @@ Ao usar o FCL, você concorda em:
 5. Conteúdo e serviços de terceiros
 
 1) Mods, modpacks, pacotes de recursos, pacotes de shaders, mundos, skins, layouts de controle e outros conteúdos obtidos pelo FCL são fornecidos por terceiros e pertencem aos seus autores originais. Respeite as licenças aplicáveis.
-2) Fontes de download, plataformas de conteúdo, serviços de conta, nós multijogador e outros serviços aos quais o FCL se conecta são fornecidos por seus respectivos operadores. A FCL-Team não se responsabiliza pela disponibilidade, segurança, legalidade ou conteúdo desses serviços, e você deve seguir os termos de serviço deles.
+2) Fontes de download, plataformas de conteúdo, serviços de conta, nós multijogador e outros serviços aos quais o FCL se conecta são fornecidos por seus respectivos operadores. A zzy89216-gif não se responsabiliza pela disponibilidade, segurança, legalidade ou conteúdo desses serviços, e você deve seguir os termos de serviço deles.
 3) O FCL não revisa conteúdo de terceiros. Você usa conteúdo de terceiros por sua própria conta e risco.
 4) O FCL pode conter promoções ou links de patrocínio de terceiros. Os serviços relacionados são fornecidos por terceiros.
 
@@ -47,16 +47,16 @@ Ao usar o FCL, você concorda em:
 
 7. Limitação de responsabilidade
 
-Na extensão máxima permitida pela legislação aplicável, a FCL-Team e seus colaboradores não se responsabilizam por quaisquer danos diretos, indiretos, incidentais, especiais ou consequenciais decorrentes do uso ou da impossibilidade de uso do FCL.
+Na extensão máxima permitida pela legislação aplicável, a zzy89216-gif e seus colaboradores não se responsabilizam por quaisquer danos diretos, indiretos, incidentais, especiais ou consequenciais decorrentes do uso ou da impossibilidade de uso do FCL.
 
 8. Propriedade intelectual
 
-1) Os direitos sobre o código-fonte, o nome e o ícone do FCL pertencem à FCL-Team e a seus colaboradores. O uso do código-fonte é regido pela GPL-3.0.
+1) Os direitos sobre o código-fonte, o nome e o ícone do FCL pertencem à zzy89216-gif e a seus colaboradores. O uso do código-fonte é regido pela GPL-3.0.
 2) As marcas, nomes e logotipos de terceiros mencionados no FCL pertencem aos respectivos titulares.
 
 9. Alterações e encerramento
 
-1) A FCL-Team pode atualizar este contrato conforme mudem as leis, os regulamentos ou os recursos. Após uma atualização, o FCL mostra a nova versão na inicialização e pede o seu consentimento novamente.
+1) A zzy89216-gif pode atualizar este contrato conforme mudem as leis, os regulamentos ou os recursos. Após uma atualização, o FCL mostra a nova versão na inicialização e pede o seu consentimento novamente.
 2) Você pode parar de usar e desinstalar o FCL a qualquer momento.
 
 10. Disposições gerais
@@ -65,4 +65,4 @@ Na extensão máxima permitida pela legislação aplicável, a FCL-Team e seus c
 2) Se alguma disposição deste contrato for considerada inválida, as demais disposições continuam em vigor.
 3) Este contrato está disponível em vários idiomas. Em caso de divergência entre as versões, prevalece a versão em chinês simplificado.
 4) Se tiver dúvidas, fale conosco em:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues

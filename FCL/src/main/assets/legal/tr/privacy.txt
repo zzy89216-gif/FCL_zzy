@@ -1,20 +1,20 @@
-Fold Craft Launcher Gizlilik Politikası
+FCL_zzy Gizlilik Politikası
 
 Sürüm: 2
 Son güncelleme: 23 Ekim 2026
 
-Fold Craft Launcher ("FCL"), FCL-Team tarafından geliştirilen, Minecraft: Java Edition için açık kaynaklı bir başlatıcıdır. Gizliliğinize önem veriyoruz. Bu politika, FCL'nin hangi bilgileri işlediğini, bunu neden yaptığını, bilgilerin nereye gönderildiğini ve bunları nasıl yönetebileceğinizi açıklar. FCL'yi kullanmadan önce lütfen dikkatlice okuyun.
+FCL_zzy ("FCL"), zzy89216-gif tarafından geliştirilen, Minecraft: Java Edition için açık kaynaklı bir başlatıcıdır. Gizliliğinize önem veriyoruz. Bu politika, FCL'nin hangi bilgileri işlediğini, bunu neden yaptığını, bilgilerin nereye gönderildiğini ve bunları nasıl yönetebileceğinizi açıklar. FCL'yi kullanmadan önce lütfen dikkatlice okuyun.
 
 1. Genel bakış
 
-1) FCL'nin bir hesap sistemi yoktur. FCL-Team kişisel verilerinizi satmaz veya kiralamaz.
+1) FCL'nin bir hesap sistemi yoktur. zzy89216-gif kişisel verilerinizi satmaz veya kiralamaz.
 2) FCL, analiz, reklam veya anlık bildirim amaçlı hiçbir üçüncü taraf SDK içermez.
 3) Verilerin çoğu yalnızca cihazınızda kalır. Yalnızca çevrimiçi özellikleri kullandığınızda cihazınız ilgili hizmetlere doğrudan bağlanır ve bu hizmetler IP adresiniz gibi ağ isteği bilgilerini alır.
 4) Bu politikayı ve Kullanıcı Sözleşmesi'ni kabul edene kadar FCL hiçbir izin istemez ve internete bağlanmaz.
 
 2. Cihazınızda saklanan bilgiler
 
-FCL aşağıdaki bilgileri cihazınızda işler ve saklar. FCL-Team bu bilgilere erişemez.
+FCL aşağıdaki bilgileri cihazınızda işler ve saklar. zzy89216-gif bu bilgilere erişemez.
 
 1) Hesap bilgileri: çevrimdışı hesapların kullanıcı adları ve UUID'leri; Microsoft hesaplarının ve harici kimlik doğrulama hesaplarının kullanıcı adları, UUID'leri, görünüm bilgileri ve oturum açma kimlik bilgileri (erişim belirteçleri ve yenileme belirteçleri gibi). Hesap bilgileri FCL'nin özel uygulama depolama alanında saklanır ve yalnızca ilgili hizmetlerde oturum açmak ve oyunu başlatmak için kullanılır.
 2) Oyun verileri: oyun sürümleri, modlar, mod paketleri, kaynak paketleri, gölgelendirici paketleri, dünyalar, ekran görüntüleri, kontrol düzenleri ve benzeri dosyalar. Bunlar paylaşılan depolama alanındaki FCL klasöründe veya FCL'ye özel uygulama depolama alanında saklanır. Paylaşılan depolama alanındaki dosyalara dosya yöneticileri ve depolama izni olan diğer uygulamalar erişebilir.
@@ -23,7 +23,7 @@ FCL aşağıdaki bilgileri cihazınızda işler ve saklar. FCL-Team bu bilgilere
 
 3. Çevrimiçi özellikler ve üçüncü taraf hizmetler
 
-Aşağıdaki özellikleri kullandığınızda cihazınız ilgili hizmetlere doğrudan bağlanır. Bu hizmetler IP adresinizi ve isteği yerine getirmek için gereken içeriği (istenen dosya veya arama terimleri gibi) alır; bazı istekler FCL sürümünü de içerir. Bu hizmetler üçüncü taraflarca veya diğer açık kaynak projelerce işletilir ve bilgileri kendi gizlilik politikalarına göre işler. FCL-Team bu hizmetler üzerinde denetime sahip değildir.
+Aşağıdaki özellikleri kullandığınızda cihazınız ilgili hizmetlere doğrudan bağlanır. Bu hizmetler IP adresinizi ve isteği yerine getirmek için gereken içeriği (istenen dosya veya arama terimleri gibi) alır; bazı istekler FCL sürümünü de içerir. Bu hizmetler üçüncü taraflarca veya diğer açık kaynak projelerce işletilir ve bilgileri kendi gizlilik politikalarına göre işler. zzy89216-gif bu hizmetler üzerinde denetime sahip değildir.
 
 1) Güncelleme denetimi ve duyurular: FCL, sürüm bilgilerini ve başlatıcı duyurularını otomatik olarak GitHub'dan, arayüz dili Çince olduğunda ise Gitee'den alır.
 2) Oyun ve mod yükleyici indirmeleri: Oyunu, varlıkları, kütüphaneleri ve mod yükleyicileri indirirken FCL, seçtiğiniz indirme kaynağına bağlı olarak Mojang ve Microsoft'un resmî sunucularına, BMCLAPI yansısına ve Forge, NeoForge, Fabric, Quilt, LiteLoader, OptiFine, Cleanroom ile bunların bağımlılık depolarının sunucularına veya yansılarına (HMCL'nin sağladığı meta veri hizmeti dâhil) bağlanır.
@@ -76,6 +76,6 @@ Bu politika, FCL'nin özellikleri değiştikçe güncellenebilir. Güncellemeden
 9. İletişim
 
 Bu politika hakkında sorularınız varsa bize şu adresten ulaşın:
-https://github.com/FCL-Team/FoldCraftLauncher/issues
+https://github.com/zzy89216-gif/FCL_zzy/issues
 
 Bu politika birden fazla dilde sunulmaktadır. Dil sürümleri arasında farklılık olması durumunda Basitleştirilmiş Çince sürüm esas alınır.

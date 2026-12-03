@@ -1,51 +1,43 @@
-name: Sync version map
+name: Validate version map
 
-# version_map.json 由维护者手动更新，本 workflow 只负责将其同步到
-# FCL-Repo 的 res/version_map.json（gitee 镜像的数据源，大陆用户检测更新走该文件）
+# FCL_zzy 不再同步到上游 FCL-Repo（gitee 镜像）：本仓库自身即应用内更新检测的数据源
+# （UpdateChecker 直接拉取 raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/version_map.json）。
+# 本 workflow 仅在 version_map.json 变更时做 JSON 合法性与 url 命名约定校验，防止坏文件破坏更新检测。
 on:
   push:
     branches:
       - main
     paths:
       - "version_map.json"
+  pull_request:
+    paths:
+      - "version_map.json"
   workflow_dispatch:
 
-# push 事件可能被平台重复投递，同组并发会在 FCL-Repo 的 commit+push 上
-# 互相踩踏（non-fast-forward 被拒），只保留最新一个实例
-concurrency:
-  group: sync-version-map
-  cancel-in-progress: true
-
 jobs:
-  sync:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout FoldCraftLauncher
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Checkout FCL-Repo
-        uses: actions/checkout@v4
-        with:
-          repository: FCL-Team/FCL-Repo
-          ref: main
-          # TOKEN 需对 FCL-Team/FCL-Repo 有写权限
-          token: ${{ secrets.TOKEN }}
-          path: fcl-repo
-
-      # 手动编辑的文件，推送前做一次 JSON 合法性校验，避免坏文件污染镜像
       - name: Validate JSON
         run: python3 -m json.tool version_map.json > /dev/null
 
-      - name: Sync res/version_map.json
-        working-directory: fcl-repo
+      # updateMap 任务按 \d+(\.\d+)+ 正则回写 url 中的版本号，
+      # 要求版本号在 tag 与文件名各出现一次：.../releases/download/<ver>/FCL_zzy-release-<ver>-all.apk
+      - name: Check update url naming
         run: |
-          cp "$GITHUB_WORKSPACE/version_map.json" res/version_map.json
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git diff --quiet; then
-            echo "res/version_map.json unchanged"
-          else
-            git add res/version_map.json
-            git commit -m "Update version_map.json"
-            git push
-          fi
+          python3 - <<'EOF'
+          import json, re, sys
+          with open("version_map.json", encoding="utf-8") as f:
+              entries = json.load(f)
+          ok = True
+          for e in entries:
+              url = e.get("url", "")
+              ver = str(e.get("versionName", ""))
+              if not re.search(rf"/releases/download/{re.escape(ver)}/FCL_zzy-release-{re.escape(ver)}-all\.apk$", url):
+                  print(f"url 命名不符合 FCL_zzy-release-<ver>-all.apk 约定: {url}")
+                  ok = False
+          sys.exit(0 if ok else 1)
+          EOF
