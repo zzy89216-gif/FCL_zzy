@@ -91,7 +91,12 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
   1. 同一 keystore（fclzzy-release.jks）；
   2. 同一包名（`com.zzy.fclzzy`）；
   3. 新包 versionCode ≥ 旧包。
-- ⚠️ **keystore 丢失将永远无法再覆盖更新**——用户必须卸载重装、丢失全部启动器数据。`fclzzy-release.jks` 必须至少做一处异地备份（网盘/私有 git/导出证书均可），备份时连同本文档中的别名与密码说明一起存。验证 keystore 是否可用：
+- **备份策略（既定决策，2026-12-03）**：`fclzzy-release.jks` / `fclzzy-debug.jks` **随本仓库分发，仓库本身即异地备份**——只要 GitHub 仓库还在（或任何一台机器上还有 clone），签名就不会丢。不再单独做网盘/私有 git 备份。推论与边界：
+  1. **任何时候都不要删除仓库根目录的两个 `.jks` 文件**；GitHub 上的仓库就是唯一备份源，删仓 = 删签名；
+  2. 删除或转移仓库前，先确认至少还有一个可用 clone（含 `.git`）；
+  3. 已知并接受的风险：仓库公开 = 任何人都持有该 keystore 与密码，理论上可以冒签同包名应用（与上游"keystore 公开进仓库"的做法一致）；若日后想收紧，需更换 keystore——那等于换签名链，老用户将无法覆盖升级，须慎重；
+  4. 极端情况：仓库与所有 clone 全部丢失 → keystore 永久丢失，老用户无法覆盖安装，只能换签名（或换包名）重新开始。
+- 验证 keystore 是否可用：
 
   ```bash
   keytool -list -keystore fclzzy-release.jks -storepass FCLzzy-2026   # 应看到 alias fclzzy
