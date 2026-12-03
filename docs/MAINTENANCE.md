@@ -1,6 +1,6 @@
 # FCL_zzy 维护交接手册
 
-> **事实基线**：本文写于 2026-12-03，依据当时仓库工作区代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflow、`gradle/libs.versions.toml` 等）。个别文件在核实时点可能仍处于并行改造的中间状态，凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
+> **事实基线**：本文最后核验于 2026-12-03 v0.0.1-beta 发布后（首个 Release 已上线、CI 三工作流全绿、静态审查 0 编译阻断），依据仓库实际代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflow、`gradle/libs.versions.toml` 等）。凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
 > 适用对象：接手 zzy89216-gif/FCL_zzy 仓库维护的人。读完本文应能独立完成：本地构建、发版、发公告、处理用户数据问题。
 
 ---
@@ -199,15 +199,18 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 | 6 | 公告源指向本仓库 announcement_v2.txt（CN 与主 URL 同源） | `FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`；仓库根 `announcement_v2.txt` |
 | 7 | 关于页：移除 QQ 群（joinQQGroup）与爱发电赞助入口；Discord 换为项目自有服务器（discord.gg/dbHTApYNYJ）；源码/项目链接指向 FCL_zzy | `FCL/src/main/java/com/tungsten/fcl/ui/setting/AboutPage.kt` |
 | 8 | 控制器上传页：QQ 加群按钮移除（仅保留分享流程） | `FCL/src/main/java/com/tungsten/fcl/ui/controller/ControllerUploadPage.java`、`FCL/src/main/res/layout/page_controller_upload.xml` |
-| 9 | EULA 与隐私政策主体改为 zzy89216-gif，链接指向 FCL_zzy（12 个语言目录） | `FCL/src/main/assets/legal/*/eula.txt`、`privacy.txt`（加载逻辑 `LegalAgreement.java` 未改） |
+| 9 | EULA 与隐私政策主体改为 zzy89216-gif，链接指向 FCL_zzy，第三方"推广/赞助"条款改为中性表述（13 个语言目录） | `FCL/src/main/assets/legal/*/eula.txt`、`privacy.txt`（加载逻辑 `LegalAgreement.java` 未改） |
 | 10 | 微软登录 UI 入口暂时下架（类与布局保留，仅入口隐藏） | `FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（`addMicrosoftAccount.setVisibility(View.GONE)`）；布局 `ui_account.xml` 与登录相关类均保留 |
 | 11 | 公有目录 `/sdcard/FCL` → `/sdcard/FCL_zzy` | 见"目录与数据"一节的 6 个文件 |
 | 12 | README 仅保留中文（含"基于 FCL-Team/FoldCraftLauncher 修改"致谢与依赖许可表） | `README.md` |
 | 13 | CI：release 构建门控改为本仓库 owner，构建产物名 `FCL_zzy-<arch>` | `.github/workflows/build.yml` |
+| 14 | 夸克网盘推广弹窗下架（`QuarkPromo` 空实现，`UpdateChecker` 不再喂缓存；类保留仅消除调用） | `FCL/src/main/java/com/mio/promo/QuarkPromo.kt`、`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java` |
+| 15 | Issue 模板重做为中文优先（Bug 反馈含设备/渲染器/日志指引，联系链接指向自有 Discord） | `.github/ISSUE_TEMPLATE/config.yml`、`bug-report.yml`、`feature-request.yml` |
+| 16 | 控件上传指引与各语言文案移除"加 QQ 群"表述；删除孤儿资源 `community_qq` / `community_hint` / `about_sponsor` | `FCL/src/main/res/values*/strings.xml` |
 
 已知遗留（fork 化时未清干净，建议后续处理，本文不改代码）：
 
-- `strings.xml`（各语言）的 `control_upload_requirement` 文案仍写着"请先加入 QQ 群"，而加群按钮已移除，文案与 UI 不一致；
+- （已解决）各语言 `control_upload_requirement` 已移除"加 QQ 群"表述；孤儿资源已删除；
 - （已解决）上游 keystore 三件套已删除；`sync-version-map.yml` 已重写为纯校验器；`CHANGELOG.md` 顶部已建 `## [0.0.1-beta]` 段（后续发版在顶部追加新段即可）；
 - 功能性上游依赖保留（能用；如需完全自给，需自行 fork 并改地址）：控件仓库源 = FCL-Team/FCL-Controllers（`ControllerRepoPage.java:63`）；Turnip 驱动 = FCL-Team/FCLDriverPlugin（`VersionSettingPage.kt:470`）；Java 运行时与 FFmpeg 插件下载也来自上游 releases；
 - `QuarkPromo.kt` 保留但已空实现（推广链路断开），`showDialog` 为不可达代码，仅有编译警告，不影响构建。
@@ -216,8 +219,8 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 - **GPL-3.0**：根目录 `LICENSE` 不得删改；对外分发即意味着提供对应源码（本仓库公开即满足），二次分发者同样受 GPL 约束。
 - **致谢**：README 保留"基于 FCL-Team/FoldCraftLauncher 修改"及上游/依赖致谢；**依赖许可表也在 README**——新增第三方依赖时按表内格式补一行（库名/版权/许可证/链接）。
-- **EULA 与隐私政策**：`FCL/src/main/assets/legal/<语言>/eula.txt` 与 `privacy.txt`，主体为 zzy89216-gif、链接指向 FCL_zzy。修改协议时以 `zh` 目录为准同步其余 11 个语言目录（de/en/fa/in/ja/pt-BR/ru/tr/uk/vi/zh-HK/zh-TW）；首启确认流在 `EulaFragment` → `LegalAgreement`，隐私政策页内置"撤回同意"入口（撤回即退出应用）。
-- `private_key.pepk` 为上游 Play 商店产物密钥，fork 走 GitHub APK 分发用不到；分发的 APK 需保持 v2+v3 签名（构建脚本已固定）。
+- **EULA 与隐私政策**：`FCL/src/main/assets/legal/<语言>/eula.txt` 与 `privacy.txt`，主体为 zzy89216-gif、链接指向 FCL_zzy。修改协议时以 `zh` 目录为准同步其余 12 个语言目录（de/en/fa/in/ja/pt-BR/ru/tr/uk/vi/zh-HK/zh-TW）；首启确认流在 `EulaFragment` → `LegalAgreement`，隐私政策页内置"撤回同意"入口（撤回即退出应用）。
+- 上游 `private_key.pepk`（Play 商店产物密钥）已删除；本项目走 GitHub APK 分发，分发的 APK 需保持 v2+v3 签名（构建脚本已固定）。
 
 ## 恢复微软登录（如需）
 
@@ -277,6 +280,25 @@ A：`updateBuiltinJarSha1` 自动续期内置 jar 校验值，正常现象，随
 **Q：怎么确认 keystore 还健在？**
 A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
 
-## 附录：微软登录改动点与原代码（占位，由维护者补充）
+## 附录：微软登录改动点与原代码
 
-（待补充：notice-login 报告——下架前后的代码对照与恢复步骤。）
+下架实施记录（2026-12-03，实施者 notice-login；恢复步骤见"恢复微软登录（如需）"一节）：
+
+`FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（onCreate 内）：
+
+```java
+// 原代码（上游）
+addOfflineAccount.setOnClickListener(this);
+addMicrosoftAccount.setOnClickListener(this);
+addLoginServer.setOnClickListener(this);
+
+// 下架后（现状）
+addOfflineAccount.setOnClickListener(this);
+// 微软登录入口暂时下架：仅隐藏"添加微软账户"选项，离线/外置登录及已有微软账户的显示、刷新均不受影响；
+// 将来恢复时删除下一行（或改回 View.VISIBLE）即可
+addMicrosoftAccount.setVisibility(View.GONE);
+addLoginServer.setOnClickListener(this);
+```
+
+- 仅删 1 行监听器注册、新增 1 行 `setVisibility(View.GONE)` 与 2 行注释；`onClick` 的微软分支保留（入口隐藏后不可达，恢复零成本）。
+- 布局 `ui_account.xml`、`Accounts.java`、`CreateAccountDialog.kt` 及全部微软相关类均未改动；已有微软账户的加载、刷新、皮肤、自动登录、OAuth 重登走原路径，完全兼容。
