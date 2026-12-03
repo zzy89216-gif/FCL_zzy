@@ -7,8 +7,8 @@
 <div align="center">
 
 [![Android CI](https://github.com/zzy89216-gif/FCL_zzy/actions/workflows/build.yml/badge.svg)](https://github.com/zzy89216-gif/FCL_zzy/actions/workflows/build.yml)
-![Downloads](https://img.shields.io/github/downloads/zzy89216-gif/FCL_zzy/total?style=flat-square&color=f18cb9)
-![Release](https://img.shields.io/github/v/release/zzy89216-gif/FCL_zzy?style=flat-square&color=f18cb9&include_prereleases)
+[![Downloads](https://img.shields.io/github/downloads/zzy89216-gif/FCL_zzy/total?style=flat-square&color=f18cb9&cacheSeconds=300)](https://github.com/zzy89216-gif/FCL_zzy/releases)
+[![Release](https://img.shields.io/github/v/release/zzy89216-gif/FCL_zzy?style=flat-square&color=f18cb9&include_prereleases&cacheSeconds=300)](https://github.com/zzy89216-gif/FCL_zzy/releases)
 
 [![Discord](https://img.shields.io/badge/Discord-red?logo=discord&logoColor=white)](https://discord.gg/dbHTApYNYJ)
 
