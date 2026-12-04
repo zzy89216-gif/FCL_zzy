@@ -1,17 +1,17 @@
 {
-  "id": 3,
+  "id": 4,
   "significant": false,
   "outdated": false,
-  "minVersion": -1,
+  "minVersion": 2,
   "maxVersion": -1,
   "specificLang": [],
   "title": [
     { "lang": "zh", "text": "FCL_zzy 目前是测试版" },
     { "lang": "en", "text": "FCL_zzy is in beta" }
   ],
-  "date": "2026.12.03",
+  "date": "2026.12.04",
   "content": [
-    { "lang": "zh", "text": "FCL_zzy 目前仍处于测试阶段（beta），适合尝鲜和测试用途。如果你想长期稳定使用，建议改用我的另一个项目：zzy89216-gif/ZyNova" },
-    { "lang": "en", "text": "FCL_zzy is still in beta, meant for trying out and testing. For long-term daily use, please use my other project instead: zzy89216-gif/ZyNova" }
+    { "lang": "zh", "text": "FCL_zzy 目前仍处于测试阶段（beta），适合尝鲜和测试用途。如果你想长期稳定使用，建议改用我的另一个项目：[zzy89216-gif/ZyNova](https://github.com/zzy89216-gif/ZyNova)" },
+    { "lang": "en", "text": "FCL_zzy is still in beta, meant for trying out and testing. For long-term daily use, please use my other project instead: [zzy89216-gif/ZyNova](https://github.com/zzy89216-gif/ZyNova)" }
   ]
 }

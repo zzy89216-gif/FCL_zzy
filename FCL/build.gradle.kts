@@ -324,6 +324,8 @@ dependencies {
     implementation(libs.recyclerview)
     implementation(libs.coroutines.android)
     implementation(libs.glide)
+    implementation(libs.markwon.core)
+    implementation(libs.markwon.linkify)
     implementation(libs.touchcontroller)
     implementation(libs.palette.ktx)
     implementation(libs.gamepad.remapper)

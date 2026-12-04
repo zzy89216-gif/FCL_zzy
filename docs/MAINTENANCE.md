@@ -172,6 +172,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
   | `date` | string | 显示用，自由格式 |
 
 - 显示逻辑（`Announcement.shouldDisplay`）：outdated → 版本区间 → specificLang → `ignore_announcement < id`，全部通过才显示。
+- **正文按 Markdown 渲染**（`MainUI.checkAnnouncement`，Markwon core + linkify 插件，4.6.2）：链接/加粗/列表等可用，链接点击跳转浏览器，纯 URL 由 Linkify 兜底识别；链接色随主题次要色 `getColor2()`（亮暗模式自动切换，回调在 `MainUI.onCreate` 注册）。**注意**：老客户端（versionCode=1，无渲染能力）会把 Markdown 语法原样显示，因此含 Markdown 语法的公告必须把 `minVersion` 设为支持渲染的 versionCode（当前为 2）。
 
 ## 目录与数据
 
@@ -213,6 +214,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 | 14 | 夸克网盘推广弹窗下架（`QuarkPromo` 空实现，`UpdateChecker` 不再喂缓存；类保留仅消除调用） | `FCL/src/main/java/com/mio/promo/QuarkPromo.kt`、`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java` |
 | 15 | Issue 模板重做为中文优先（Bug 反馈含设备/渲染器/日志指引，联系链接指向自有 Discord） | `.github/ISSUE_TEMPLATE/config.yml`、`bug-report.yml`、`feature-request.yml` |
 | 16 | 控件上传指引与各语言文案移除"加 QQ 群"表述；删除孤儿资源 `community_qq` / `community_hint` / `about_sponsor` | `FCL/src/main/res/values*/strings.xml` |
+| 17 | 公告正文 Markdown 渲染 + 链接可点击（新增 Markwon 依赖，README 依赖表已补行）；announcement TextView 移除 `autoLink` 与写死链接色，链接色随主题 | `MainUI.java`、`ui_main.xml`、`gradle/libs.versions.toml`、`FCL/build.gradle.kts`、`announcement_v2.txt` |
 
 已知遗留（fork 化时未清干净，建议后续处理，本文不改代码）：
 

@@ -50,9 +50,7 @@
                     android:id="@+id/announcement"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:autoLink="web"
                     android:padding="10dp"
-                    android:textColorLink="#77FF00"
                     app:auto_text_tint="true" />
 
             </ScrollView>

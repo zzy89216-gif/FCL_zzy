@@ -2,6 +2,8 @@ package com.tungsten.fcl.ui.main;
 
 import android.app.Activity;
 import android.content.Context;
+import android.text.method.LinkMovementMethod;
+import android.text.util.Linkify;
 import android.view.View;
 
 import androidx.annotation.NonNull;
@@ -28,6 +30,10 @@ import com.tungsten.fcllibrary.component.ui.FCLCommonUI;
 import com.tungsten.fcllibrary.component.view.FCLButton;
 import com.tungsten.fcllibrary.component.view.FCLTextView;
 import com.tungsten.fcllibrary.util.LocaleUtils;
+
+import io.noties.markwon.Markwon;
+import io.noties.markwon.core.CorePlugin;
+import io.noties.markwon.linkify.LinkifyPlugin;
 
 import java.util.logging.Level;
 
@@ -68,6 +74,12 @@ public class MainUI extends FCLCommonUI implements View.OnClickListener {
         date = findViewById(R.id.date);
         hide = findViewById(R.id.hide);
         ThemeEngine.getInstance().registerEvent(announcementLayout, () -> announcementLayout.getBackground().setTint(ThemeEngine.getInstance().getTheme().getColor()));
+        // announcementView 的主题回调在此接管（registerEvent 按 view 覆盖注册）：
+        // 正文色沿用 FCLTextView 的 autoTint 行为，链接色改用主题次要色（原 #77FF00 暗色下不可读）
+        ThemeEngine.getInstance().registerEvent(announcementView, () -> {
+            announcementView.setTextColor(ThemeEngine.getInstance().getTheme().getAutoTint());
+            announcementView.setLinkTextColor(ThemeEngine.getInstance().getTheme().getColor2());
+        });
         hide.setOnClickListener(this);
 
         skinViewer = findViewById(R.id.skin_viewer);
@@ -157,7 +169,13 @@ public class MainUI extends FCLCommonUI implements View.OnClickListener {
                             return;
                         announcementContainer.setVisibility(View.VISIBLE);
                         title.setText(getContext().getString(R.string.announcement, announcement.getDisplayTitle(getContext())));
-                        announcementView.setText(announcement.getDisplayContent(getContext()));
+                        // 公告正文按 Markdown 渲染（Markwon）：支持链接/加粗/列表等，链接可点击跳转浏览器
+                        Markwon markwon = Markwon.builder(getContext())
+                                .usePlugin(CorePlugin.create())
+                                .usePlugin(LinkifyPlugin.create(Linkify.WEB_URLS))
+                                .build();
+                        markwon.setMarkdown(announcementView, announcement.getDisplayContent(getContext()));
+                        announcementView.setMovementMethod(LinkMovementMethod.getInstance());
                         date.setText(getContext().getString(R.string.update_date, announcement.getDate()));
                     }).start();
         } catch (Exception e) {
