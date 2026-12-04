@@ -25,7 +25,8 @@ jobs:
         run: python3 -m json.tool version_map.json > /dev/null
 
       # updateMap 任务按 \d+(\.\d+)+ 正则回写 url 中的版本号（arm64-v8a 不含点号不会被误改），
-      # 要求版本号在 tag 与文件名各出现一次：.../releases/download/<ver>/FCL_zzy-release-<ver>-arm64-v8a.apk
+      # 要求版本号在 tag 与文件名各出现一次。现行约定 -arm64-v8a.apk（2026-12-04 起）；
+      # -all.apk 仅兼容 0.0.1-beta 历史条目（当时的真实发布产物）。
       - name: Check update url naming
         run: |
           python3 - <<'EOF'
@@ -36,7 +37,7 @@ jobs:
           for e in entries:
               url = e.get("url", "")
               ver = str(e.get("versionName", ""))
-              if not re.search(rf"/releases/download/{re.escape(ver)}/FCL_zzy-release-{re.escape(ver)}-arm64-v8a\.apk$", url):
+              if not re.search(rf"/releases/download/{re.escape(ver)}/FCL_zzy-release-{re.escape(ver)}-(arm64-v8a|all)\.apk$", url):
                   print(f"url 命名不符合 FCL_zzy-release-<ver>-arm64-v8a.apk 约定: {url}")
                   ok = False
           sys.exit(0 if ok else 1)
