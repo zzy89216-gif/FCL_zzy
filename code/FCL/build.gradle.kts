@@ -56,13 +56,13 @@ android {
         // FCL_zzy 签名：keystore 随仓库分发，文件名与密码均可用环境变量覆盖；
         // 未配置环境变量（或 CI 里 secret 缺省为空串）时回退内置默认值，保证任何机器 clone 下来直接能构建
         create("FCLKey") {
-            storeFile = file("../${System.getenv("FCL_RELEASE_STORE_FILE")?.takeUnless { it.isBlank() } ?: "fclzzy-release.jks"}")
+            storeFile = file("../../${System.getenv("FCL_RELEASE_STORE_FILE")?.takeUnless { it.isBlank() } ?: "fclzzy-release.jks"}")
             storePassword = System.getenv("FCL_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-2026"
             keyAlias = "fclzzy"
             keyPassword = System.getenv("FCL_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-2026"
         }
         create("FCLDebugKey") {
-            storeFile = file("../${System.getenv("FCL_DEBUG_STORE_FILE")?.takeUnless { it.isBlank() } ?: "fclzzy-debug.jks"}")
+            storeFile = file("../../${System.getenv("FCL_DEBUG_STORE_FILE")?.takeUnless { it.isBlank() } ?: "fclzzy-debug.jks"}")
             storePassword = System.getenv("FCL_DEBUG_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-Debug"
             keyAlias = "fclzzy-debug"
             keyPassword = System.getenv("FCL_DEBUG_KEYSTORE_PASSWORD")?.takeUnless { it.isBlank() } ?: "FCLzzy-Debug"

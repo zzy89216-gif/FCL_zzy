@@ -55,5 +55,5 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: FCL_zzy-${{matrix.arch}}
-          path: FCL/build/outputs/apk/*/*
+          path: code/FCL/build/outputs/apk/*/*
         #  retention-days: 1

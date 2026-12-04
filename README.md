@@ -1,5 +1,5 @@
 <div align="center">
-    <img width="75" src="/FCL/src/main/res/drawable/img_app.png"></img>
+    <img width="75" src="/code/FCL/src/main/res/drawable/img_app.png"></img>
 </div>
 
 <h1 align="center">FCL_zzy</h1>

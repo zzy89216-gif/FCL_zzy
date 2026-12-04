@@ -18,11 +18,11 @@
 - **FCL_zzy** 是 [FCL-Team/FoldCraftLauncher](https://github.com/FCL-Team/FoldCraftLauncher)（下称"上游 FCL"，GPL-3.0）的个人长期修改 fork，GitHub 仓库为 **zzy89216-gif/FCL_zzy**，维护者 zzy89216-gif。
 - 上游血统：启动器核心功能移植自 [HMCL](https://github.com/HMCL-dev/HMCL)（`fclcore`），JVM 启动与渲染后端来自 PojavLauncher 系（[Amethyst-Android](https://github.com/AngelAuraMC/Amethyst-Android)）。
 - 本仓库的初始提交（`eba070b4`）是**不含上游 git 历史的 squash 提交**，因此无法用 `git log` 直接对照上游；要 diff 上游需手动拉上游仓库比较文件。
-- Gradle 模块（`settings.gradle.kts`）：
-  - `:FCL` —— 主应用（Android application）
-  - `:Terracotta` —— 联机模块（EasyTier 的 JNI 封装）
-  - `:ZipFileSystem` —— OpenJDK zipfs 移植
-  - `:LWJGL`（含 `:LWJGL:lwjgl-3.3.3`、`:LWJGL:lwjgl-3.4.1`，目录带版本号故重定向 projectDir）
+- Gradle 模块（`settings.gradle.kts`）：**模块代码统一位于 `code/` 目录**（2026-12-04 结构整理），项目名保持 `:FCL` 等不变、仅重定向 projectDir，任务名与跨模块依赖引用不受影响：
+  - `:FCL` —— 主应用（Android application），目录 `code/FCL`
+  - `:Terracotta` —— 联机模块（EasyTier 的 JNI 封装），目录 `code/Terracotta`
+  - `:ZipFileSystem` —— OpenJDK zipfs 移植，目录 `code/ZipFileSystem`
+  - `:LWJGL`（含 `:LWJGL:lwjgl-3.3.3`、`:LWJGL:lwjgl-3.4.1`，目录带版本号故重定向 projectDir），目录 `code/LWJGL`
 - **namespace 保留 `com.tungsten.fcl` 的原因**：应用与上游隔离只改 `applicationId`（Android 包名/应用身份），Java/Kotlin 源码包名与 R 类仍按 `com.tungsten.fcl` 生成。这样 fork 与上游的代码合并、patch 迁移都不需要全量改 import，`Manifest` 里 `${applicationId}` 占位符（FileProvider 等 authority）会自动跟随新 applicationId。**不要动 namespace**，除非准备做一次全仓重命名（无必要）。
 
 ## 环境要求
@@ -31,19 +31,19 @@
 
 | 项 | 值 | 声明处 |
 |---|---|---|
-| JDK | 17（Temurin/Zulu 均可） | `FCL/build.gradle.kts` compileOptions / CI workflow |
+| JDK | 17（Temurin/Zulu 均可） | `code/FCL/build.gradle.kts` compileOptions / CI workflow |
 | Android compileSdk | 35 | `gradle/libs.versions.toml` |
 | Android targetSdk | 34 | 同上 |
 | Android minSdk | 26 | 同上 |
-| NDK | 27.0.12077973 | `FCL/build.gradle.kts` 的 `ndkVersion` |
+| NDK | 27.0.12077973 | `code/FCL/build.gradle.kts` 的 `ndkVersion` |
 | AGP | 8.13.2 | `gradle/libs.versions.toml` |
 | Kotlin | 2.4.10（含 serialization 插件） | 同上 |
 | Gradle | 8.14.4（wrapper 自带，直接 `./gradlew`） | `gradle/wrapper/gradle-wrapper.properties` |
-| CMake/构建工具 | 随 SDK 默认（`externalNativeBuild` 走 `FCL/src/main/jni/CMakeLists.txt`） | — |
+| CMake/构建工具 | 随 SDK 默认（`externalNativeBuild` 走 `code/FCL/src/main/jni/CMakeLists.txt`） | — |
 
 - `local.properties` 可选键：`sdk.dir`（IDE 生成）、`arch=arm64`（单架构构建兜底，见下）、`curse.api.key`、`oauth.api.key`。**`pwd` 键已不再使用**（签名密码改为内置默认值 + 环境变量覆盖，见"签名"一节）。
 - 仓库源：`google()` / `mavenCentral()` / `jitpack.io`（`settings.gradle.kts`）；国内网络建议自行配置代理或镜像。
-- 依赖里的 `*.jar`/`*.aar`（LWJGL natives、MobileGlues 等）直接放 `FCL/libs/` 随仓库分发，不需要额外下载。
+- 依赖里的 `*.jar`/`*.aar`（LWJGL natives、MobileGlues 等）直接放 `code/FCL/libs/` 随仓库分发，不需要额外下载。
 
 ## 本地构建
 
@@ -67,9 +67,9 @@
 
 命令行未指定 `-Darch` 时，`local.properties` 的 `arch=arm64` 会兜底生效。切换架构后残留清理已由 `inputs.property("arch")` 处理，无需手动 clean（必要时 `./gradlew clean`）。
 
-**产物**：`FCL/build/outputs/apk/<variant>/FCL_zzy-<buildType>-<versionName>-<abi>.apk`，例如全架构 release 为 `FCL_zzy-release-<版本>-all.apk`（文件名里的 `release` 是构建变体名，与版本是否 beta 无关）。
+**产物**：`code/FCL/build/outputs/apk/<variant>/FCL_zzy-<buildType>-<versionName>-<abi>.apk`，例如全架构 release 为 `FCL_zzy-release-<版本>-all.apk`（文件名里的 `release` 是构建变体名，与版本是否 beta 无关）。
 
-**构建变体**（`FCL/build.gradle.kts`）：
+**构建变体**（`code/FCL/build.gradle.kts`）：
 
 | 变体 | 包名 | 签名 | 用途 |
 |---|---|---|---|
@@ -79,7 +79,7 @@
 
 两个自动任务，无需手动跑但要知道：
 
-- `updateBuiltinJarSha1`：随 assets 合并自动续期内置 jar（`MioLibPatcher.jar`/`MioLaunchWrapper.jar`）的 `.sha1`，避免每次启动重复解包；它会写 `FCL/src/main/assets/game/`，**构建后若该目录出现 diff 属正常，需随代码一起提交**。
+- `updateBuiltinJarSha1`：随 assets 合并自动续期内置 jar（`MioLibPatcher.jar`/`MioLaunchWrapper.jar`）的 `.sha1`，避免每次启动重复解包；它会写 `code/FCL/src/main/assets/game/`，**构建后若该目录出现 diff 属正常，需随代码一起提交**。
 - `updateMap`：按 `defaultConfig` 的 versionCode/versionName 批量改写根目录 `version_map.json`（见"发布"一节的使用注意）。
 
 ## 签名与覆盖安装
@@ -93,7 +93,7 @@
 
 release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E:37:30:7A:9E:E3:31:CB:C4:E0:EC:3A:2E:9F:43:E2:D8:BE:92:7A:67:59`
 
-- **密码内置于 `FCL/build.gradle.kts` 作默认值**，可用环境变量覆盖：`FCL_RELEASE_STORE_FILE`（默认 `fclzzy-release.jks`）、`FCL_KEYSTORE_PASSWORD`、`FCL_DEBUG_STORE_FILE`（默认 `fclzzy-debug.jks`）、`FCL_DEBUG_KEYSTORE_PASSWORD`。CI secret 缺省为空串时回退内置默认值，任何机器 clone 下来直接能构建。
+- **密码内置于 `code/FCL/build.gradle.kts` 作默认值**，可用环境变量覆盖：`FCL_RELEASE_STORE_FILE`（默认 `fclzzy-release.jks`）、`FCL_KEYSTORE_PASSWORD`、`FCL_DEBUG_STORE_FILE`（默认 `fclzzy-debug.jks`）、`FCL_DEBUG_KEYSTORE_PASSWORD`。CI secret 缺省为空串时回退内置默认值，任何机器 clone 下来直接能构建。
 - 签名方案：v1 关闭、v2+v3 开启（minSdk 26 ≥ 24，v1 无必要）。
 - **覆盖安装更新（不卸载升级）的前提是签名一致**：
   1. 同一 keystore（fclzzy-release.jks）；
@@ -123,8 +123,8 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 **发版步骤**：
 
-1. **改版本号**：`FCL/build.gradle.kts` → `defaultConfig` 的 `versionCode` / `versionName`。
-2. **构建**：CI 只构建 **arm64-v8a**（2026-12-04 起，其余架构不再出包；本地想出其他架构仍可用 `./gradlew assemblerelease -Darch=all` 等）。产物 `FCL/build/outputs/apk/release/FCL_zzy-release-<versionName>-arm64-v8a.apk`。
+1. **改版本号**：`code/FCL/build.gradle.kts` → `defaultConfig` 的 `versionCode` / `versionName`。
+2. **构建**：CI 只构建 **arm64-v8a**（2026-12-04 起，其余架构不再出包；本地想出其他架构仍可用 `./gradlew assemblerelease -Darch=all` 等）。产物 `code/FCL/build/outputs/apk/release/FCL_zzy-release-<versionName>-arm64-v8a.apk`。
 3. **创建 GitHub Release**：以 `tag=<versionName>`（如 `0.0.1-beta`）建 Release，**版本号含 beta/alpha/rc 必须勾选 pre-release**，上传第 2 步的 APK。
    - 推荐直接 push tag（如 `0.0.1-beta`）走 `.github/workflows/release.yml` 自动建 Release：构建产物自动上传、Release 说明取自 `CHANGELOG.md` 的 `## [<tag>]` 段、**tag 含 beta/alpha/rc 时自动标记 pre-release**、使用内置 `GITHUB_TOKEN`（已配 `permissions: contents: write`），无需配置任何 Secret。手动建 Release 也行，但记得勾选预发行。
 4. **更新 `version_map.json`**（仓库根）：`versionCode`、`versionName`、`date`（格式 `yyyy.MM.dd`）、`type`（beta 版写 `"beta"`）、`description`（中英文更新说明，`lang` 用 `zh_CN` / `en`）、`url`（形如 `https://github.com/zzy89216-gif/FCL_zzy/releases/download/<版本>/FCL_zzy-release-<版本>-arm64-v8a.apk`，与上传的 APK 文件名完全一致；预发行版的该直链可正常下载）。
@@ -143,7 +143,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 ### 更新体系
 
-- 更新源常量：`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java`
+- 更新源常量：`code/FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java`
   - `UPDATE_CHECK_URL` = `https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/version_map.json`
   - `UPDATE_CHECK_URL_CN` = 同一 URL（中文用户原本走 gitee 镜像，fork 无镜像，两者合一）
 - `version_map.json` 结构（数组，反序列化模型 `RemoteVersion.java`）：
@@ -151,7 +151,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
   | 字段 | 类型 | 说明 |
   |---|---|---|
   | `type` | string | `"release"` 或 `"beta"`；**`RemoteVersion.isBeta()` 只认这个字段**。beta 条目在"自动检查更新"（`showBeta=false`）中被跳过，手动检查（`checkManually`）才提示 |
-  | `versionCode` | int | 与 `FCL/build.gradle.kts` 的 defaultConfig 一致；检测逻辑是 `versionCode > 当前` 即弹窗 |
+  | `versionCode` | int | 与 `code/FCL/build.gradle.kts` 的 defaultConfig 一致；检测逻辑是 `versionCode > 当前` 即弹窗 |
   | `versionName` | string | 显示用 |
   | `date` | string | `yyyy.MM.dd` |
   | `description` | `[{lang,text}]` | 更新说明；语言按系统 locale **contains 匹配**（`zh_CN` 能命中所有 zh 变体），都不命中取第一条 |
@@ -163,10 +163,10 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 ### 公告体系
 
-- 公告源常量：`FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`
+- 公告源常量：`code/FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`
   - `ANNOUNCEMENT_URL` = `ANNOUNCEMENT_URL_CN` = `https://raw.githubusercontent.com/zzy89216-gif/FCL_zzy/main/announcement_v2.txt`
   - 即公告文件就是**仓库根目录的 `announcement_v2.txt`**，改完 push main 即发布（同样受 raw CDN 缓存延迟）。
-- `announcement_v2.txt` 是 JSON，结构照 `FCL/src/main/java/com/tungsten/fcl/ui/main/Announcement.java`：
+- `announcement_v2.txt` 是 JSON，结构照 `code/FCL/src/main/java/com/tungsten/fcl/ui/main/Announcement.java`：
 
   | 字段 | 类型 | 说明 |
   |---|---|---|
@@ -205,24 +205,25 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 | # | 差异点 | 涉及文件 |
 |---|---|---|
-| 1 | 应用名 FCL_zzy | `FCL/src/main/res/values/strings.xml`（`app_name`） |
-| 2 | 包名 `com.zzy.fclzzy`（fordebug 加 `.debug` 后缀）；namespace 保留 `com.tungsten.fcl` | `FCL/build.gradle.kts` |
-| 3 | 签名：fclzzy-release.jks / fclzzy-debug.jks，密码内置默认值+环境变量覆盖，APK 文件名 `FCL_zzy-<变体>-<版本>-<abi>.apk` | `FCL/build.gradle.kts`、仓库根 `fclzzy-release.jks`、`fclzzy-debug.jks` |
-| 4 | 更新源指向本仓库 version_map.json（CN 与主 URL 同源） | `FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java`；`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateDialog.java`（长按链接改指 FCL_zzy releases/latest） |
+| 1 | 应用名 FCL_zzy | `code/FCL/src/main/res/values/strings.xml`（`app_name`） |
+| 2 | 包名 `com.zzy.fclzzy`（fordebug 加 `.debug` 后缀）；namespace 保留 `com.tungsten.fcl` | `code/FCL/build.gradle.kts` |
+| 3 | 签名：fclzzy-release.jks / fclzzy-debug.jks，密码内置默认值+环境变量覆盖，APK 文件名 `FCL_zzy-<变体>-<版本>-<abi>.apk` | `code/FCL/build.gradle.kts`、仓库根 `fclzzy-release.jks`、`fclzzy-debug.jks` |
+| 4 | 更新源指向本仓库 version_map.json（CN 与主 URL 同源） | `code/FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java`；`code/FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateDialog.java`（长按链接改指 FCL_zzy releases/latest） |
 | 5 | version_map.json 收归本仓库（url 指向 FCL_zzy releases） | 仓库根 `version_map.json` |
-| 6 | 公告源指向本仓库 announcement_v2.txt（CN 与主 URL 同源） | `FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`；仓库根 `announcement_v2.txt` |
-| 7 | 关于页：移除 QQ 群（joinQQGroup）与爱发电赞助入口；Discord 换为项目自有服务器（discord.gg/dbHTApYNYJ）；源码/项目链接指向 FCL_zzy | `FCL/src/main/java/com/tungsten/fcl/ui/setting/AboutPage.kt` |
-| 8 | 控制器上传页：QQ 加群按钮移除（仅保留分享流程） | `FCL/src/main/java/com/tungsten/fcl/ui/controller/ControllerUploadPage.java`、`FCL/src/main/res/layout/page_controller_upload.xml` |
-| 9 | EULA 与隐私政策主体改为 zzy89216-gif，链接指向 FCL_zzy，第三方"推广/赞助"条款改为中性表述（13 个语言目录） | `FCL/src/main/assets/legal/*/eula.txt`、`privacy.txt`（加载逻辑 `LegalAgreement.java` 未改） |
-| 10 | 微软登录 UI 入口暂时下架（类与布局保留，仅入口隐藏） | `FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（`addMicrosoftAccount.setVisibility(View.GONE)`）；布局 `ui_account.xml` 与登录相关类均保留 |
+| 6 | 公告源指向本仓库 announcement_v2.txt（CN 与主 URL 同源） | `code/FCL/src/main/java/com/tungsten/fcl/ui/main/MainUI.java`；仓库根 `announcement_v2.txt` |
+| 7 | 关于页：移除 QQ 群（joinQQGroup）与爱发电赞助入口；Discord 换为项目自有服务器（discord.gg/dbHTApYNYJ）；源码/项目链接指向 FCL_zzy | `code/FCL/src/main/java/com/tungsten/fcl/ui/setting/AboutPage.kt` |
+| 8 | 控制器上传页：QQ 加群按钮移除（仅保留分享流程） | `code/FCL/src/main/java/com/tungsten/fcl/ui/controller/ControllerUploadPage.java`、`code/FCL/src/main/res/layout/page_controller_upload.xml` |
+| 9 | EULA 与隐私政策主体改为 zzy89216-gif，链接指向 FCL_zzy，第三方"推广/赞助"条款改为中性表述（13 个语言目录） | `code/FCL/src/main/assets/legal/*/eula.txt`、`privacy.txt`（加载逻辑 `LegalAgreement.java` 未改） |
+| 10 | 微软登录 UI 入口暂时下架（类与布局保留，仅入口隐藏） | `code/FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（`addMicrosoftAccount.setVisibility(View.GONE)`）；布局 `ui_account.xml` 与登录相关类均保留 |
 | 11 | 公有目录 `/sdcard/FCL` → `/sdcard/FCL_zzy` | 见"目录与数据"一节的 6 个文件 |
 | 12 | README 仅保留中文（含"基于 FCL-Team/FoldCraftLauncher 修改"致谢与依赖许可表） | `README.md` |
 | 13 | CI：release 构建门控改为本仓库 owner，构建产物名 `FCL_zzy-<arch>` | `.github/workflows/build.yml` |
-| 14 | 夸克网盘推广弹窗下架（`QuarkPromo` 空实现，`UpdateChecker` 不再喂缓存；类保留仅消除调用） | `FCL/src/main/java/com/mio/promo/QuarkPromo.kt`、`FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java` |
+| 14 | 夸克网盘推广弹窗下架（`QuarkPromo` 空实现，`UpdateChecker` 不再喂缓存；类保留仅消除调用） | `code/FCL/src/main/java/com/mio/promo/QuarkPromo.kt`、`code/FCL/src/main/java/com/tungsten/fcl/upgrade/UpdateChecker.java` |
 | 15 | Issue 模板重做为中文优先（Bug 反馈含设备/渲染器/日志指引，联系链接指向自有 Discord） | `.github/ISSUE_TEMPLATE/config.yml`、`bug-report.yml`、`feature-request.yml` |
-| 16 | 控件上传指引与各语言文案移除"加 QQ 群"表述；删除孤儿资源 `community_qq` / `community_hint` / `about_sponsor` | `FCL/src/main/res/values*/strings.xml` |
-| 17 | 公告正文 Markdown 渲染 + 链接可点击（新增 Markwon 依赖，README 依赖表已补行）；announcement TextView 移除 `autoLink` 与写死链接色，链接色随主题 | `MainUI.java`、`ui_main.xml`、`gradle/libs.versions.toml`、`FCL/build.gradle.kts`、`announcement_v2.txt` |
+| 16 | 控件上传指引与各语言文案移除"加 QQ 群"表述；删除孤儿资源 `community_qq` / `community_hint` / `about_sponsor` | `code/FCL/src/main/res/values*/strings.xml` |
+| 17 | 公告正文 Markdown 渲染 + 链接可点击（新增 Markwon 依赖，README 依赖表已补行）；announcement TextView 移除 `autoLink` 与写死链接色，链接色随主题 | `MainUI.java`、`ui_main.xml`、`gradle/libs.versions.toml`、`code/FCL/build.gradle.kts`、`announcement_v2.txt` |
 | 18 | 只构建/发布 arm64-v8a（2026-12-04 起，其余架构不再出包）；version_map url 与校验器只认 `FCL_zzy-release-<版本>-arm64-v8a.apk` | `.github/workflows/build.yml`（matrix）、`.github/workflows/sync-version-map.yml`、`version_map.json` |
+| 19 | 仓库结构整理：四个 Gradle 模块目录移入 `code/`（文档留在 `docs/`），项目名与任务名不变、仅重定向 projectDir；keystore 相对路径 `../`→`../../`、CI artifact 路径、`.gitattributes`、`scripts/fetch-jna.sh`、README 头图同步更新 | `settings.gradle.kts`、`code/FCL/build.gradle.kts`、`.github/workflows/build.yml`、`.gitattributes`、`scripts/fetch-jna.sh`、`README.md` |
 
 已知遗留（fork 化时未清干净，建议后续处理，本文不改代码）：
 
@@ -235,14 +236,14 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 - **GPL-3.0**：根目录 `LICENSE` 不得删改；对外分发即意味着提供对应源码（本仓库公开即满足），二次分发者同样受 GPL 约束。
 - **致谢**：README 保留"基于 FCL-Team/FoldCraftLauncher 修改"及上游/依赖致谢；**依赖许可表也在 README**——新增第三方依赖时按表内格式补一行（库名/版权/许可证/链接）。
-- **EULA 与隐私政策**：`FCL/src/main/assets/legal/<语言>/eula.txt` 与 `privacy.txt`，主体为 zzy89216-gif、链接指向 FCL_zzy。修改协议时以 `zh` 目录为准同步其余 12 个语言目录（de/en/fa/in/ja/pt-BR/ru/tr/uk/vi/zh-HK/zh-TW）；首启确认流在 `EulaFragment` → `LegalAgreement`，隐私政策页内置"撤回同意"入口（撤回即退出应用）。
+- **EULA 与隐私政策**：`code/FCL/src/main/assets/legal/<语言>/eula.txt` 与 `privacy.txt`，主体为 zzy89216-gif、链接指向 FCL_zzy。修改协议时以 `zh` 目录为准同步其余 12 个语言目录（de/en/fa/in/ja/pt-BR/ru/tr/uk/vi/zh-HK/zh-TW）；首启确认流在 `EulaFragment` → `LegalAgreement`，隐私政策页内置"撤回同意"入口（撤回即退出应用）。
 - 上游 `private_key.pepk`（Play 商店产物密钥）已删除；本项目走 GitHub APK 分发，分发的 APK 需保持 v2+v3 签名（构建脚本已固定）。
 
 ## 恢复微软登录（如需）
 
 微软登录入口被暂时下架：**仅隐藏 UI 入口**，账号体系、已有微软账户的显示/刷新/皮肤/自动登录完全兼容，微软相关类（MicrosoftAccount、OAuthServer、WebActivity、fclcore/auth/microsoft/**）全部保留未删。
 
-改动点只有 1 个文件：`FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（onCreate 内）：
+改动点只有 1 个文件：`code/FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（onCreate 内）：
 
 ```java
 // 当前状态（下架）
@@ -290,7 +291,7 @@ A：它现在只做本地校验（JSON 合法性 + url 命名约定），红 = `
 **Q：单架构包和 all 包怎么选？**
 A：**对外只发 arm64-v8a 包**（2026-12-04 既定决策，CI matrix 与 version_map url 均已只认 `FCL_zzy-release-<版本>-arm64-v8a.apk`）；`-Darch=arm64` 只含 arm64-v8a + 对应 JRE（`bin-arm64.tar.xz`）+ 对应 natives，体积小。`all` 等其他架构包仅在本地按需自建，不对外发布。
 
-**Q：构建后 `FCL/src/main/assets/game/*.sha1` 出现 diff？**
+**Q：构建后 `code/FCL/src/main/assets/game/*.sha1` 出现 diff？**
 A：`updateBuiltinJarSha1` 自动续期内置 jar 校验值，正常现象，随代码一起提交即可。
 
 **Q：怎么确认 keystore 还健在？**
@@ -315,7 +316,7 @@ A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
 
 下架实施记录（2026-12-03，实施者 notice-login；恢复步骤见"恢复微软登录（如需）"一节）：
 
-`FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（onCreate 内）：
+`code/FCL/src/main/java/com/tungsten/fcl/ui/account/AccountUI.java`（onCreate 内）：
 
 ```java
 // 原代码（上游）
