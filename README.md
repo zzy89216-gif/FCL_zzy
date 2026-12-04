@@ -21,7 +21,7 @@
 > 这是我的个人长期项目，会在 FCL 的基础上持续加入自己的修改与功能。使用问题或建议请到 [Issues](https://github.com/zzy89216-gif/FCL_zzy/issues) 提出，也欢迎加入 [Discord 社区](https://discord.gg/dbHTApYNYJ) 交流。
 
 > 🧪 **当前状态**  
-> 当前版本 `0.0.1-beta`（测试版），适合尝鲜与测试。想长期稳定使用请用我的另一个项目 [ZyNova](https://github.com/zzy89216-gif/ZyNova)。微软账户登录入口暂时隐藏（离线 / 外置登录不受影响），恢复方式见维护文档。
+> 当前版本 `0.0.3-beta`（测试版），适合尝鲜与测试。想长期稳定使用请用我的另一个项目 [ZyNova](https://github.com/zzy89216-gif/ZyNova)。微软账户登录入口暂时隐藏（离线 / 外置登录不受影响），恢复方式见维护文档。
 
 > 📚 **维护者入口**：构建、签名、发版、公告与更新配置等维护信息见 [docs/MAINTENANCE.md](docs/MAINTENANCE.md)。
 

@@ -1,6 +1,6 @@
 # FCL_zzy 维护交接手册
 
-> **事实基线**：本文最后核验于 2026-12-03 v0.0.1-beta 发布后（首个 Release 已上线、CI 三工作流全绿、静态审查 0 编译阻断），依据仓库实际代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflow、`gradle/libs.versions.toml` 等）。凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
+> **事实基线**：本文最后核验于 2026-12-04 v0.0.3-beta 发布后（当前版本 versionCode=3 / `0.0.3-beta`；CI 全绿：Build / Check Codes 含单元测试 / Check Docs / Validate version map；全部编译变体 release / fordebug / 单测均已云端实测通过），依据仓库实际代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflows、`gradle/libs.versions.toml` 等）。凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
 > 适用对象：接手 zzy89216-gif/FCL_zzy 仓库维护的人。读完本文应能独立完成：本地构建、发版、发公告、处理用户数据问题。
 > **新会话须知**：本文即唯一交接源——历史对话（AI 会话）不必存在也能接手。所有既定决策、差异清单、发版/公告 SOP、签名与备份策略都在本文；待办事项统一看仓库 Issues（当前 #1）；push 需维护者本人提供 GitHub Token（**Token 永远不写入仓库**）。
 
@@ -130,7 +130,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 **版本方案（既定决策）**：
 
-- 首版 `versionCode=1`、`versionName="0.0.1-beta"`，序列从 1 重新开始，**不继承上游的 1350/1.3.5.0**。
+- 首版 `versionCode=1`、`versionName="0.0.1-beta"`，序列从 1 重新开始，**不继承上游的 1350/1.3.5.0**。当前版本 `0.0.3-beta`（versionCode=3，2026-12-04）。
 - `versionCode` 必须单调递增——覆盖安装与更新检测都只认它；即使 versionName 回退（如从 0.1.0 退回修 0.0.x），versionCode 也只能加不能减。
 - versionName 与 versionCode 不做数值换算（上游曾按 `1.3.5.0 → 1350` 换算，fork 不沿用）。
 - versionName 含 `beta` / `alpha` / `rc` 即为测试版：发 Release 时必须勾选 **pre-release（预发行）**，`version_map.json` 条目的 `type` 必须写 `"beta"`；转正式版时 `type` 改回 `"release"`，Release 不勾预发行。
@@ -315,16 +315,19 @@ A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
 
 本节写给**没有任何历史对话上下文**的新会话/新人。改造已全部完成并随 v0.0.1-beta 发布，以下是要点索引：
 
-- **发生了什么**：原 fork（zzy89216-gif/zzy_FCL，已废弃可删）以"无上游历史的 squash 单提交"方式迁移到独立仓库 **zzy89216-gif/FCL_zzy**，随后完成全套 fork 化改造（应用名/包名/签名/公告/更新链/社群清理/协议主体/目录改名/CI），首版 `0.0.1-beta`（versionCode=1）已作为预发行发布，CI 全绿。全部差异见「与上游的差异清单」（16 项）。
-- **已发布产物**：Release `0.0.1-beta`（预发行，tag 触发 release.yml 自动构建上传，5 个架构 APK）。
+- **发生了什么**：原 fork（zzy89216-gif/zzy_FCL，已废弃可删）以"无上游历史的 squash 单提交"方式迁移到独立仓库 **zzy89216-gif/FCL_zzy**，随后完成全套 fork 化改造（应用名/包名/签名/公告/更新链/社群清理/协议主体/目录改名/CI），首版 `0.0.1-beta`（versionCode=1）已作为预发行发布，CI 全绿。全部差异见「与上游的差异清单」（**19 项**）。
+- **已发布产物**：Release `0.0.1-beta`（预发行，5 架构 APK，此后收紧为只发 arm64-v8a）→ `0.0.2-beta`（versionCode=2，公告 Markdown 渲染 + 链接可点击，只发 arm64-v8a）→ `0.0.3-beta`（versionCode=3，UI 美化 + 设置页分区 + 仓库结构调整，只发 arm64-v8a）。均由 tag 触发 release.yml 自动构建上传。
 - **待办事项（统一看 [Issues](https://github.com/zzy89216-gif/FCL_zzy/issues)，不在本文展开）**：
-  - Issue #1：首页公告中的仓库链接可点击跳转——方案已写全（`autoLink="web"` / Linkify / Html 三选一），**必须随下次发版生效**（versionCode +1，建议 0.0.2-beta），照「发版 SOP」走即可。
+  - ~~Issue #1：公告链接可点击跳转~~（**已完成**，随 0.0.2-beta 发布，Issue 已关闭）。
+  - 新待办统一开 Issue 并在此登记索引。
 - **新会话上手顺序**：
   1. 通读本文（重点：签名与备份策略、发版 SOP、与上游的差异清单——**改代码前先看差异清单，不要破坏 fork 化成果**，尤其 namespace、`/sdcard/FCL_zzy` 目录名、keystore）；
   2. `git clone https://github.com/zzy89216-gif/FCL_zzy.git`（公开仓库，clone 无需凭据；push 由维护者提供 Token）；
   3. 构建/发版/公告严格按本文对应章节操作，**无需配置任何 Secret**（签名密码内置默认值）；
   4. 签名备份策略：仓库即备份，**永不删除仓库根的 `.jks` 文件**（详见「签名与覆盖安装」）。
 - **已完成的验证（2026-12-03）**：CI 三工作流全绿；全仓残留扫描（QQ 群/赞助/gitee/旧链接/旧包名）清零；345 个 XML + 全部 JSON/YAML 合法性校验通过；线上公告（id=3）与 version_map 和 Release 资产名逐字核对一致。
+- **第二轮（2026-12-04）改造记录**：公告 Markdown 渲染与链接跳转（0.0.2-beta）→ UI 美化（圆角体系/描边/布局精简）+ 设置页分区（常规/主题/背景/高级设置，隐藏录音权限残留入口）→ 仓库结构整理（模块入 `code/`，差异清单第 19 项）→ CI 流水线分层（Check Docs 新增、build 触发收紧、check-codes 加单元测试与失败报告上传、build 支持 dispatch 选 fordebug）→ 只发 arm64-v8a（第 18 项）→ 修转换器金样 bug（FCL→ZL 摇杆 deadZone/canLock 缺省与 Go 基准对齐，0.0.3-beta）。**全部编译变体（release/fordebug/单测）已云端实测通过**。
+- **编译纪律**：一律云端构建，禁止本地编译（见「编译方式」一节）。
 
 ## 附录：微软登录改动点与原代码
 
