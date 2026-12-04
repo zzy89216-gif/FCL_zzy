@@ -45,7 +45,21 @@
 - 仓库源：`google()` / `mavenCentral()` / `jitpack.io`（`settings.gradle.kts`）；国内网络建议自行配置代理或镜像。
 - 依赖里的 `*.jar`/`*.aar`（LWJGL natives、MobileGlues 等）直接放 `code/FCL/libs/` 随仓库分发，不需要额外下载。
 
-## 本地构建
+## 编译方式（既定决策，2026-12-04）
+
+**一律使用云端构建（GitHub Actions），禁止本地编译。** 本机不做 Gradle/SDK 环境维护，`local.properties` 不存在也不需要；构建验证、发版出包全部由仓库工作流完成：
+
+| 场景 | 方式 |
+|---|---|
+| push 代码（java/kt/xml/资源/构建脚本） | Build（assemblerelease arm64）+ Check Codes（checkstyle + 单元测试）自动触发 |
+| 只改文档/公告/版本表 | 仅触发对应轻量检查（Check Docs / sync-version-map），不构建 |
+| 验证 fordebug 变体 | `gh workflow run build.yml --field buildType=fordebug`（或 Actions 页手动触发选 fordebug） |
+| 手动触发构建/检查 | Actions 页 workflow_dispatch：Build / Check Codes / Check Docs |
+| 发版 | push tag（见"发版 SOP"），release.yml 自动出包建预发行 |
+
+本地克隆只用于改代码和 git 操作；任何"编译一下看看"的需求都走上述工作流。产物在 Actions run 的 Artifacts 里（APK）或 Releases 页（发版）。
+
+## 本地构建（历史资料，仅 CI 排查时参考）
 
 ```bash
 # 全架构 release（默认即 -Darch=all）
