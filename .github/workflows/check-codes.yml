@@ -9,6 +9,7 @@ on:
     paths:
       - '**.java'
       - '**.kt'
+  workflow_dispatch:
 
 jobs:
   build:

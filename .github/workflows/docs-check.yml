@@ -1,0 +1,104 @@
+name: Check Docs
+
+# 文档层流水线：md / 公告 / 仓库文档的轻量检查（<1 分钟），与代码检查、APK 构建互不重叠。
+# version_map.json 的校验由 sync-version-map.yml 负责，此处不重复。
+on:
+  push:
+    paths:
+      - "**.md"
+      - "docs/**"
+      - "announcement_v2.txt"
+  pull_request:
+    paths:
+      - "**.md"
+      - "docs/**"
+      - "announcement_v2.txt"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Validate announcement JSON
+        run: |
+          python3 - <<'EOF'
+          import json, sys
+          with open("announcement_v2.txt", encoding="utf-8") as f:
+              data = json.load(f)
+          for key in ("id", "title", "date", "content"):
+              assert key in data, f"announcement 缺少字段: {key}"
+          assert isinstance(data["id"], int), "id 必须是整数"
+          assert data["title"] and data["content"], "title/content 不能为空"
+          for c in data["title"] + data["content"]:
+              assert "lang" in c and "text" in c, f"语言条目缺少 lang/text: {c}"
+          print(f"announcement OK: id={data['id']}, title={len(data['title'])} 组, content={len(data['content'])} 组")
+          EOF
+
+      - name: Check markdown fences and relative links
+        run: |
+          python3 - <<'EOF'
+          import os, re, sys
+
+          md_files = []
+          for root in (".", "docs"):
+              for dirpath, dirnames, filenames in os.walk(root):
+                  dirnames[:] = [d for d in dirnames if d not in (".git", "code", "gradle")]
+                  for fn in filenames:
+                      if fn.endswith(".md"):
+                          md_files.append(os.path.join(dirpath, fn))
+
+          fence_re = re.compile(r"^\s*(```|~~~)")
+          link_re = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+          errors = []
+
+          for path in md_files:
+              try:
+                  with open(path, encoding="utf-8") as f:
+                      lines = f.readlines()
+              except UnicodeDecodeError:
+                  errors.append(f"{path}: 非 UTF-8")
+                  continue
+              # 代码围栏成对闭合
+              open_fence = None
+              for i, line in enumerate(lines, 1):
+                  m = fence_re.match(line)
+                  if m:
+                      mark = m.group(1)
+                      if open_fence is None:
+                          open_fence = mark
+                      elif open_fence == mark:
+                          open_fence = None
+              if open_fence is not None:
+                  errors.append(f"{path}: 代码围栏未闭合")
+
+              # 相对链接目标存在（忽略 http、锚点、纯标签）
+              text = "".join(lines)
+              for m in link_re.finditer(text):
+                  target = m.group(1).strip()
+                  if target.startswith(("http://", "https://", "#", "mailto:")):
+                      continue
+                  file_part = target.split("#")[0]
+                  if not file_part:
+                      continue
+                  dest = os.path.normpath(os.path.join(os.path.dirname(path), file_part))
+                  if not os.path.exists(dest):
+                      errors.append(f"{path}: 链接目标不存在 -> {target}")
+
+          if errors:
+              print("\n".join(errors))
+              sys.exit(1)
+          print(f"markdown OK: {len(md_files)} 个文件, 围栏与相对链接全部有效")
+          EOF
+
+      - name: Check CHANGELOG head section
+        run: |
+          python3 - <<'EOF'
+          import re, sys
+          with open("CHANGELOG.md", encoding="utf-8") as f:
+              text = f.read()
+          sections = re.findall(r"^## \[([^\]]+)\]", text, re.M)
+          assert sections, "CHANGELOG.md 没有任何 ## [tag] 段"
+          print(f"CHANGELOG OK: {len(sections)} 个版本段, 顶部 = {sections[0]}")
+          EOF

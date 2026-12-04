@@ -6,9 +6,12 @@ on:
     branches:
       - "**"
     paths-ignore:
+      # 构建流水线只关心会影响 APK 的变更；文档/公告/工作流/版本表各自有专属检查
       - ".github/workflows/**"
       - "**.md"
+      - "docs/**"
       - "version_map.json"
+      - "announcement_v2.txt"
   workflow_dispatch:
   workflow_call:
 
