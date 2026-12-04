@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.0.2-beta] - 2026-12-04
+
+### 中文
+
+- 公告正文支持 Markdown 渲染（Markwon）：链接可点击跳转、加粗、列表等
+- 链接颜色跟随应用主题，暗色主题下清晰可读（原为写死的绿色）
+- 首页测试版公告中的仓库链接现可直接点击打开（Issue #1）
+
+### English
+
+- Announcement body now renders Markdown (Markwon): clickable links, bold text and lists
+- Link color follows the app theme and stays readable in dark mode (was hardcoded green)
+- Repository links in the homepage announcement are now clickable (Issue #1)
+
 ## [0.0.1-beta] - 2026-12-03
 
 ### 中文

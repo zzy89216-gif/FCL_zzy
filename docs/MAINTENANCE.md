@@ -117,10 +117,10 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 **发版步骤**：
 
 1. **改版本号**：`FCL/build.gradle.kts` → `defaultConfig` 的 `versionCode` / `versionName`。
-2. **构建**：`./gradlew assemblerelease -Darch=all`（对外分发建议 all；也可另出单架构包）。产物 `FCL/build/outputs/apk/release/FCL_zzy-release-<versionName>-all.apk`。
+2. **构建**：CI 只构建 **arm64-v8a**（2026-12-04 起，其余架构不再出包；本地想出其他架构仍可用 `./gradlew assemblerelease -Darch=all` 等）。产物 `FCL/build/outputs/apk/release/FCL_zzy-release-<versionName>-arm64-v8a.apk`。
 3. **创建 GitHub Release**：以 `tag=<versionName>`（如 `0.0.1-beta`）建 Release，**版本号含 beta/alpha/rc 必须勾选 pre-release**，上传第 2 步的 APK。
    - 推荐直接 push tag（如 `0.0.1-beta`）走 `.github/workflows/release.yml` 自动建 Release：构建产物自动上传、Release 说明取自 `CHANGELOG.md` 的 `## [<tag>]` 段、**tag 含 beta/alpha/rc 时自动标记 pre-release**、使用内置 `GITHUB_TOKEN`（已配 `permissions: contents: write`），无需配置任何 Secret。手动建 Release 也行，但记得勾选预发行。
-4. **更新 `version_map.json`**（仓库根）：`versionCode`、`versionName`、`date`（格式 `yyyy.MM.dd`）、`type`（beta 版写 `"beta"`）、`description`（中英文更新说明，`lang` 用 `zh_CN` / `en`）、`url`（形如 `https://github.com/zzy89216-gif/FCL_zzy/releases/download/<版本>/FCL_zzy-release-<版本>-all.apk`，与上传的 APK 文件名完全一致；预发行版的该直链可正常下载）。
+4. **更新 `version_map.json`**（仓库根）：`versionCode`、`versionName`、`date`（格式 `yyyy.MM.dd`）、`type`（beta 版写 `"beta"`）、`description`（中英文更新说明，`lang` 用 `zh_CN` / `en`）、`url`（形如 `https://github.com/zzy89216-gif/FCL_zzy/releases/download/<版本>/FCL_zzy-release-<版本>-arm64-v8a.apk`，与上传的 APK 文件名完全一致；预发行版的该直链可正常下载）。
    - 辅助命令 `./gradlew updateMap` 会按 defaultConfig 自动改写 versionCode/versionName/date/url 的版本数字，**但不会改 `type`，date 会被改成当天**——用后必须人工核对整份文件。
 5. **push main**。用户端"手动检查更新"即可看到 beta 新版（见下）；转正式时把 `type` 改回 `"release"` 并 push，自动检查也会开始提示。
 6. （可选）同步更新根目录 `announcement_v2.txt` 发公告，记得递增 `id`。
@@ -215,6 +215,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 | 15 | Issue 模板重做为中文优先（Bug 反馈含设备/渲染器/日志指引，联系链接指向自有 Discord） | `.github/ISSUE_TEMPLATE/config.yml`、`bug-report.yml`、`feature-request.yml` |
 | 16 | 控件上传指引与各语言文案移除"加 QQ 群"表述；删除孤儿资源 `community_qq` / `community_hint` / `about_sponsor` | `FCL/src/main/res/values*/strings.xml` |
 | 17 | 公告正文 Markdown 渲染 + 链接可点击（新增 Markwon 依赖，README 依赖表已补行）；announcement TextView 移除 `autoLink` 与写死链接色，链接色随主题 | `MainUI.java`、`ui_main.xml`、`gradle/libs.versions.toml`、`FCL/build.gradle.kts`、`announcement_v2.txt` |
+| 18 | 只构建/发布 arm64-v8a（2026-12-04 起，其余架构不再出包）；version_map url 与校验器只认 `FCL_zzy-release-<版本>-arm64-v8a.apk` | `.github/workflows/build.yml`（matrix）、`.github/workflows/sync-version-map.yml`、`version_map.json` |
 
 已知遗留（fork 化时未清干净，建议后续处理，本文不改代码）：
 
@@ -271,16 +272,16 @@ A：公告 `id` 没递增。用户隐藏公告后 `ignore_announcement ≥ id` �
 A：只有预发行版时 `releases/latest` 不存在预发行版指向，404 属正常；更新检测走 version_map.json 不受影响。发了第一个正式版（非 pre-release）后自愈。
 
 **Q：CI 构建的是 release 还是 debug？**
-A：`build.yml` 按 5 个架构（all/arm/arm64/x86/x86_64）matrix 构建；本仓库 owner 下跑 `assemblerelease`，PR 与非本仓库 owner 跑 `assemblefordebug`。tag push 走 `release.yml`（复用 build.yml）自动建 Release，使用内置 `GITHUB_TOKEN`，无需配置 Secret；tag 含 beta/alpha/rc 时自动标记预发行。
+A：`build.yml` matrix 自 2026-12-04 起只构建 **arm64-v8a**（此前为 5 架构 all/arm/arm64/x86/x86_64，其余架构不再出包）；本仓库 owner 下跑 `assemblerelease`，PR 与非本仓库 owner 跑 `assemblefordebug`。tag push 走 `release.yml`（复用 build.yml）自动建 Release，使用内置 `GITHUB_TOKEN`，无需配置 Secret；tag 含 beta/alpha/rc 时自动标记预发行。
 
 **Q：CI 里没配 FCL_KEYSTORE_PASSWORD 也能出正式签名包？**
 A：是。构建脚本内置默认密码，环境变量只为换 keystore/密码的场合预留。
 
 **Q：`sync-version-map.yml` 一直红？**
-A：它现在只做本地校验（JSON 合法性 + url 命名约定），红 = `version_map.json` 不合法或 url 不符合 `releases/download/<版本>/FCL_zzy-release-<版本>-all.apk` 形态，按报错修正即可；不再访问任何上游仓库。
+A：它现在只做本地校验（JSON 合法性 + url 命名约定），红 = `version_map.json` 不合法或 url 不符合 `releases/download/<版本>/FCL_zzy-release-<版本>-arm64-v8a.apk` 形态，按报错修正即可；不再访问任何上游仓库。
 
 **Q：单架构包和 all 包怎么选？**
-A：`-Darch=arm64` 只含 arm64-v8a + 对应 JRE（`bin-arm64.tar.xz`）+ 对应 natives，体积小、仅限 64 位 ARM 设备；`all` 含全部 ABI 与全部 JRE。对外分发建议 all（用户不确定架构时不会装错），version_map 的 `url` 用 all 包。
+A：**对外只发 arm64-v8a 包**（2026-12-04 既定决策，CI matrix 与 version_map url 均已只认 `FCL_zzy-release-<版本>-arm64-v8a.apk`）；`-Darch=arm64` 只含 arm64-v8a + 对应 JRE（`bin-arm64.tar.xz`）+ 对应 natives，体积小。`all` 等其他架构包仅在本地按需自建，不对外发布。
 
 **Q：构建后 `FCL/src/main/assets/game/*.sha1` 出现 diff？**
 A：`updateBuiltinJarSha1` 自动续期内置 jar 校验值，正常现象，随代码一起提交即可。

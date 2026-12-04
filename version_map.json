@@ -1,6 +1,24 @@
 [
   {
     "type": "beta",
+    "versionCode": 2,
+    "versionName": "0.0.2-beta",
+    "date": "2026.12.04",
+    "description": [
+      {
+        "lang": "en",
+        "text": "1. Announcement body now renders Markdown: clickable links, bold text and lists\n2. Link color follows the app theme (was a hardcoded green, hard to read in dark mode)\n3. Repository links in the homepage announcement are now clickable (Issue #1)\n(Note: clickable announcement links require this version; older builds show plain text)"
+      },
+      {
+        "lang": "zh_CN",
+        "text": "1.公告正文支持 Markdown 渲染：链接可点击跳转、加粗、列表等\n2.链接颜色跟随应用主题（原为写死的绿色，暗色主题下难以阅读）\n3.首页测试版公告中的仓库链接现可直接点击打开（Issue #1）\n（公告链接功能需本版本及以上，旧版本公告仍为纯文本显示）"
+      }
+    ],
+    "netdiskUrl": "https://github.com/zzy89216-gif/FCL_zzy/releases",
+    "url": "https://github.com/zzy89216-gif/FCL_zzy/releases/download/0.0.2-beta/FCL_zzy-release-0.0.2-beta-arm64-v8a.apk"
+  },
+  {
+    "type": "beta",
     "versionCode": 1,
     "versionName": "0.0.1-beta",
     "date": "2026.12.03",

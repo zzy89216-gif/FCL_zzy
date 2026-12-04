@@ -17,7 +17,8 @@ jobs:
     name: Build for ${{matrix.arch}}
     strategy:
       matrix:
-        arch: ["all", "arm", "arm64", "x86", "x86_64"]
+        # 2026-12-04 起只构建/发布 arm64-v8a（其余架构不再出包，本地构建仍可用 -Darch 指定）
+        arch: ["arm64"]
       fail-fast: false
     env:
       FCL_KEYSTORE_PASSWORD: ${{ secrets.FCL_KEYSTORE_PASSWORD }}
