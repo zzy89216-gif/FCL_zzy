@@ -491,7 +491,7 @@ class LauncherSettingAdapter(
             TYPE_SEEKBAR -> ItemLauncherSettingSeekbarBinding.inflate(inflater, parent, false).root
             TYPE_EDIT -> ItemVersionSettingEditBinding.inflate(inflater, parent, false).root
             TYPE_GROUP -> LayoutInflater.from(parent.context)
-                .inflate(R.layout.item_launcher_setting_group_title, parent, false).root
+                .inflate(R.layout.item_launcher_setting_group_title, parent, false)
             else -> ItemLauncherSettingThreadsBinding.inflate(inflater, parent, false).root
         }
         return Holder(view)
