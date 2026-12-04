@@ -1,6 +1,24 @@
 [
   {
     "type": "beta",
+    "versionCode": 3,
+    "versionName": "0.0.3-beta",
+    "date": "2026.12.04",
+    "description": [
+      {
+        "lang": "en",
+        "text": "1. UI polish: Material 3 style corners (buttons 12dp / cards 16dp / dialogs 20dp), softer item strokes, tightened layout spacing\n2. Settings reorganized: General / Theme / Background / Advanced sections, less-used options moved into Advanced\n3. Removed the non-functional recording permission entry\n4. Internal: repository structure and CI pipeline improvements\n(Note: no gameplay-related changes in this build)"
+      },
+      {
+        "lang": "zh_CN",
+        "text": "1.UI 全面美化：Material 3 风格圆角体系，条目描边更柔和，布局留白收敛\n2.设置页分区重组：常规 / 主题 / 背景 / 高级设置，低频选项收进高级设置\n3.移除无实际功能的录音权限入口\n4.内部优化：仓库结构与 CI 流水线分层\n（本版本无游戏性相关改动）"
+      }
+    ],
+    "netdiskUrl": "https://github.com/zzy89216-gif/FCL_zzy/releases",
+    "url": "https://github.com/zzy89216-gif/FCL_zzy/releases/download/0.0.3-beta/FCL_zzy-release-0.0.3-beta-arm64-v8a.apk"
+  },
+  {
+    "type": "beta",
     "versionCode": 2,
     "versionName": "0.0.2-beta",
     "date": "2026.12.04",

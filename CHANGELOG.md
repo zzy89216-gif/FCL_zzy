@@ -1,5 +1,23 @@
 # Changelog
 
+## [0.0.3-beta] - 2026-12-04
+
+### 中文
+
+- UI 全面美化：Material 3 风格圆角体系（按钮 12dp / 卡片 16dp / 对话框 20dp）、柔和条目描边、布局留白收敛
+- 设置页分区重组：常规 / 主题 / 背景 / 高级设置，低频选项收纳进高级设置
+- 隐藏无实际功能的「请求录音权限」入口
+- 仓库结构整理：模块代码移入 code/ 目录，文档集中在 docs/
+- CI 流水线分层：代码检查 / APK 构建 / 文档检查独立运行，文档提交不再触发重构建
+
+### English
+
+- UI polish: Material 3 style corner system (buttons 12dp / cards 16dp / dialogs 20dp), softer item strokes, tightened spacing
+- Settings reorganized into sections: General / Theme / Background / Advanced
+- Removed the non-functional "request recording permission" entry
+- Repository restructure: Gradle modules moved under code/, docs centralized in docs/
+- CI pipelines split: code checks / APK build / docs check run independently
+
 ## [0.0.2-beta] - 2026-12-04
 
 ### 中文

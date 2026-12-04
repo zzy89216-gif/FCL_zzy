@@ -13,6 +13,15 @@ on:
       - "version_map.json"
       - "announcement_v2.txt"
   workflow_dispatch:
+    inputs:
+      buildType:
+        description: "构建变体（验证用可选 fordebug）"
+        required: false
+        default: "release"
+        type: choice
+        options:
+          - release
+          - fordebug
   workflow_call:
 
 jobs:
@@ -43,13 +52,13 @@ jobs:
           cache: "gradle"
 
       - name: Build release apk
-        if: ${{ github.repository_owner == 'zzy89216-gif' && github.event_name != 'pull_request' }}
+        if: ${{ github.repository_owner == 'zzy89216-gif' && github.event_name != 'pull_request' && inputs.buildType != 'fordebug' }}
         run: |
           chmod +x gradlew
           ./gradlew assemblerelease -Darch=${{ matrix.arch }} --no-daemon
 
       - name: Build debug apk
-        if: ${{ github.repository_owner != 'zzy89216-gif' || github.event_name == 'pull_request' }}
+        if: ${{ github.repository_owner != 'zzy89216-gif' || github.event_name == 'pull_request' || inputs.buildType == 'fordebug' }}
         run: |
           chmod +x gradlew
           ./gradlew assemblefordebug -Darch=${{ matrix.arch }} --no-daemon
