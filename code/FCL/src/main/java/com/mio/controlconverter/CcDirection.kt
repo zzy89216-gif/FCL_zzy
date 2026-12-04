@@ -175,8 +175,9 @@ object CcDirection {
             sizeDp = 200.0
         }
 
-        // FCL 的 deadZone/lockThreshold 为百分比 ×100 存储（0–90 / 0–100），ZL 为 0–1 比例
-        val deadZoneRatio = CcUtils.clampRange(event.opt("deadZone"), 0.0, 90.0, 0.0) / 100.0
+        // FCL 的 deadZone/lockThreshold 为百分比 ×100 存储（0–90 / 0–100），ZL 为 0–1 比例；
+        // 缺省 50/30 与 Go 基准语义一致（无显式字段时 ZL 默认死区 0.5、锁定阈值 0.3）
+        val deadZoneRatio = CcUtils.clampRange(event.opt("deadZone"), 0.0, 90.0, 50.0) / 100.0
         val lockThreshold = CcUtils.clampRange(event.opt("lockThreshold"), 0.0, 100.0, 30.0) / 100.0
 
         val joystickObj = CcJson.obj(
@@ -192,7 +193,10 @@ object CcDirection {
             "joystickStyleId" to CcJson.str(joystickStyleUuid),
             "deadZoneRatio" to CcJson.pyNum(deadZoneRatio),
             "lockThreshold" to CcJson.pyNum(lockThreshold),
-            "canLock" to CcJson.bool(CcUtils.pyTruthy(event.opt("canLock"))),
+            // ZL 编辑器默认摇杆可锁定：缺字段时 true；显式值按 lossless 保留
+            "canLock" to CcJson.bool(
+                if (event.hasKey("canLock")) CcUtils.pyTruthy(event.opt("canLock")) else true
+            ),
             "triggerMode" to CcJson.str("drag"),
             "directionEvents" to CcJson.obj(
                 "north" to arrOfEvents(up),
