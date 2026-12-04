@@ -31,7 +31,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:padding="10dp"
+                android:paddingStart="10dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="8dp"
                 android:singleLine="true"
                 android:text="@string/announcement"
                 app:auto_text_tint="true" />
@@ -39,7 +42,7 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@android:color/darker_gray" />
+                android:visibility="gone" />
 
             <ScrollView
                 android:layout_width="match_parent"
@@ -58,14 +61,17 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@android:color/darker_gray" />
+                android:visibility="gone" />
 
             <com.tungsten.fcllibrary.component.view.FCLTextView
                 android:id="@+id/date"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:padding="10dp"
+                android:paddingStart="10dp"
+                android:paddingTop="8dp"
+                android:paddingEnd="10dp"
+                android:paddingBottom="8dp"
                 android:singleLine="true"
                 android:text="@string/update_date"
                 app:auto_text_tint="true" />
@@ -76,7 +82,7 @@
             android:id="@+id/hide"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
+            android:layout_marginTop="8dp"
             android:text="@string/button_hide"
             app:ripple="true" />
 

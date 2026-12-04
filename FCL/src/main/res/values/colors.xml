@@ -8,6 +8,8 @@
     <color name="right_menu_color">#80F4F4F4</color>
     <color name="icon_background_color">#FFFFFF</color>
     <color name="primary_text">#0E0E0E</color>
+    <!-- 条目/按键描边：替代偏脏的 @android:color/darker_gray，亮色下更柔和 -->
+    <color name="item_stroke">#C2C2C2</color>
     <!-- 原 FCLLibrary 模块颜色（模块已并入 FCL） -->
     <color name="dialog_background">#F4F4F4</color>
 </resources>

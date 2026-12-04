@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="primary_text">#FFFFFF</color>
+    <!-- 条目/按键描边：暗色下用中灰，深色面板上可见但不刺眼 -->
+    <color name="item_stroke">#5A5A5A</color>
     <!-- 原 FCLLibrary 模块颜色（模块已并入 FCL） -->
     <color name="dialog_background">#232323</color>
 </resources>

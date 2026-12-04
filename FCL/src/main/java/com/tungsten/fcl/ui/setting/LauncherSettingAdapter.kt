@@ -108,6 +108,7 @@ class LauncherSettingAdapter(
     private val TYPE_SEEKBAR = 3
     private val TYPE_EDIT = 4
     private val TYPE_THREADS = 5
+    private val TYPE_GROUP = 6
 
     private val prefs = context.getSharedPreferences("launcher", MODE_PRIVATE)
     private var rows: List<Row> = emptyList()
@@ -116,6 +117,9 @@ class LauncherSettingAdapter(
     private val ICON_RESET = R.drawable.ic_baseline_restore_24
     private val ICON_SET = R.drawable.ic_baseline_edit_24
     private val ICON_FETCH = R.drawable.ic_baseline_palette_24
+
+    /** 隐藏项：tag 命中即从列表移除。当前仅收录「请求录音权限」——全代码（Java/JNI）无录音功能消费该权限，纯残留入口 */
+    private val HIDDEN_TAGS = setOf(LauncherSettingTag.REQUEST_AUDIO)
 
     fun rebuild() {
         rows = buildRows()
@@ -144,7 +148,10 @@ class LauncherSettingAdapter(
             context.getString(R.string.settings_launcher_theme_mode_dark)
         )
         val uiScaleList = UiScale.SCALES.map { "$it%" }
+        // 组标题行（TYPE_GROUP，见 onCreateViewHolder）+ 内容行扁平化；
+        // HIDDEN_TAGS 命中的行在此统一移除（隐藏项，代码与 tag 保留可回退）
         return listOf(
+            Row.GroupTitleRow(R.string.settings_launcher_common),
             Row.SpinnerRow(
                 R.string.settings_launcher_language, languageList,
                 LocaleUtils.getLanguage(context), LauncherSettingTag.SPINNER_LANGUAGE,
@@ -166,17 +173,13 @@ class LauncherSettingAdapter(
                 listOf(Triple(0, R.string.settings_launcher_launcher_log_export, LauncherSettingTag.EXPORT_LOG)),
                 R.string.settings_launcher_debug_desc,
             ),
-            Row.ButtonRow(
-                R.string.settings_launcher_request_recording_permission,
-                listOf(Triple(0, R.string.settings_launcher_request, LauncherSettingTag.REQUEST_AUDIO)),
-                R.string.settings_launcher_request_recording_permission_desc,
-            ),
             Row.SwitchRow(
                 R.string.settings_launcher_exit_after_launching,
                 { prefs.getBoolean("autoExitLauncher", false) },
                 LauncherSettingTag.SWITCH_AUTO_EXIT,
                 R.string.settings_launcher_exit_after_launching_desc,
             ),
+            Row.GroupTitleRow(R.string.settings_group_theme),
             Row.SpinnerRow(
                 R.string.settings_launcher_theme_mode, themeModeList,
                 prefs.getInt("themeMode", 0), LauncherSettingTag.SPINNER_THEME_MODE,
@@ -231,6 +234,7 @@ class LauncherSettingAdapter(
                 descriptionRes = R.string.settings_launcher_color_alpha_desc,
                 group = SettingGroup.Theme
             ),
+            Row.GroupTitleRow(R.string.settings_group_background),
             Row.ButtonRow(
                 R.string.settings_launcher_background_lt,
                 listOf(
@@ -265,35 +269,6 @@ class LauncherSettingAdapter(
                 R.string.settings_launcher_background_video_volume_desc,
                 group = SettingGroup.Background
             ),
-            Row.ButtonRow(
-                R.string.settings_launcher_cursor,
-                listOf(
-                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.CURSOR_RESET),
-                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.CURSOR_SET)
-                ),
-                R.string.settings_launcher_cursor_desc,
-                group = SettingGroup.InGame
-            ),
-            Row.ButtonRow(
-                R.string.settings_launcher_menu_icon,
-                listOf(
-                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.MENU_ICON_RESET),
-                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.MENU_ICON_SET)
-                ),
-                R.string.settings_launcher_menu_icon_desc,
-                group = SettingGroup.InGame
-            ),
-            Row.EditRow(
-                R.string.settings_launcher_custom_launcher_name,
-                {
-                    prefs.getString("custom_launcher_name", context.getString(R.string.app_name))
-                        ?: ""
-                },
-                { text -> prefs.edit { putString("custom_launcher_name", text) } },
-                $$"Fold Craft Launcher/${launcher_version}",
-                R.string.settings_launcher_custom_launcher_name_desc,
-                group = SettingGroup.InGame
-            ),
             Row.SwitchRow(
                 R.string.settings_launcher_ignore_notch,
                 { ThemeEngine.getInstance().getTheme().fullscreen },
@@ -322,48 +297,89 @@ class LauncherSettingAdapter(
                 R.string.settings_launcher_allow_screenshot_desc,
                 group = SettingGroup.Launcher
             ),
+            Row.GroupTitleRow(R.string.settings_group_advanced),
+            // 游戏内外观/命名（低频，收纳到高级；存储 key 与 tag 均保留）
+            Row.ButtonRow(
+                R.string.settings_launcher_cursor,
+                listOf(
+                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.CURSOR_RESET),
+                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.CURSOR_SET)
+                ),
+                R.string.settings_launcher_cursor_desc,
+                group = SettingGroup.Advanced
+            ),
+            Row.ButtonRow(
+                R.string.settings_launcher_menu_icon,
+                listOf(
+                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.MENU_ICON_RESET),
+                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.MENU_ICON_SET)
+                ),
+                R.string.settings_launcher_menu_icon_desc,
+                group = SettingGroup.Advanced
+            ),
+            Row.EditRow(
+                R.string.settings_launcher_custom_launcher_name,
+                {
+                    prefs.getString("custom_launcher_name", context.getString(R.string.app_name))
+                        ?: ""
+                },
+                { text -> prefs.edit { putString("custom_launcher_name", text) } },
+                $$"Fold Craft Launcher/${launcher_version}",
+                R.string.settings_launcher_custom_launcher_name_desc,
+                group = SettingGroup.Advanced
+            ),
+            // 触摸/震动输入（仅用 TouchController 方案的用户关心）
             Row.SeekBarRow(
                 R.string.settings_launcher_vibrate_duration, 500, 20,
                 { prefs.getInt("vibrationDuration", 100) },
                 LauncherSettingTag.SEEKBAR_VIBRATION, "MS",
                 R.string.settings_launcher_vibrate_duration_desc,
-                group = SettingGroup.TouchController
+                group = SettingGroup.Advanced
             ),
             Row.SwitchRow(
                 R.string.settings_disable_fullscreen_input,
                 { prefs.getBoolean("disableFullscreenInput", true) },
                 LauncherSettingTag.SWITCH_DISABLE_FULLSCREEN_INPUT,
                 R.string.settings_disable_fullscreen_input_desc,
-                group = SettingGroup.TouchController
+                group = SettingGroup.Advanced
             ),
+            // 下载源与线程（技术性选项；版本列表源决定版本列表来源，普通用户保持默认即可）
             Row.SpinnerRow(
                 R.string.settings_launcher_download_source_version_list,
                 downloadSourceList,
                 getSourcePosition(config.versionListSource),
                 LauncherSettingTag.SPINNER_VERSION_LIST_SOURCE,
                 R.string.settings_launcher_download_source_desc,
-                group = SettingGroup.Download
+                group = SettingGroup.Advanced
             ),
             Row.SpinnerRow(
                 R.string.settings_launcher_download_source_file,
                 downloadSourceList,
                 getSourcePosition(config.fileDownloadSource),
                 LauncherSettingTag.SPINNER_FILE_DOWNLOAD_SOURCE,
-                group = SettingGroup.Download
+                group = SettingGroup.Advanced
             ),
             Row.ThreadsRow(
                 { config.autoDownloadThreads },
                 { config.downloadThreads },
                 R.string.settings_launcher_download_threads_desc,
-                group = SettingGroup.Download
+                group = SettingGroup.Advanced
             ),
+            // 模组缓存维护（低频维护操作）
             Row.ButtonRow(
                 R.string.settings_launcher_mod_cache,
                 listOf(Triple(0, R.string.settings_launcher_mod_cache_clear, LauncherSettingTag.CLEAR_MOD_CACHE)),
                 R.string.settings_launcher_mod_cache_desc,
-                group = SettingGroup.Download
+                group = SettingGroup.Advanced
             )
-        )
+        ).filter { row ->
+            // 隐藏项过滤：tag 命中 HIDDEN_TAGS 的行整体移除（组标题与其他行不受影响）。
+            // ButtonRow 自身无 rowTag，按其按钮列表的 tag 判断
+            when (row) {
+                is Row.ButtonRow -> row.buttons.none { it.third in HIDDEN_TAGS }
+                else -> row.rowTag?.let { it !in HIDDEN_TAGS } ?: true
+            }
+        }
     }
 
     private val downloadSourceList = listOf(
@@ -444,6 +460,9 @@ class LauncherSettingAdapter(
             override val descriptionRes: Int = 0,
             override val group: SettingGroup? = null
         ) : Row()
+
+        /** 分组标题行：不带背景与操作，仅作视觉分区 */
+        data class GroupTitleRow(val labelRes: Int) : Row()
     }
 
     class Holder(itemView: View) : RecyclerView.ViewHolder(itemView) {
@@ -460,6 +479,7 @@ class LauncherSettingAdapter(
         is Row.SeekBarRow -> TYPE_SEEKBAR
         is Row.EditRow -> TYPE_EDIT
         is Row.ThreadsRow -> TYPE_THREADS
+        is Row.GroupTitleRow -> TYPE_GROUP
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): Holder {
@@ -470,6 +490,8 @@ class LauncherSettingAdapter(
             TYPE_SPINNER -> ItemLauncherSettingSpinnerBinding.inflate(inflater, parent, false).root
             TYPE_SEEKBAR -> ItemLauncherSettingSeekbarBinding.inflate(inflater, parent, false).root
             TYPE_EDIT -> ItemVersionSettingEditBinding.inflate(inflater, parent, false).root
+            TYPE_GROUP -> LayoutInflater.from(parent.context)
+                .inflate(R.layout.item_launcher_setting_group_title, parent, false).root
             else -> ItemLauncherSettingThreadsBinding.inflate(inflater, parent, false).root
         }
         return Holder(view)
@@ -484,6 +506,12 @@ class LauncherSettingAdapter(
 
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val row = rows[position]
+        // 组标题行：无背景、无描述，只渲染标题文案（主题色由布局 use_theme_color 接管）
+        if (row is Row.GroupTitleRow) {
+            holder.itemView.findViewById<FCLTextView>(R.id.group_title)?.text =
+                context.getString(row.labelRes)
+            return
+        }
         // 行背景为圆角形状：按相邻行是否同组选择变体（组首上圆角/组尾下圆角/中间无圆角），
         // 颜色 tint 取主题浅色；间隔空隙透出页面背景
         val prevSame = position > 0 && rows[position - 1].group == row.group && row.group != null

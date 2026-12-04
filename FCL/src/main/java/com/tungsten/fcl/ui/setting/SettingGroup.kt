@@ -11,6 +11,8 @@ sealed class SettingGroup {
     object Launcher : SettingGroup()
     object TouchController : SettingGroup()
     object Download : SettingGroup()
+    // 高级设置：收纳技术性/低频选项（触摸输入、下载源与线程、缓存维护），默认区只保留常用项
+    object Advanced : SettingGroup()
 
     // 版本设置分组
     object Render : SettingGroup()

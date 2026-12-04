@@ -1188,6 +1188,10 @@
     <string name="settings_launcher_mod_cache_clear">Clear</string>
     <string name="settings_launcher_mod_cache_desc">Clear cached CurseForge / Modrinth query results.</string>
     <string name="settings_launcher_mod_cache_cleared">Mod cache cleared</string>
+    <string name="settings_launcher_common">General</string>
+    <string name="settings_group_theme">Theme</string>
+    <string name="settings_group_background">Background</string>
+    <string name="settings_group_advanced">Advanced</string>
     <string name="settings_launcher_language">Language</string>
     <string name="settings_launcher_language_desc">Switch the launcher UI language. Some languages require a restart.</string>
     <string name="settings_launcher_ui_scale">UI Scale</string>

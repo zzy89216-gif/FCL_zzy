@@ -137,7 +137,7 @@
         android:id="@+id/search"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="8dp"
+        android:layout_marginBottom="6dp"
         android:singleLine="true"
         android:text="@string/search"
         app:layout_constraintBottom_toBottomOf="parent"
