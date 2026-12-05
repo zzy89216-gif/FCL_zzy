@@ -1,6 +1,24 @@
 [
   {
     "type": "beta",
+    "versionCode": 4,
+    "versionName": "0.0.4-beta",
+    "date": "2026.12.05",
+    "description": [
+      {
+        "lang": "en",
+        "text": "1. Launcher icons fully replaced with a sunglasses grass block; in-game menu logo updated to match\n2. New easter eggs: daily toast, boot chime, 7-tap title \"Zen Lab\" dialog, funny exit confirmation, daily title nickname\n3. Random launch dialog jokes (display only); start button now says GO!\n4. UI declutter: non-significant announcements auto-collapse after 10s, secondary color rows moved into Advanced settings\n(Easter eggs never touch launch / download / save features)"
+      },
+      {
+        "lang": "zh_CN",
+        "text": "1.启动器图标全套更换为「戴墨镜的草方块」，游戏内菜单 logo 同步更换\n2.新增彩蛋：每日毒鸡汤、开机提示音、连点标题7次「玄学实验室」、魔性退出确认、主页标题每日随机外号\n3.启动弹窗随机吐槽（纯文案）；启动按钮改为「开搞！」\n4.UI 瘦身：非重要公告10秒自动收起，设置页次要色挪入高级设置\n（彩蛋不影响启动 / 下载 / 存档功能）"
+      }
+    ],
+    "netdiskUrl": "https://github.com/zzy89216-gif/FCL_zzy/releases",
+    "url": "https://github.com/zzy89216-gif/FCL_zzy/releases/download/0.0.4-beta/FCL_zzy-release-0.0.4-beta-arm64-v8a.apk"
+  },
+  {
+    "type": "beta",
     "versionCode": 3,
     "versionName": "0.0.3-beta",
     "date": "2026.12.04",

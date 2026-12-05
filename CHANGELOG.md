@@ -1,6 +1,6 @@
 # Changelog
 
-## [Unreleased] - crazy-mod 分支（魔改一期，未发版）
+## [0.0.4-beta] - 2026-12-05
 
 ### 中文
 

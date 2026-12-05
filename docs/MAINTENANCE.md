@@ -1,6 +1,6 @@
 # FCL_zzy 维护交接手册
 
-> **事实基线**：本文最后核验于 2026-12-04 v0.0.3-beta 发布后（当前版本 versionCode=3 / `0.0.3-beta`；CI 全绿：Build / Check Codes 含单元测试 / Check Docs / Validate version map；全部编译变体 release / fordebug / 单测均已云端实测通过），依据仓库实际代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflows、`gradle/libs.versions.toml` 等）。凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
+> **事实基线**：本文最后核验于 2026-12-05 v0.0.4-beta 发版时（当前版本 versionCode=4 / `0.0.4-beta`；CI 全绿：Build / Check Codes 含单元测试 / Check Docs / Validate version map；全部编译变体 release / fordebug / 单测均已云端实测通过），依据仓库实际代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflows、`gradle/libs.versions.toml` 等）。凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
 > 适用对象：接手 zzy89216-gif/FCL_zzy 仓库维护的人。读完本文应能独立完成：本地构建、发版、发公告、处理用户数据问题。
 > **新会话须知**：本文即唯一交接源——历史对话（AI 会话）不必存在也能接手。所有既定决策、差异清单、发版/公告 SOP、签名与备份策略都在本文；待办事项统一看仓库 Issues（当前 #1）；push 需维护者本人提供 GitHub Token（**Token 永远不写入仓库**）。
 > **2026-12-05 增补**：新增 `crazy-mod` 魔改分支（魔改一期：启动器图标 / 彩蛋系统 / UI 收纳，详见根目录 [CRAZY_MODS.md](../CRAZY_MODS.md) 与下文「魔改分支（crazy-mod）」一节）；**main 分支基线与发版链路不变**，发版仍从 main 走。
@@ -149,7 +149,7 @@ release 证书 SHA-256 指纹（校验用）：`B8:83:9B:34:D4:C3:93:FB:8B:3A:8E
 
 **版本方案（既定决策）**：
 
-- 首版 `versionCode=1`、`versionName="0.0.1-beta"`，序列从 1 重新开始，**不继承上游的 1350/1.3.5.0**。当前版本 `0.0.3-beta`（versionCode=3，2026-12-04）。
+- 首版 `versionCode=1`、`versionName="0.0.1-beta"`，序列从 1 重新开始，**不继承上游的 1350/1.3.5.0**。当前版本 `0.0.4-beta`（versionCode=4，2026-12-05，魔改一期随版发布）。
 - `versionCode` 必须单调递增——覆盖安装与更新检测都只认它；即使 versionName 回退（如从 0.1.0 退回修 0.0.x），versionCode 也只能加不能减。
 - versionName 与 versionCode 不做数值换算（上游曾按 `1.3.5.0 → 1350` 换算，fork 不沿用）。
 - versionName 含 `beta` / `alpha` / `rc` 即为测试版：发 Release 时必须勾选 **pre-release（预发行）**，`version_map.json` 条目的 `type` 必须写 `"beta"`；转正式版时 `type` 改回 `"release"`，Release 不勾预发行。
@@ -335,7 +335,7 @@ A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
 本节写给**没有任何历史对话上下文**的新会话/新人。改造已全部完成并随 v0.0.1-beta 发布，以下是要点索引：
 
 - **发生了什么**：原 fork（zzy89216-gif/zzy_FCL，已废弃可删）以"无上游历史的 squash 单提交"方式迁移到独立仓库 **zzy89216-gif/FCL_zzy**，随后完成全套 fork 化改造（应用名/包名/签名/公告/更新链/社群清理/协议主体/目录改名/CI），首版 `0.0.1-beta`（versionCode=1）已作为预发行发布，CI 全绿。全部差异见「与上游的差异清单」（**19 项**）。
-- **已发布产物**：Release `0.0.1-beta`（预发行，5 架构 APK，此后收紧为只发 arm64-v8a）→ `0.0.2-beta`（versionCode=2，公告 Markdown 渲染 + 链接可点击，只发 arm64-v8a）→ `0.0.3-beta`（versionCode=3，UI 美化 + 设置页分区 + 仓库结构调整，只发 arm64-v8a）。均由 tag 触发 release.yml 自动构建上传。
+- **已发布产物**：Release `0.0.1-beta`（预发行，5 架构 APK，此后收紧为只发 arm64-v8a）→ `0.0.2-beta`（versionCode=2，公告 Markdown 渲染 + 链接可点击，只发 arm64-v8a）→ `0.0.3-beta`（versionCode=3，UI 美化 + 设置页分区 + 仓库结构调整，只发 arm64-v8a）→ `0.0.4-beta`（versionCode=4，魔改一期：墨镜草方块图标 + CrazyEggs 彩蛋层 + UI 收纳瘦身，自 `crazy-mod` 分支合并发版）。均由 tag 触发 release.yml 自动构建上传。
 - **待办事项（统一看 [Issues](https://github.com/zzy89216-gif/FCL_zzy/issues)，不在本文展开）**：
   - ~~Issue #1：公告链接可点击跳转~~（**已完成**，随 0.0.2-beta 发布，Issue 已关闭）。
   - 新待办统一开 Issue 并在此登记索引。
