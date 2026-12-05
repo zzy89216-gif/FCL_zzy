@@ -177,6 +177,15 @@ public class MainUI extends FCLCommonUI implements View.OnClickListener {
                         markwon.setMarkdown(announcementView, announcement.getDisplayContent(getContext()));
                         announcementView.setMovementMethod(LinkMovementMethod.getInstance());
                         date.setText(getContext().getString(R.string.update_date, announcement.getDate()));
+                        // 魔改（UI 瘦身）：非重要公告展示 10 秒后自动收起，
+                        // 主界面不再被公告常驻占掉 40% 宽度；重要公告仍需手动隐藏
+                        if (!announcement.isSignificant()) {
+                            announcementContainer.postDelayed(() -> {
+                                if (announcementContainer.getVisibility() == View.VISIBLE) {
+                                    hideAnnouncement();
+                                }
+                            }, 10000);
+                        }
                     }).start();
         } catch (Exception e) {
             Logging.LOG.log(Level.WARNING, "Failed to get announcement!", e);

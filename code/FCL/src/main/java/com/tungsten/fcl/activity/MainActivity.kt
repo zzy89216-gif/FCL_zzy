@@ -69,6 +69,7 @@ import com.tungsten.fcl.ui.main.MainUI
 import com.tungsten.fcl.ui.version.VersionListViewModel
 import com.tungsten.fcl.ui.version.Versions
 import com.tungsten.fcl.upgrade.UpdateChecker
+import com.tungsten.fcl.util.CrazyEggs
 import com.tungsten.fcl.util.LegalAgreement
 import com.tungsten.fclauncher.utils.FCLPath
 import com.tungsten.fclcore.auth.Account
@@ -223,6 +224,8 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
                     true
                 }
                 goSetting.setOnClickListener(this@MainActivity)
+                // 魔改彩蛋：连点标题 7 次触发"玄学实验室"
+                title.setOnClickListener { CrazyEggs.onTitleTap(this@MainActivity) }
                 start.setOnClickListener(this@MainActivity)
                 start.setOnLongClickListener { view ->
                     // RendererSelectDialog 回调前已把选择写入版本设置（usesGlobal 时实为全局设置），
@@ -267,11 +270,14 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
                 _uiManager = uiManager
                 uiManager.registerDefaultBackEvent {
                     if (uiManager.currentUI === uiManager.mainUI) {
-                        val i = Intent(Intent.ACTION_MAIN)
-                        i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
-                        i.addCategory(Intent.CATEGORY_HOME)
-                        startActivity(i)
-                        exitProcess(0)
+                        // 魔改：主界面返回退出前先来一段随机魔性确认（防误退 + 彩蛋）
+                        CrazyEggs.confirmCrazyExit(this@MainActivity) {
+                            val i = Intent(Intent.ACTION_MAIN)
+                            i.flags = Intent.FLAG_ACTIVITY_NEW_TASK
+                            i.addCategory(Intent.CATEGORY_HOME)
+                            startActivity(i)
+                            exitProcess(0)
+                        }
                     } else {
                         home.isSelected = true
                     }
@@ -485,6 +491,9 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
         handleNotificationIntent(intent)
         applyPendingOpenDownload()
         setupLiveBackground()
+        // 魔改彩蛋：每日首次进主界的提示音 + 随机毒鸡汤问候（炸了也不影响主流程）
+        CrazyEggs.bootChime(this)
+        CrazyEggs.bootGreeting(this)
     }
 
     /** 通知点击进入启动器时，切换到下载页并展开面板 */
@@ -632,7 +641,11 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
         binding.apply {
             when (view) {
                 home -> {
-                    title.setTextWithAnim(getString(R.string.app_name) + " " + getString(R.string.app_version))
+                    // 魔改：主页标题带每日随机外号（玄学实验室同款精神状态）
+                    title.setTextWithAnim(
+                        getString(R.string.app_name) + " " + getString(R.string.app_version)
+                                + " · " + CrazyEggs.dailyTitleSuffix(this)
+                    )
                     uiManager.switchUI(uiManager.mainUI)
                 }
 

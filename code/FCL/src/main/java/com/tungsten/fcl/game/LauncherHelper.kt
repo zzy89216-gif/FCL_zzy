@@ -44,6 +44,7 @@ import com.tungsten.fcl.setting.Profile
 import com.tungsten.fcl.setting.VersionSetting
 import com.tungsten.fcl.ui.TaskDialog
 import com.tungsten.fcl.ui.UIManager
+import com.tungsten.fcl.util.CrazyEggs
 import com.tungsten.fcl.util.JnaNatives
 import com.tungsten.fcl.util.TaskCancellationAction
 import com.tungsten.fclauncher.bridge.FCLBridge
@@ -118,7 +119,8 @@ class LauncherHelper(
 
     private val setting: VersionSetting = profile.getVersionSetting(selectedVersion)
     private val launchingStepsPane = TaskDialog(context, TaskCancellationAction.NORMAL).apply {
-        title = context.getString(R.string.version_launch)
+        // 魔改：30% 概率把启动弹窗标题换成随机吐槽，纯文案不影响流程
+        title = CrazyEggs.launchTitle(context) ?: context.getString(R.string.version_launch)
     }
     private val mainScope = CoroutineScope(Dispatchers.Main + SupervisorJob())
     private var scaleFactor = 1.0

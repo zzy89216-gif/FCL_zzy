@@ -1599,7 +1599,7 @@
     <string name="select_renderer">Select Renderer</string>
     <string name="open_link_failed">Failed to automatically redirect to the browser. The link has been copied automatically. Please manually open the browser and paste it in.</string>
 
-    <string name="launch">Launch</string>
+    <string name="launch">GO!</string>
     <string name="tip_hide_menu_view">The menu view is hidden. Press the volume key to open the menu.</string>
     <string name="modloader">ModLoader</string>
     <string name="message_warn_renderer_global_setting">The version you have currently selected has enabled per-instance settings, so the renderer selected here cannot be applied to the current version. Suggest long pressing the "Launch" button to select the renderer.</string>
@@ -1718,4 +1718,61 @@
     <string name="quark_promo_message">This is your %1$dth game launch!\n\nIf FCL has been helpful to you, feel free to take a moment to open Quark Drive, sign up or log in and tap the Save to Drive button (no download needed). It would mean a lot to us. Thank you so much!</string>
     <string name="quark_promo_open">Open Quark Drive</string>
     <string name="quark_promo_start">Start Game</string>
+
+    <!-- ===== zzy 魔改版彩蛋资源（默认语言也直接用中文：毒鸡汤不翻译，这是它的灵魂） ===== -->
+    <string name="crazy_egg_hint" translatable="false">再点 %1$d 下有惊喜…大概</string>
+    <string name="crazy_lab_title" translatable="false">玄学实验室</string>
+    <string name="crazy_lab_message" translatable="false">今日方块幸运值：%1$d / 100\n\n%2$s</string>
+    <string name="crazy_lab_positive" translatable="false">信了</string>
+    <string name="crazy_lab_negative" translatable="false">不信</string>
+
+    <string-array name="crazy_nicknames" translatable="false">
+        <item>赛博方块修仙版</item>
+        <item>究极缝合怪</item>
+        <item>电子榨菜随附版</item>
+        <item> Bedrock 味压缩饼干</item>
+        <item>玄学启动器·魔改</item>
+        <item>快乐方块 disrepo</item>
+        <item>祖传火柴盒 Pro Max</item>
+    </string-array>
+
+    <string-array name="crazy_greetings" translatable="false">
+        <item>今天也是想一键毕业的一天呢～</item>
+        <item>警告：检测到玩家还没有开始搬砖。</item>
+        <item>方块已就位，就差你一个 WorldEdit。</item>
+        <item>温馨提示：存档要备份，头发要保住。</item>
+        <item>启动器已更新玄学引擎（并没有）。</item>
+        <item>你的苦力怕正在草丛里蹲你。</item>
+        <item>本启动器不含广告，只含有毒的鸡汤。</item>
+        <item>检测到肝区饱满，建议立即开玩。</item>
+    </string-array>
+
+    <string-array name="crazy_launch_titles" translatable="false">
+        <item>正在给方块注入灵魂…</item>
+        <item>正在唤醒沉睡的苦力怕…</item>
+        <item>正在与显卡进行友好协商…</item>
+        <item>正在把 Java 焐热…</item>
+        <item>正在向地底人申请通行证…</item>
+        <item>正在编译一句好话…</item>
+        <item>正在给存档拜码头…</item>
+    </string-array>
+
+    <string-array name="crazy_fortunes" translatable="false">
+        <item>今天挖矿必出钻石（概率学上讲总有这么一天）。</item>
+        <item>今天下矿必遇岩浆，建议带水桶。</item>
+        <item>你今晚会在梦里造好那个红石机器。</item>
+        <item>苦力怕今日与你有缘，请保持三格距离。</item>
+        <item>适合肝大型建筑的黄道吉日（大概）。</item>
+        <item>村民今日心情好，交易砍价成功率 +1%。</item>
+        <item>你的存档今天格外坚硬，放心瞎折腾。</item>
+        <item>末影人今日不想看你，安全。</item>
+    </string-array>
+
+    <string-array name="crazy_exit_confirm" translatable="false">
+        <item>真的要走吗？方块们会想你的。\n（再按一次返回就拜拜）</item>
+        <item>退出启动器后，苦力怕将停止营业。\n确定？</item>
+        <item>系统检测到你还没有肝够，确定要退吗？</item>
+        <item>要走可以，记得跟你的房子说晚安。</item>
+        <item>关掉我很容易，再打开可就要重新加载了哦～</item>
+    </string-array>
 </resources>

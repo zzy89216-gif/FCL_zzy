@@ -206,26 +206,6 @@ class LauncherSettingAdapter(
                 R.string.settings_launcher_theme_dark_desc,
                 group = SettingGroup.Theme
             ),
-            Row.ButtonRow(
-                R.string.settings_launcher_theme2,
-                listOf(
-                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.THEME_COLOR2_RESET),
-                    Triple(ICON_FETCH, R.string.settings_launcher_theme_fetch_background, LauncherSettingTag.THEME_COLOR2_FETCH),
-                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.THEME_COLOR2_SET)
-                ),
-                R.string.settings_launcher_theme2_desc,
-                group = SettingGroup.Theme
-            ),
-            Row.ButtonRow(
-                R.string.settings_launcher_theme2_dark,
-                listOf(
-                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.THEME_COLOR2_DARK_RESET),
-                    Triple(ICON_FETCH, R.string.settings_launcher_theme_fetch_background, LauncherSettingTag.THEME_COLOR2_DARK_FETCH),
-                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.THEME_COLOR2_DARK_SET)
-                ),
-                R.string.settings_launcher_theme2_dark_desc,
-                group = SettingGroup.Theme
-            ),
             Row.SeekBarRow(
                 R.string.settings_launcher_color_alpha, 100, 0,
                 // 内部存 0-255 alpha，界面按百分比显示
@@ -234,6 +214,8 @@ class LauncherSettingAdapter(
                 descriptionRes = R.string.settings_launcher_color_alpha_desc,
                 group = SettingGroup.Theme
             ),
+            // 魔改（UI 瘦身）：次要色（theme2）属于低频装饰项，整组挪到"高级设置"，
+            // 主题组只留常用项；存储 key 与 tag 全部保留，功能零变化
             Row.GroupTitleRow(R.string.settings_group_background),
             Row.ButtonRow(
                 R.string.settings_launcher_background_lt,
@@ -298,6 +280,27 @@ class LauncherSettingAdapter(
                 group = SettingGroup.Launcher
             ),
             Row.GroupTitleRow(R.string.settings_group_advanced),
+            // 从主题组挪来的低频装饰项：次要色（浅色/深色），功能与存储完全不变
+            Row.ButtonRow(
+                R.string.settings_launcher_theme2,
+                listOf(
+                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.THEME_COLOR2_RESET),
+                    Triple(ICON_FETCH, R.string.settings_launcher_theme_fetch_background, LauncherSettingTag.THEME_COLOR2_FETCH),
+                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.THEME_COLOR2_SET)
+                ),
+                R.string.settings_launcher_theme2_desc,
+                group = SettingGroup.Advanced
+            ),
+            Row.ButtonRow(
+                R.string.settings_launcher_theme2_dark,
+                listOf(
+                    Triple(ICON_RESET, R.string.button_reset, LauncherSettingTag.THEME_COLOR2_DARK_RESET),
+                    Triple(ICON_FETCH, R.string.settings_launcher_theme_fetch_background, LauncherSettingTag.THEME_COLOR2_DARK_FETCH),
+                    Triple(ICON_SET, R.string.button_set, LauncherSettingTag.THEME_COLOR2_DARK_SET)
+                ),
+                R.string.settings_launcher_theme2_dark_desc,
+                group = SettingGroup.Advanced
+            ),
             // 游戏内外观/命名（低频，收纳到高级；存储 key 与 tag 均保留）
             Row.ButtonRow(
                 R.string.settings_launcher_cursor,
