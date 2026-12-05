@@ -644,7 +644,7 @@ class MainActivity : FCLActivity(), OnSelectListener, View.OnClickListener {
                     // 魔改：主页标题带每日随机外号（玄学实验室同款精神状态）
                     title.setTextWithAnim(
                         getString(R.string.app_name) + " " + getString(R.string.app_version)
-                                + " · " + CrazyEggs.dailyTitleSuffix(this)
+                                + " · " + CrazyEggs.dailyTitleSuffix(this@MainActivity)
                     )
                     uiManager.switchUI(uiManager.mainUI)
                 }
