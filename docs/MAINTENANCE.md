@@ -28,7 +28,7 @@
 
 ## 魔改分支（crazy-mod）
 
-**定位（既定决策，2026-12-05）**：`crazy-mod` 是放开整活的实验分支，承载"彩蛋 / 文案 / 视觉"类改动；**main 保持发版基线**，发版 SOP 仍从 main 走。魔改内容想进正式版时，把分支按项 cherry-pick / 合并回 main 即可，逐项清单见根目录 [CRAZY_MODS.md](../CRAZY_MODS.md)。
+**定位（既定决策，2026-12-05）**：`crazy-mod` 是放开整活的实验分支，承载"彩蛋 / 文案 / 视觉"类改动；**main 保持发版基线**，发版 SOP 仍从 main 走。魔改内容想进正式版时，把分支按项 cherry-pick / 合并回 main 即可（一期已随 0.0.4-beta fast-forward 并入 main），逐项清单见根目录 [CRAZY_MODS.md](../CRAZY_MODS.md)。
 
 **一期内容速览**（细节以 CRAZY_MODS.md 为准）：
 
@@ -346,7 +346,7 @@ A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
   4. 签名备份策略：仓库即备份，**永不删除仓库根的 `.jks` 文件**（详见「签名与覆盖安装」）。
 - **已完成的验证（2026-12-03）**：CI 三工作流全绿；全仓残留扫描（QQ 群/赞助/gitee/旧链接/旧包名）清零；345 个 XML + 全部 JSON/YAML 合法性校验通过；线上公告（id=3）与 version_map 和 Release 资产名逐字核对一致。
 - **第二轮（2026-12-04）改造记录**：公告 Markdown 渲染与链接跳转（0.0.2-beta）→ UI 美化（圆角体系/描边/布局精简）+ 设置页分区（常规/主题/背景/高级设置，隐藏录音权限残留入口）→ 仓库结构整理（模块入 `code/`，差异清单第 19 项）→ CI 流水线分层（Check Docs 新增、build 触发收紧、check-codes 加单元测试与失败报告上传、build 支持 dispatch 选 fordebug）→ 只发 arm64-v8a（第 18 项）→ 修转换器金样 bug（FCL→ZL 摇杆 deadZone/canLock 缺省与 Go 基准对齐，0.0.3-beta）。**全部编译变体（release/fordebug/单测）已云端实测通过**。
-- **第三轮（2026-12-05）改造记录**：魔改一期落在 `crazy-mod` 分支（不经 main、不发版）——图标全套墨镜草方块（含 `img_app.png`）、`CrazyEggs.kt` 彩蛋层（毒鸡汤/提示音/玄学实验室/退出确认/标题外号/启动吐槽）、公告自动收起、设置页次要色挪高级组、启动文案「开搞！」；全部改动带「魔改」注释，详见 CRAZY_MODS.md 与「魔改分支（crazy-mod）」一节。
+- **第三轮（2026-12-05）改造记录**：魔改一期先落 `crazy-mod` 分支，随 0.0.4-beta 以 fast-forward 并入 main 发布——图标全套墨镜草方块（含 `img_app.png`）、`CrazyEggs.kt` 彩蛋层（毒鸡汤/提示音/玄学实验室/退出确认/标题外号/启动吐槽）、公告自动收起、设置页次要色挪高级组、启动文案「开搞！」；全部改动带「魔改」注释，详见 CRAZY_MODS.md 与「魔改分支（crazy-mod）」一节。发版配套：CHANGELOG 定版段、version_map 新条目（versionCode=4）、README/本文版本同步、公告递增到 id=5。
 - **编译纪律**：一律云端构建，禁止本地编译（见「编译方式」一节）。
 
 ## 附录：微软登录改动点与原代码

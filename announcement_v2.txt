@@ -1,17 +1,17 @@
 {
-  "id": 4,
+  "id": 5,
   "significant": false,
   "outdated": false,
   "minVersion": 2,
   "maxVersion": -1,
   "specificLang": [],
   "title": [
-    { "lang": "zh", "text": "FCL_zzy 目前是测试版" },
-    { "lang": "en", "text": "FCL_zzy is in beta" }
+    { "lang": "zh", "text": "FCL_zzy 测试版 · 0.0.4-beta 已发布" },
+    { "lang": "en", "text": "FCL_zzy beta · 0.0.4-beta released" }
   ],
-  "date": "2026.12.04",
+  "date": "2026.12.05",
   "content": [
-    { "lang": "zh", "text": "FCL_zzy 目前仍处于测试阶段（beta），适合尝鲜和测试用途。如果你想长期稳定使用，建议改用我的另一个项目：[zzy89216-gif/ZyNova](https://github.com/zzy89216-gif/ZyNova)" },
-    { "lang": "en", "text": "FCL_zzy is still in beta, meant for trying out and testing. For long-term daily use, please use my other project instead: [zzy89216-gif/ZyNova](https://github.com/zzy89216-gif/ZyNova)" }
+    { "lang": "zh", "text": "🎉 **0.0.4-beta 已发布**：启动器图标换成了戴墨镜的草方块，新增一整套彩蛋（每日毒鸡汤、开机提示音、连点主界面标题 7 次触发「玄学实验室」），主界面与设置页也做了瘦身。到设置里手动「检查更新」即可升级。\n\nFCL_zzy 目前仍处于测试阶段（beta），适合尝鲜和测试用途。如果你想长期稳定使用，建议改用我的另一个项目：[zzy89216-gif/ZyNova](https://github.com/zzy89216-gif/ZyNova)" },
+    { "lang": "en", "text": "🎉 **0.0.4-beta is out**: the launcher icon is now a grass block wearing sunglasses, plus a pack of easter eggs (daily toasts, boot chime, tap the home title 7 times for the \"Zen Lab\"), and a slimmer main UI / settings. Use \"Check for updates\" in settings to upgrade.\n\nFCL_zzy is still in beta, meant for trying out and testing. For long-term daily use, please use my other project instead: [zzy89216-gif/ZyNova](https://github.com/zzy89216-gif/ZyNova)" }
   ]
 }
