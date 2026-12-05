@@ -1,5 +1,23 @@
 # Changelog
 
+## [Unreleased] - crazy-mod 分支（魔改一期，未发版）
+
+### 中文
+
+- 启动器图标全套更换为「戴墨镜的草方块」（legacy / 自适应前景 / 圆形共 11 个尺寸，应用内菜单 logo 同步更换）
+- 新增彩蛋系统 CrazyEggs：每日毒鸡汤 Toast、开机提示音、连点标题 7 次「玄学实验室」、随机魔性退出确认、主页标题每日随机外号
+- 启动等待弹窗标题 30% 概率替换为随机吐槽（纯文案，不影响启动流程）
+- UI 瘦身：非重要公告 10 秒后自动收起；设置页「次要色」整组挪入高级设置；启动按钮文案改为「开搞！」（英文 GO!）
+- 全部彩蛋位于 `com/tungsten/fcl/util/CrazyEggs.kt` 并整体 try-catch，不触碰启动 / 下载 / 存档逻辑；逐项清单与回退指引见 [CRAZY_MODS.md](CRAZY_MODS.md)
+
+### English
+
+- Launcher icons fully replaced with a "grass block wearing sunglasses" (11 files across legacy / adaptive foreground / round; in-game menu logo updated to match)
+- New easter-egg layer CrazyEggs: daily sarcastic toast, boot chime, 7-tap title "Zen Lab" dialog, random funny exit confirmation, daily random title nickname
+- Launch dialog title has a 30% chance to become a random joke (display only, launch flow untouched)
+- UI declutter: non-significant announcements auto-collapse after 10s; secondary color rows moved into Advanced settings; start button label changed to "GO!"
+- All easter eggs live in `com/tungsten/fcl/util/CrazyEggs.kt` wrapped in try-catch; launch / download / save logic untouched; see [CRAZY_MODS.md](CRAZY_MODS.md) for the full list
+
 ## [0.0.3-beta] - 2026-12-04
 
 ### 中文

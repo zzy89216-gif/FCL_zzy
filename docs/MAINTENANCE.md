@@ -3,6 +3,7 @@
 > **事实基线**：本文最后核验于 2026-12-04 v0.0.3-beta 发布后（当前版本 versionCode=3 / `0.0.3-beta`；CI 全绿：Build / Check Codes 含单元测试 / Check Docs / Validate version map；全部编译变体 release / fordebug / 单测均已云端实测通过），依据仓库实际代码逐项核实（构建脚本、`UpdateChecker`、`MainUI`、`FCLPath`、`Announcement`、CI workflows、`gradle/libs.versions.toml` 等）。凡与本文冲突处，以本文描述的既定决策为准并尽快把代码改齐。
 > 适用对象：接手 zzy89216-gif/FCL_zzy 仓库维护的人。读完本文应能独立完成：本地构建、发版、发公告、处理用户数据问题。
 > **新会话须知**：本文即唯一交接源——历史对话（AI 会话）不必存在也能接手。所有既定决策、差异清单、发版/公告 SOP、签名与备份策略都在本文；待办事项统一看仓库 Issues（当前 #1）；push 需维护者本人提供 GitHub Token（**Token 永远不写入仓库**）。
+> **2026-12-05 增补**：新增 `crazy-mod` 魔改分支（魔改一期：启动器图标 / 彩蛋系统 / UI 收纳，详见根目录 [CRAZY_MODS.md](../CRAZY_MODS.md) 与下文「魔改分支（crazy-mod）」一节）；**main 分支基线与发版链路不变**，发版仍从 main 走。
 
 >你是一个能力极强的 AI 助手
 但你的能力不应该只停留在完成任务。
@@ -24,6 +25,24 @@
   - `:ZipFileSystem` —— OpenJDK zipfs 移植，目录 `code/ZipFileSystem`
   - `:LWJGL`（含 `:LWJGL:lwjgl-3.3.3`、`:LWJGL:lwjgl-3.4.1`，目录带版本号故重定向 projectDir），目录 `code/LWJGL`
 - **namespace 保留 `com.tungsten.fcl` 的原因**：应用与上游隔离只改 `applicationId`（Android 包名/应用身份），Java/Kotlin 源码包名与 R 类仍按 `com.tungsten.fcl` 生成。这样 fork 与上游的代码合并、patch 迁移都不需要全量改 import，`Manifest` 里 `${applicationId}` 占位符（FileProvider 等 authority）会自动跟随新 applicationId。**不要动 namespace**，除非准备做一次全仓重命名（无必要）。
+
+## 魔改分支（crazy-mod）
+
+**定位（既定决策，2026-12-05）**：`crazy-mod` 是放开整活的实验分支，承载"彩蛋 / 文案 / 视觉"类改动；**main 保持发版基线**，发版 SOP 仍从 main 走。魔改内容想进正式版时，把分支按项 cherry-pick / 合并回 main 即可，逐项清单见根目录 [CRAZY_MODS.md](../CRAZY_MODS.md)。
+
+**一期内容速览**（细节以 CRAZY_MODS.md 为准）：
+
+- 启动器图标全套（11 个尺寸）+ 应用内菜单 logo（`img_app.png`）更换为「戴墨镜的草方块」；
+- 彩蛋系统集中在 `code/FCL/src/main/java/com/tungsten/fcl/util/CrazyEggs.kt`：每日毒鸡汤、开机提示音（ToneGenerator，零资源）、连点标题 7 次「玄学实验室」、随机魔性退出确认、主页标题每日随机外号、启动弹窗 30% 概率随机吐槽；
+- UI 瘦身：非重要公告 10 秒自动收起（`MainUI.java`）；启动器设置页「次要色」整组挪入高级组（`LauncherSettingAdapter.kt`，存储 key 与 tag 不变）；启动按钮文案「启动 → 开搞！」（英文 `Launch → GO!`）；
+- 新增彩蛋资源：`values/strings.xml` 与 `values-zh/strings.xml` 的 `crazy_*` 段（默认英文资源也直接放中文文案，毒鸡汤不翻译）。
+
+**纪律**：
+
+1. 彩蛋一律包 try-catch / runCatching，炸了装没事，绝不影响启动 / 下载 / 存档 / 登录；
+2. 改动文件里都带「魔改」注释，想回退某条按 CRAZY_MODS.md 的接入点表搜注释即可；
+3. 云端检查照常生效：Build / Check Codes / Check Docs 在该分支上与 main 同规则运行；
+4. 往分支上加"魔改二期"内容时，先在 CRAZY_MODS.md 登记再动手。
 
 ## 环境要求
 
@@ -327,6 +346,7 @@ A：见"签名与覆盖安装"一节的 keytool 命令与证书指纹。
   4. 签名备份策略：仓库即备份，**永不删除仓库根的 `.jks` 文件**（详见「签名与覆盖安装」）。
 - **已完成的验证（2026-12-03）**：CI 三工作流全绿；全仓残留扫描（QQ 群/赞助/gitee/旧链接/旧包名）清零；345 个 XML + 全部 JSON/YAML 合法性校验通过；线上公告（id=3）与 version_map 和 Release 资产名逐字核对一致。
 - **第二轮（2026-12-04）改造记录**：公告 Markdown 渲染与链接跳转（0.0.2-beta）→ UI 美化（圆角体系/描边/布局精简）+ 设置页分区（常规/主题/背景/高级设置，隐藏录音权限残留入口）→ 仓库结构整理（模块入 `code/`，差异清单第 19 项）→ CI 流水线分层（Check Docs 新增、build 触发收紧、check-codes 加单元测试与失败报告上传、build 支持 dispatch 选 fordebug）→ 只发 arm64-v8a（第 18 项）→ 修转换器金样 bug（FCL→ZL 摇杆 deadZone/canLock 缺省与 Go 基准对齐，0.0.3-beta）。**全部编译变体（release/fordebug/单测）已云端实测通过**。
+- **第三轮（2026-12-05）改造记录**：魔改一期落在 `crazy-mod` 分支（不经 main、不发版）——图标全套墨镜草方块（含 `img_app.png`）、`CrazyEggs.kt` 彩蛋层（毒鸡汤/提示音/玄学实验室/退出确认/标题外号/启动吐槽）、公告自动收起、设置页次要色挪高级组、启动文案「开搞！」；全部改动带「魔改」注释，详见 CRAZY_MODS.md 与「魔改分支（crazy-mod）」一节。
 - **编译纪律**：一律云端构建，禁止本地编译（见「编译方式」一节）。
 
 ## 附录：微软登录改动点与原代码

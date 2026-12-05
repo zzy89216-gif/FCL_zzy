@@ -8,6 +8,8 @@
 ### 🕶 图标魔改
 - 全部 11 个启动器图标（legacy / adaptive 前景 / 圆形）替换为「戴墨镜的草方块」：
   `code/FCL/src/main/res/mipmap*`，尺寸与原文件一一对应。
+- 应用内菜单 logo（游戏内悬浮菜单的 FCL 图标）`drawable/img_app.png` 同步重绘为同款
+  （955×973 与原尺寸一致，绘制源直接取自新前景图标，风格零偏差）。
 
 ### 🥚 彩蛋系统（新文件 `code/FCL/src/main/java/com/tungsten/fcl/util/CrazyEggs.kt`）
 - **每日毒鸡汤**：进主界面 35% 概率弹随机吐槽 Toast，每天最多一次。
@@ -39,6 +41,7 @@
 | `ui/setting/LauncherSettingAdapter.kt` | theme2 组挪入高级 |
 | `res/values*/strings.xml` | `crazy_*` 文案与 `launch` 文案 |
 | `res/mipmap*` | 墨镜草方块图标 |
+| `res/drawable/img_app.png` | 应用内菜单 logo 同步重绘 |
 | `util/CrazyEggs.kt` | 彩蛋核心（新增） |
 
 想回退某一条：直接按上表定位文件，搜 `魔改` 注释即可。
